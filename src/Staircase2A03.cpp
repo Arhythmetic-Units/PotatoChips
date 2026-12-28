@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Ricoh 2A03 chip emulator module.
-struct InfiniteStairs : ChipModule<Ricoh2A03> {
+struct Staircase2A03 : ChipModule<Ricoh2A03> {
  private:
     /// Schmitt Triggers for handling inputs to the LFSR port
     Trigger::Threshold lfsr[PORT_MAX_CHANNELS];
@@ -68,8 +68,8 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new 2A03 Chip module.
-    InfiniteStairs() : ChipModule<Ricoh2A03>(6.f) {
+    /// @brief Initialize a new Staircase 2A03 module.
+    Staircase2A03() : ChipModule<Ricoh2A03>(6.f) {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned i = 0; i < Ricoh2A03::OSC_COUNT; i++) {
@@ -296,13 +296,13 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for 2A03.
-struct InfiniteStairsWidget : ModuleWidget {
+/// The panel widget for Staircase 2A03.
+struct Staircase2A03Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit InfiniteStairsWidget(InfiniteStairs *module) {
+    explicit Staircase2A03Widget(Staircase2A03 *module) {
         setModule(module);
         static constexpr auto panel = "res/InfiniteStairs.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -313,34 +313,34 @@ struct InfiniteStairsWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         for (unsigned i = 0; i < Ricoh2A03::OSC_COUNT; i++) {
             // Frequency / Noise Period
-            auto freq = createParam<Trimpot>(  Vec(12 + 35 * i, 32),  module, InfiniteStairs::PARAM_FREQ        + i);
+            auto freq = createParam<Trimpot>(  Vec(12 + 35 * i, 32),  module, Staircase2A03::PARAM_FREQ        + i);
             freq->snap = i == Ricoh2A03::NOISE;
             addParam(freq);
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 71),  module, InfiniteStairs::INPUT_VOCT        + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 71),  module, Staircase2A03::INPUT_VOCT        + i));
             // FM / LFSR
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 99), module, InfiniteStairs::INPUT_FM          + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 99), module, Staircase2A03::INPUT_FM          + i));
             if (i < Ricoh2A03::NOISE)
-                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 144), module, InfiniteStairs::PARAM_FM          + i));
+                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 144), module, Staircase2A03::PARAM_FM          + i));
             else
-                addParam(createParam<CKSS>(    Vec(120, 141), module, InfiniteStairs::PARAM_FM                  + i));
+                addParam(createParam<CKSS>(    Vec(120, 141), module, Staircase2A03::PARAM_FM                  + i));
             // Level
             if (i != Ricoh2A03::TRIANGLE) {
-                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 170), module, InfiniteStairs::PARAM_LEVEL       + i));
-                addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 210), module, InfiniteStairs::INPUT_LEVEL       + i));
+                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 170), module, Staircase2A03::PARAM_LEVEL       + i));
+                addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 210), module, Staircase2A03::INPUT_LEVEL       + i));
             }
             // Pulse Width / Sync
             if (i < Ricoh2A03::TRIANGLE) {
-                addParam(createParam<Trimpot>(Vec(12 + 35 * i, 241), module, InfiniteStairs::PARAM_PW + i));
-                addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 281), module, InfiniteStairs::INPUT_PW + i));
+                addParam(createParam<Trimpot>(Vec(12 + 35 * i, 241), module, Staircase2A03::PARAM_PW + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 281), module, Staircase2A03::INPUT_PW + i));
             } else {
-                addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 264), module, InfiniteStairs::INPUT_PW + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 264), module, Staircase2A03::INPUT_PW + i));
             }
             // Output
-            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(29 + 35 * i, 319), module, InfiniteStairs::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, InfiniteStairs::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(29 + 35 * i, 319), module, Staircase2A03::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, Staircase2A03::OUTPUT_OSCILLATOR + i));
         }
     }
 };
 
 /// the global instance of the model
-Model *modelInfiniteStairs = createModel<InfiniteStairs, InfiniteStairsWidget>("2A03");
+Model *modelStaircase2A03 = createModel<Staircase2A03, Staircase2A03Widget>("2A03");

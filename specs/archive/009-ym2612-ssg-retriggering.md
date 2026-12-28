@@ -59,8 +59,8 @@ not prerequisites for reproduction.
 
 Relevant current implementation:
 
--   [MiniBoss.cpp](../../src/MiniBoss.cpp) owns one `FeedbackOperator` and gate/
-    retrigger detector pair per polyphonic voice. [BossFight.cpp](../../src/BossFight.cpp)
+-   [MiniBoss.cpp](../../src/Operator2612.cpp) owns one `FeedbackOperator` and gate/
+    retrigger detector pair per polyphonic voice. [BossFight.cpp](../../src/Voice2612.cpp)
     owns one `Voice4Op` per voice and detectors per operator/voice. Both
     acquire gate and retrigger inside a CV update divided by 16.
 -   Both modules XOR the sustained gate with a detected retrigger edge,

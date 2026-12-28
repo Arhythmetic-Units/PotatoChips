@@ -32,8 +32,8 @@ including the envelope depress stage and separate melody/rhythm output
 paths. [emu2413][reference] is a candidate independent comparison engine.
 Pin all implementation/reference revisions before generating fixtures.
 
-Read [Voice 2151](../src/YM2151.cpp), the existing
-[Operator 2612](../src/MiniBoss.cpp), and
+Read [Voice 2151](../src/Voice2151.cpp), the existing
+[Operator 2612](../src/Operator2612.cpp), and
 [013](013-ym2151-operator.md). Reuse integration and modular conventions,
 not their chip-specific envelopes, multiplier tables or feedback timing.
 This spec owns both OPLL modules and their tests/assets. Coordinate the
@@ -222,7 +222,7 @@ not universal performance promises or shared-CI timing assertions.
 
 ## Integration And Validation Commands
 
-Proposed paths: `src/YM2413.cpp`, `src/YM2413Operator.cpp`,
+Proposed paths: `src/Voice2413.cpp`, `src/Operator2413.cpp`,
 `src/dsp/yamaha_ym2413/`, paired light/dark `res/<slug>` panels,
 `presets/<slug>/`, `patches/debug/<slug>.vcv` and `manual/<slug>/`.
 Provide original custom-instrument/rhythm Voice examples and clean/percussive/

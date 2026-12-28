@@ -27,7 +27,7 @@ int main(int argc, char** argv) {
     plugin.slug = "KautenjaDSP-PotatoChips";
     plugin.path = argv[2];
     plugin_instance = &plugin;
-    plugin.addModel(modelSuperADSR);
+    plugin.addModel(modelContour);
     Plugin fundamental;
     fundamental.slug = "Fundamental";
     fundamental.path = argv[3];
@@ -53,7 +53,7 @@ int main(int argc, char** argv) {
         samples << "host_hz,sr_slider,frame,gate_v,out_v,inv_v\n";
         for (float rate : {44100.f, 48000.f, 96000.f}) for (int sr : {0, 20, 31}) {
             context.engine->setSampleRate(rate);
-            auto module = modelSuperADSR->createModule();
+            auto module = modelContour->createModule();
             module->params[2].setValue(0); // Fastest attack.
             module->params[4].setValue(0); // Fastest decay.
             module->params[6].setValue(7); // Highest sustain threshold.
@@ -62,7 +62,7 @@ int main(int argc, char** argv) {
             for (auto& output : module->outputs) output.channels = 1;
             module->id = 1;
             context.engine->addModule(module);
-            std::unique_ptr<ModuleWidget> panel(modelSuperADSR->createModuleWidget(module));
+            std::unique_ptr<ModuleWidget> panel(modelContour->createModuleWidget(module));
             auto scopeModel = fundamental.getModel("Scope");
             auto scope = scopeModel->createModule();
             scope->id = 2;

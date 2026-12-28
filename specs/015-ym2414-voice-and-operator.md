@@ -37,7 +37,7 @@ as a guess. Fixed-frequency code exists despite stale introductory comments
 saying otherwise. Inspect executable paths and verify them experimentally;
 listing YM2414 as supported is not proof of a complete faithful backend.
 
-Read [Voice 2151](../src/YM2151.cpp), its
+Read [Voice 2151](../src/Voice2151.cpp), its
 [adapter](../src/dsp/yamaha_ym2151/voice.hpp),
 [013](013-ym2151-operator.md), and the
 [existing ymfm provenance](../dep/ymfm/provenance.json). This spec owns both
@@ -210,7 +210,7 @@ Do not silently reduce polyphony or replace native behavior to meet a gate.
 
 ## Integration And Validation Commands
 
-Proposed paths: `src/YM2414.cpp`, `src/YM2414Operator.cpp`,
+Proposed paths: `src/Voice2414.cpp`, `src/Operator2414.cpp`,
 `src/dsp/yamaha_ym2414/`, light/dark `res/<slug>` panels,
 `presets/<slug>/`, `patches/debug/<slug>.vcv`, and `manual/<slug>/`.
 Create original Voice presets covering ratio bass, fixed-frequency modulation

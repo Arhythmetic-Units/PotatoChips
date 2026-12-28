@@ -26,7 +26,7 @@
 // ---------------------------------------------------------------------------
 
 /// An envelope generator module based on the S-SMP chip from Nintendo SNES.
-struct SuperADSR : Module {
+struct Contour : Module {
     /// the number of processing lanes on the module
     static constexpr unsigned LANES = 2;
 
@@ -79,8 +79,8 @@ struct SuperADSR : Module {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new S-DSP Chip module.
-    SuperADSR() {
+    /// @brief Initialize a new Contour module.
+    Contour() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned lane = 0; lane < LANES; lane++) {
             configParam(PARAM_AMPLITUDE     + lane, -128, 127, 127, "Amplitude");
@@ -215,13 +215,13 @@ struct SuperADSR : Module {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for SPC700.
-struct SuperADSRWidget : ModuleWidget {
+/// The panel widget for Contour.
+struct ContourWidget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit SuperADSRWidget(SuperADSR *module) {
+    explicit ContourWidget(Contour *module) {
         setModule(module);
         static constexpr auto panel = "res/SuperADSR.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -230,30 +230,30 @@ struct SuperADSRWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        for (unsigned i = 0; i < SuperADSR::LANES; i++) {
+        for (unsigned i = 0; i < Contour::LANES; i++) {
             // Gate, Retrig, Output
-            addInput(createInput<ThemedPJ301MPort>(Vec(20 + 84 * i, 281), module, SuperADSR::INPUT_GATE + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(53 + 84 * i, 281), module, SuperADSR::INPUT_RETRIG + i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(20 + 84 * i, 324), module, SuperADSR::OUTPUT_ENVELOPE + i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(53 + 84 * i, 324), module, SuperADSR::OUTPUT_INVERTED + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(20 + 84 * i, 281), module, Contour::INPUT_GATE + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(53 + 84 * i, 281), module, Contour::INPUT_RETRIG + i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(20 + 84 * i, 324), module, Contour::OUTPUT_ENVELOPE + i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(53 + 84 * i, 324), module, Contour::OUTPUT_INVERTED + i));
             // Amplitude
-            auto amplitude = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(12, 48 + 119 * i), module, SuperADSR::PARAM_AMPLITUDE + i, SuperADSR::LIGHT_AMPLITUDE + 3 * i);
+            auto amplitude = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(12, 48 + 119 * i), module, Contour::PARAM_AMPLITUDE + i, Contour::LIGHT_AMPLITUDE + 3 * i);
             amplitude->snap = true;
             addParam(amplitude);
             // Attack
-            auto attack = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(46, 48 + 119 * i), module, SuperADSR::PARAM_ATTACK + i, SuperADSR::LIGHT_ATTACK + 3 * i);
+            auto attack = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(46, 48 + 119 * i), module, Contour::PARAM_ATTACK + i, Contour::LIGHT_ATTACK + 3 * i);
             attack->snap = true;
             addParam(attack);
             // Decay
-            auto decay = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(80, 48 + 119 * i), module, SuperADSR::PARAM_DECAY + i, SuperADSR::LIGHT_DECAY + 3 * i);
+            auto decay = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(80, 48 + 119 * i), module, Contour::PARAM_DECAY + i, Contour::LIGHT_DECAY + 3 * i);
             decay->snap = true;
             addParam(decay);
             // Sustain Level
-            auto sustainLevel = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(114, 48 + 119 * i), module, SuperADSR::PARAM_SUSTAIN_LEVEL + i, SuperADSR::LIGHT_SUSTAIN_LEVEL + 3 * i);
+            auto sustainLevel = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(114, 48 + 119 * i), module, Contour::PARAM_SUSTAIN_LEVEL + i, Contour::LIGHT_SUSTAIN_LEVEL + 3 * i);
             sustainLevel->snap = true;
             addParam(sustainLevel);
             // Sustain Rate
-            auto sustainRate = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(148, 48 + 119 * i), module, SuperADSR::PARAM_SUSTAIN_RATE + i, SuperADSR::LIGHT_SUSTAIN_RATE + 3 * i);
+            auto sustainRate = createLightParam<LEDLightSlider<RedGreenBlueLight>>(Vec(148, 48 + 119 * i), module, Contour::PARAM_SUSTAIN_RATE + i, Contour::LIGHT_SUSTAIN_RATE + 3 * i);
             sustainRate->snap = true;
             addParam(sustainRate);
         }
@@ -261,4 +261,4 @@ struct SuperADSRWidget : ModuleWidget {
 };
 
 /// the global instance of the model
-rack::Model *modelSuperADSR = createModel<SuperADSR, SuperADSRWidget>("SuperADSR");
+rack::Model *modelContour = createModel<Contour, ContourWidget>("SuperADSR");

@@ -60,7 +60,7 @@ FUNDAMENTAL_DIR ?= $(RACK_DIR)/plugins/Fundamental
 adsr-scope: $(BUILD)/adsr_scope
 	@mkdir -p $(BUILD)/adsr-scope/user
 	DYLD_LIBRARY_PATH="$(RACK_DIR)" LD_LIBRARY_PATH="$(RACK_DIR)" $< "$(RACK_DIR)" "$(abspath ../..)" "$(FUNDAMENTAL_DIR)" "$(abspath $(BUILD)/adsr-scope)"
-$(BUILD)/adsr_scope: $(BUILD)/adsr_scope.o $(BUILD)/src/SuperADSR.o
+$(BUILD)/adsr_scope: $(BUILD)/adsr_scope.o $(BUILD)/src/Contour.o
 	$(CXX) $(CXXFLAGS) $^ -L$(RACK_DIR) -lRack $(GL_LIBS) $(if $(ARCH_LIN),-ldl) -o $@
 $(BUILD)/adsr_scope.o: adsr_scope.cpp $(BUILD)/config Makefile
 	@mkdir -p $(BUILD)

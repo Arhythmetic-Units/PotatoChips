@@ -18,7 +18,7 @@ static T* echoFind(Widget* widget) {
 }
 
 /// Use Rack's real widget events/history, then render lights-off and CV states.
-static void inspectSuperEcho(ModuleWidget* widget, const std::string& path) {
+static void inspectEcho(ModuleWidget* widget, const std::string& path) {
     auto module = widget->module;
     std::vector<HorizontalLightSlider*> sliders;
     for (auto param : widget->getParams()) {

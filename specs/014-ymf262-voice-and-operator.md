@@ -32,9 +32,9 @@ provides the operator/register mapping. Use those together, checking diagrams
 against register behavior rather than transferring OPM/OPN algorithms.
 [Nuked-OPL3][nuked] is a candidate independent test reference.
 
-Locally, [Voice 2151](../src/YM2151.cpp) and its
+Locally, [Voice 2151](../src/Voice2151.cpp) and its
 [adapter](../src/dsp/yamaha_ym2151/voice.hpp) establish native clocking and
-per-lane integration; [Operator 2612](../src/MiniBoss.cpp) establishes the
+per-lane integration; [Operator 2612](../src/Operator2612.cpp) establishes the
 existing modular use case. [013](013-ym2151-operator.md) defines the proposed
 external PM convention and chain measurements. This spec owns both OPL3
 modules, their DSP, presentation, tests and documentation.
@@ -199,7 +199,7 @@ not universal hardware claims or timing assertions on shared CI.
 
 ## Integration And Validation Commands
 
-Proposed paths are `src/YMF262.cpp`, `src/YMF262Operator.cpp`,
+Proposed paths are `src/Voice262.cpp`, `src/Operator262.cpp`,
 `src/dsp/yamaha_ymf262/`, paired `res/<slug>.svg`/`<slug>-dark.svg`,
 `presets/<slug>/`, `patches/debug/<slug>.vcv` and `manual/<slug>/`.
 Provide original two-op/four-op/rhythm Voice presets and clean/percussive/PM

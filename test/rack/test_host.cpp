@@ -27,19 +27,19 @@
 #undef PRIVATE
 #define CATCH_CONFIG_PREFIX_ALL
 #include "catch_amalgamated.hpp"
-#include "../../src/InfiniteStairs.cpp"
-#include "../../src/PalletTownWavesSystem.cpp"
+#include "../../src/Staircase2A03.cpp"
+#include "../../src/PocketAPU.cpp"
 #include <memory>
 
 Plugin* plugin_instance = nullptr;
 
-CATCH_TEST_CASE("Pallet Town reads each channel's oscillator clock") {
+CATCH_TEST_CASE("Pocket APU reads each channel's oscillator clock") {
     rack::Context context;
     rack::contextSet(&context);
     context.engine = new rack::engine::Engine;
     context.engine->setSampleRate(48000.f);
-    struct Probe : PalletTownWavesSystem {
-        using PalletTownWavesSystem::getFrequency;
+    struct Probe : PocketAPU {
+        using PocketAPU::getFrequency;
         using ChipModule<NintendoGBS>::buffers;
     };
     Probe module;
@@ -55,29 +55,29 @@ CATCH_TEST_CASE("Pallet Town reads each channel's oscillator clock") {
     rack::contextSet(nullptr);
 }
 
-CATCH_TEST_CASE("Infinite Stairs constructs under a real Rack engine") {
+CATCH_TEST_CASE("Staircase 2A03 constructs under a real Rack engine") {
     rack::Context context;
     rack::contextSet(&context);
     context.engine = new rack::engine::Engine;
     context.engine->setSampleRate(48000.f);
     {
-        std::unique_ptr<rack::engine::Module> module(modelInfiniteStairs->createModule());
+        std::unique_ptr<rack::engine::Module> module(modelStaircase2A03->createModule());
         CATCH_REQUIRE(module != nullptr);
         CATCH_REQUIRE(module->outputs.size() == 4);
-        CATCH_REQUIRE(modelInfiniteStairs->slug == "2A03");
+        CATCH_REQUIRE(modelStaircase2A03->slug == "2A03");
     }
     rack::contextSet(nullptr);
 }
 
-CATCH_TEST_CASE("Infinite Stairs reuses monophonic CV on all voices") {
+CATCH_TEST_CASE("Staircase 2A03 reuses monophonic CV on all voices") {
     rack::Context context;
     rack::contextSet(&context);
     context.engine = new rack::engine::Engine;
     context.engine->setSampleRate(48000.f);
-    struct Probe : InfiniteStairs { using InfiniteStairs::getFrequency; };
+    struct Probe : Staircase2A03 { using Staircase2A03::getFrequency; };
     Probe module;
-    module.inputs[InfiniteStairs::INPUT_VOCT].channels = 1;
-    module.inputs[InfiniteStairs::INPUT_VOCT].setVoltage(1.f);
+    module.inputs[Staircase2A03::INPUT_VOCT].channels = 1;
+    module.inputs[Staircase2A03::INPUT_VOCT].setVoltage(1.f);
     auto first = module.getFrequency(0, 0, 8, 1023, 16);
     for (unsigned channel = 1; channel < 16; ++channel)
         CATCH_CHECK(module.getFrequency(0, channel, 8, 1023, 16) == first);

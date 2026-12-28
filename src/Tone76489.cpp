@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------------------
 
 /// @brief A Texas Instruments SN76489 chip emulator module.
-struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
+struct Tone76489 : ChipModule<TexasInstrumentsSN76489> {
  private:
     /// a Schmitt Trigger for handling inputs to the LFSR port
     Trigger::Threshold lfsr[PORT_MAX_CHANNELS];
@@ -63,8 +63,8 @@ struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new Mega Tone module.
-    MegaTone() : ChipModule<TexasInstrumentsSN76489>() {
+    /// @brief Initialize a new Tone 76489 module.
+    Tone76489() : ChipModule<TexasInstrumentsSN76489>() {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned i = 0; i < TexasInstrumentsSN76489::OSC_COUNT; i++) {
@@ -224,13 +224,13 @@ struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// @brief The panel widget for the Mega Tone module.
-struct MegaToneWidget : ModuleWidget {
+/// @brief The panel widget for Tone 76489.
+struct Tone76489Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit MegaToneWidget(MegaTone *module) {
+    explicit Tone76489Widget(Tone76489 *module) {
         setModule(module);
         static constexpr auto panel = "res/MegaTone.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -242,25 +242,25 @@ struct MegaToneWidget : ModuleWidget {
         // components
         for (unsigned i = 0; i < TexasInstrumentsSN76489::OSC_COUNT; i++) {
             // Frequency / Noise Period
-            auto freq = createParam<Trimpot>(  Vec(12 + 35 * i, 45),  module, MegaTone::PARAM_FREQ        + i);
+            auto freq = createParam<Trimpot>(  Vec(12 + 35 * i, 45),  module, Tone76489::PARAM_FREQ        + i);
             freq->snap = i == TexasInstrumentsSN76489::NOISE;
             addParam(freq);
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 85),  module, MegaTone::INPUT_VOCT        + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 85),  module, Tone76489::INPUT_VOCT        + i));
             // FM / LFSR
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 129), module, MegaTone::INPUT_FM          + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 129), module, Tone76489::INPUT_FM          + i));
             if (i < TexasInstrumentsSN76489::TONE_COUNT)
-                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 173), module, MegaTone::PARAM_FM          + i));
+                addParam(createParam<Trimpot>( Vec(12 + 35 * i, 173), module, Tone76489::PARAM_FM          + i));
             else
-                addParam(createParam<CKSS>(    Vec(120, 173), module, MegaTone::PARAM_FM                  + i));
+                addParam(createParam<CKSS>(    Vec(120, 173), module, Tone76489::PARAM_FM                  + i));
             // Level
-            addParam(createParam<Trimpot>( Vec(12 + 35 * i, 221), module, MegaTone::PARAM_LEVEL       + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 263), module, MegaTone::INPUT_LEVEL       + i));
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(17 + 35 * i, 297), module, MegaTone::LIGHTS_LEVEL + 3 * i));
+            addParam(createParam<Trimpot>( Vec(12 + 35 * i, 221), module, Tone76489::PARAM_LEVEL       + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 35 * i, 263), module, Tone76489::INPUT_LEVEL       + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(17 + 35 * i, 297), module, Tone76489::LIGHTS_LEVEL + 3 * i));
             // Output
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, MegaTone::OUTPUT_OSCILLATOR + i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, Tone76489::OUTPUT_OSCILLATOR + i));
         }
     }
 };
 
 /// the global instance of the model
-Model *modelMegaTone = createModel<MegaTone, MegaToneWidget>("SN76489");
+Model *modelTone76489 = createModel<Tone76489, Tone76489Widget>("SN76489");

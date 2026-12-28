@@ -34,9 +34,9 @@ satisfy this spec. Use the display name `Operator 2151` and new stable slug
 ## Existing Code And Ownership
 
 Read [spec 011](archive/011-ym2151-synth-voice.md),
-[Voice 2151](../src/YM2151.cpp), its
+[Voice 2151](../src/Voice2151.cpp), its
 [adapter](../src/dsp/yamaha_ym2151/voice.hpp), and
-[Operator 2612](../src/MiniBoss.cpp) before implementation.
+[Operator 2612](../src/Operator2612.cpp) before implementation.
 The current adapter clocks a whole chip, schedules register writes, and
 filters stereo output. It has no external operator PM input. Operator 2612's
 [feedback operator](../src/dsp/yamaha_ym2612/feedback_operator.hpp) illustrates
@@ -221,7 +221,7 @@ footer. Verify labels at normal Rack zoom and with cables present. Choose
 and record final width after a layout check; do not shrink controls to force
 an arbitrary width. Create original vector assets using existing tooling.
 
-Proposed production paths are `src/YM2151Operator.cpp`,
+Proposed production paths are `src/Operator2151.cpp`,
 `src/dsp/yamaha_ym2151/operator.hpp`, `res/YM2151Operator.svg`,
 `res/YM2151Operator-dark.svg`, `presets/YM2151Operator/`,
 `patches/debug/YM2151Operator.vcv`, and `manual/YM2151Operator/`.

@@ -41,7 +41,7 @@ available OPX backend simply because the project already uses ymfm for OPM.
 
 This spec owns both OPX modules, sample handling, prototype research,
 reference fixtures and all presentation/integration work. Read
-[Voice 2151](../src/YM2151.cpp),
+[Voice 2151](../src/Voice2151.cpp),
 [013](013-ym2151-operator.md),
 [CONTRIBUTING.md](../CONTRIBUTING.md#correctness-and-real-time-behavior), and
 [LICENSING.md](../LICENSING.md) before implementing.
@@ -271,7 +271,7 @@ gates; a failure requires an explicit design decision, not reduced polyphony.
 
 ## Integration And Validation Commands
 
-Proposed paths: `src/YMF271.cpp`, `src/YMF271Operator.cpp`,
+Proposed paths: `src/Voice271.cpp`, `src/Operator271.cpp`,
 `src/dsp/yamaha_ymf271/`, paired `res/<slug>` panels, an attributed original
 sample bank under `res/YMF271/`, `presets/<slug>/`,
 `patches/debug/<slug>.vcv` and `manual/<slug>/`. Select a pinned dependency

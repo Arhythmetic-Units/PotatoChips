@@ -241,7 +241,7 @@ int main(int argc, char** argv) {
                     context.engine->removeModule(reference.get());
                 }
                 if (slug == "SuperEcho") {
-                    inspectSuperEcho(widget.get(), std::string(argv[3]) + "/SuperEcho-Probe");
+                    inspectEcho(widget.get(), std::string(argv[3]) + "/SuperEcho-Probe");
                     json_object_set_new(report, "echo_interactions_verified", json_true());
                 }
             }

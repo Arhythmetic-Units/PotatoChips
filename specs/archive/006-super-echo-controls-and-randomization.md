@@ -19,7 +19,7 @@ Both issues were open when read on October 1, 2026, including all comments:
 | #96: Super Echo FIR coefficient sliders not rendering | Reported against plugin v2.0.0 in March 2022; an August 2023 comment reports the same symptom in VCV Rack Free 2.4.0. The thread includes two screenshots. | All eight FIR sliders render and work in the real module and browser preview. |
 | #97: SuperEcho paramQuantities[...]->randomizeEnabled = false; | Requests that the common Ctrl-R randomization exclude BYPASS, ECHO MIX left/right, and INPUT GAIN left/right. No comments at planning time. | Exactly those five controls retain their values during module randomization; sound-shaping controls remain randomizable. |
 
-[SuperEchoWidget](../../src/SuperEcho.cpp) currently adds each FIR input and
+[SuperEchoWidget](../../src/Echo.cpp) currently adds each FIR input and
 attenuverter but comments out the `LEDLightSliderHorizontal` construction,
 snapping, and `addParam` calls. Commit
 [`33fb1554`](https://github.com/Arhythmetic-Units/PotatoChips/commit/33fb15540617038fea42c79be38452cb32c03933)

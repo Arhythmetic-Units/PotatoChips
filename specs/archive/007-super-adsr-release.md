@@ -23,7 +23,7 @@ or prove that the release stage is absent.
 
 The current sources expose several distinctions that the fix must preserve:
 
--   [SuperADSR.cpp](../../src/SuperADSR.cpp) configures the fifth slider as
+-   [SuperADSR.cpp](../../src/Contour.cpp) configures the fifth slider as
     "Sustain Rate", with range 0-31 and default 20. It sends `31 - value`
     to `setSustainRate()`. There is no adjustable release parameter.
 -   [ADSR::run()](../../src/dsp/sony_s_dsp/adsr.hpp) enters `Release` when the

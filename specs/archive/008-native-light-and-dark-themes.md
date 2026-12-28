@@ -20,7 +20,7 @@ implementation, not a requirement to use runtime inversion.
 
 -   Enabled widgets load one SVG with `setPanel()` and
     `APP->window->loadSvg()`. There is no global theme integration. The
-    [blank widgets](../../src/Blanks.cpp) have a separate templated loading
+    [blank widgets](../../src/widget/blank.hpp) have a separate templated loading
     path and must be included, not just the sound-producing modules.
 -   Screws and ports generally use fixed variants. Boss Fight's
     [algorithm display](../../src/widget/indexed_frame_display.hpp) and the

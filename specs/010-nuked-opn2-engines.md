@@ -5,8 +5,8 @@ Status: PLANNED
 Issue: [#83](https://github.com/Arhythmetic-Units/PotatoChips/issues/83)
 Planning baseline: `f7d07f36` (product source unchanged from `33fb1554`).
 
-Add optional Nuked-OPN2 YM2612 and YM3438 engines to Mini Boss and Boss
-Fight. Preserve the current engine as the default, expose the audible
+Add optional Nuked-OPN2 YM2612 and YM3438 engines to Operator 2612 and Voice
+2612. Preserve the current engine as the default, expose the audible
 differences through a saved context-menu choice, and verify control mapping,
 polyphony, and real-time cost before resolving #83.
 
@@ -22,9 +22,9 @@ on October 1, 2026.
 
 Relevant local evidence:
 
--   [MiniBoss.cpp](../src/MiniBoss.cpp) renders a `FeedbackOperator` per
+-   [Operator2612.cpp](../src/Operator2612.cpp) renders a `FeedbackOperator` per
     polyphonic voice, including external audio-rate phase modulation.
-    [BossFight.cpp](../src/BossFight.cpp) renders a `Voice4Op` with independent
+    [Voice2612.cpp](../src/Voice2612.cpp) renders a `Voice4Op` with independent
     operator pitches, gates, envelope controls, and modulation sensitivities.
     Both support 16 voices and save `prevent_clicks` for the soft-reset menu.
 -   [FeedbackOperator](../src/dsp/yamaha_ym2612/feedback_operator.hpp),
@@ -87,10 +87,10 @@ sound differences. Exercise these particularly difficult mappings:
 
 | Existing Behavior | Required Investigation And Result |
 | --- | --- |
-| Mini Boss external FM and feedback | Preserve audio-rate phase modulation and its depth/polarity, alongside internal feedback. The upstream public register interface does not directly expose external operator modulation. |
-| Boss Fight algorithms and independent operators | Map all eight algorithms, operator ordering, independent pitch/key events, and per-operator AMS/FMS. Investigate channel-3 special frequency mode; ordinary channel-wide controls alone do not represent all current controls. |
+| Operator 2612 external FM and feedback | Preserve audio-rate phase modulation and its depth/polarity, alongside internal feedback. The upstream public register interface does not directly expose external operator modulation. |
+| Voice 2612 algorithms and independent operators | Map all eight algorithms, operator ordering, independent pitch/key events, and per-operator AMS/FMS. Investigate channel-3 special frequency mode; ordinary channel-wide controls alone do not represent all current controls. |
 | Loop switch and soft reset | Preserve the module's documented looping/retrigger contract and both `prevent_clicks` settings. Explain the mapping to the core's SSG and key-on behavior without silently redefining the saved boolean. |
-| Volume and saturation | Preserve meaningful control ranges and voltage conventions. Check ordering against the current gain-before-clamp path; post-DAC gain alone is not automatically equivalent to Boss Fight's saturation control. |
+| Volume and saturation | Preserve meaningful control ranges and voltage conventions. Check ordering against the current gain-before-clamp path; post-DAC gain alone is not automatically equivalent to Voice 2612's saturation control. |
 | Pitch, multiplier, and LFO | Retain knob/CV units, V/oct tracking, multiplier zero's half-frequency meaning, and usable rates. Derive clock/tuning conversion instead of copying the current empirical tuning factor into a different core. |
 
 Prefer adapter code over core modifications. Where a module behavior needs
@@ -159,10 +159,10 @@ rapid menu changes, reset, sample-rate changes, duplicate/copy/paste,
 save/reload, and undo/redo where Rack supports the action. Persist selection
 without a data race and display the selected item consistently.
 
-For example, an old Mini Boss patch opens with the same existing engine.
+For example, a legacy Operator 2612 patch opens with the same existing engine.
 Choosing YM2612, saving, and reopening retains that choice. Another module
 using YM3438 remains unaffected while the first switches engines. A held
-Boss Fight chord survives the defined transition without a stuck gate or
+Voice 2612 chord survives the defined transition without a stuck gate or
 out-of-range burst; any envelope restart follows the documented policy.
 
 ### Verify Cost And Document Behavior
@@ -193,8 +193,8 @@ release version, publish a release, or close #83 from this planning commit.
 
 - [ ] Both modules offer three persistent choices; old and malformed patch
       data safely select the existing engine with preserved legacy output.
-- [ ] The prototype establishes complete control mapping, including Mini
-      Boss external FM, independent Boss Fight operators, looping, soft
+- [ ] The prototype establishes complete control mapping, including Operator
+      2612 external FM, independent Voice 2612 operators, looping, soft
       reset, volume/saturation, and 16-voice operation.
 - [ ] Pinned-core comparisons validate clock/write/output integration, and
       renders demonstrate the intended YM2612/YM3438 output differences.
