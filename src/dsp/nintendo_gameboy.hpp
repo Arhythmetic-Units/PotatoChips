@@ -435,7 +435,7 @@ class NintendoGBS {
         &noise
     };
     /// the registers on the chip
-    uint8_t regs[REGISTER_COUNT];
+    uint8_t regs[REGISTER_COUNT] = {};
 
     /// the synthesizer used by pulse waves
     Pulse::Synth pulse_synth;
@@ -514,6 +514,7 @@ class NintendoGBS {
         switch (index) {
         case 0:
             sq = &pulse1;
+            // fall through
         case 1:
             if (sq->write_register(reg, data) && index == 0) {
                 pulse1.sweep_freq = pulse1.frequency();
@@ -663,7 +664,10 @@ class NintendoGBS {
             0x84, 0x40, 0x43, 0xAA, 0x2D, 0x78, 0x92, 0x3C,
             0x60, 0x59, 0x59, 0xB0, 0x34, 0xB8, 0x2E, 0xDA
         };
-        memcpy(wave.wave, initial_wave, sizeof wave.wave);
+        // Each wave RAM byte supplies two four-bit samples.
+        static_assert(sizeof initial_wave * 2 == Wave::wave_size, "Invalid wave RAM size");
+        for (unsigned i = 0; i < sizeof initial_wave; ++i)
+            write(WAVE_TABLE_VALUES + i, initial_wave[i]);
     }
 
     /// @brief Set the tempo division of the clock.

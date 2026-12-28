@@ -2,6 +2,10 @@
 
 ## 2.1.1 (Unreleased)
 
+-   Pocket APU now restores all 32 four-bit samples on reset without reading
+    past the 16-byte startup wavetable.
+-   Resolve compiler warnings in Echo and the YM2151 core. Use the macOS 11
+    deployment target for Apple Silicon builds with Rack's 10.9 default.
 -   Echo advances both sides of the delay once per sample during bypass.
     Feedback and remaining repeats keep their timing when bypass ends.
 -   Echo, Gaussian and Voice 2612 meters now decay at the same rate across

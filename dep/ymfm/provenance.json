@@ -2,16 +2,18 @@
   "repository": "https://github.com/aaronsgiles/ymfm",
   "commit": "81aec25ccbb98f4873a255f7551ac4dadac59b4a",
   "sha256": {
-    "ymfm_fm.ipp": "135aa8c2c412d034b81fe103f093bc2589615021a649ba909f6af11d5eb54552",
+    "ymfm_fm.ipp": "7d0de2084deea4f2b8045ef036ad71ffc5c7f898990bda93fd036f1f53206c4a",
     "LICENSE": "2d2e9213c170a9866c616fa85b6da993a6724e10befc61f468ed9bfb84c4691c",
-    "ymfm_opm.h": "1ac99e1af8b1636f992f528b6e137e0b576e0c2887c8f792d2e696be5289bf22",
-    "ymfm_fm.h": "1b27bfb7fa4963d7c54cb06fd9bf659450362d8ed496c6af7d487b068cac45c9",
-    "ymfm_opm.cpp": "2235d57101d26cdd70d4021fd1f3b8116faeba6fd5efb2ca83ba3be1298b22dc",
-    "ymfm.h": "f5ab6fed63c8669abab8403e0e93132e1dad0ae4d8e4954e7836ab9e5b228405"
+    "ymfm_opm.h": "d9cb7fa734d293fe7b74262eb785a788991570f5a1c7cf42c1659c675d951d11",
+    "ymfm_fm.h": "bddc60e65ccdd3e80882c2e47540b32dcbba85d8109990fcbbe2876696104d58",
+    "ymfm_opm.cpp": "3f1226ab3fb8b478809f258caec07772ae78444f8ffe1825120c7f60538f3063",
+    "ymfm.h": "ba2347ef18c5f8a48c3dd21d6ab50cb85d81e3e6f933cf635bee80a13cd6844b"
   },
   "local_changes": [
     "ymfm_fm.ipp: replace two make_unique calls with unique_ptr.reset(new ...).",
-    "ymfm_opm.h: remove constexpr from two offset helpers containing assertions."
+    "ymfm_opm.h: remove constexpr from two offset helpers containing assertions.",
+    "ymfm_opm.cpp and ymfm_fm.ipp: guard register and timer indices when assertions return or are disabled.",
+    "ymfm.h, ymfm_fm.h, ymfm_opm.h and ymfm_fm.ipp: comment out unused parameter names."
   ],
   "upstream_sha256": {
     "ymfm_fm.ipp": "4fb7fe59d4494a19e9f9c7888eb644a63d86e109fdefb27a8117bf6a5f6ab4b9",
