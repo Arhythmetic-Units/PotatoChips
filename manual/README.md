@@ -21,7 +21,7 @@ T1/UTF-8 support, Helvetica (PSNFSS), AMS math, microtype, natbib, xcolor,
 graphicx, booktabs, tabularx, longtable, array, TikZ, geometry, enumitem,
 fancyhdr, titlesec, needspace, caption, hyperref, bookmark and hyperxmp.
 TeX Live with its recommended fonts and extra LaTeX packages supplies these;
-the migration was built with TeX Live 2022 and latexmk 4.77 on macOS.
+the 2.1.1 collection was built with TeX Live 2026 and latexmk 4.87 on macOS.
 No Rack SDK, running Rack instance, shell escape or capture tool is required.
 
 Individual output is `<Module>/.build/manual.pdf`. The root build copies
@@ -46,16 +46,16 @@ recovery and cleaning. It runs real TeX without modifying these sources.
 
 | Source Directory | Collection Filename |
 | --- | --- |
-| `Facets` | `Blocks.pdf` |
+| `Blocks` | `Blocks.pdf` |
 | `BossFight` | `BossFight.pdf` |
 | `InfiniteStairs` | `InfiniteStairs.pdf` |
-| `Trio AY` | `Jairasullator.pdf` |
+| `Jairasullator` | `Jairasullator.pdf` |
 | `MegaTone` | `MegaTone.pdf` |
 | `MiniBoss` | `MiniBoss.pdf` |
 | `NameCorpOctalWaveGenerator` | `NameCorpOctalWaveGenerator.pdf` |
 | `PalletTownWavesSystem` | `PalletTownWavesSystem.pdf` |
 | `PotKeys` | `PotKeys.pdf` |
-| `Pulse FME-7` | `Pulses.pdf` |
+| `Pulses` | `Pulses.pdf` |
 | `StepSaw` | `StepSaw.pdf` |
 | `SuperADSR` | `SuperADSR.pdf` |
 | `SuperEcho` | `SuperEcho.pdf` |
@@ -92,7 +92,8 @@ Follow the [prose guide](../docs/style-guides/markdown.md). Keep useful
 bibliographies and reference labels; do not preserve a numerical claim merely
 because it appeared in an older guide.
 
-Check `src/<Module>.cpp`, its parameter quantities and widget placement,
+Check the source file named for the display name without spaces or hyphens
+(for example, `src/Voice2151.cpp`), its parameter quantities and widget placement,
 `src/engine/chip_module.hpp`, and the corresponding `src/dsp/` implementation.
 For example, voice columns and polyphonic cable channels are different;
 mono CV repeats only where the implementation uses Rack's poly accessors.
@@ -104,20 +105,21 @@ from those files and checks their parameters, but does not load every
 third-party module or establish that a complete musical patch sounds right.
 Run the appropriate native patch and listen before claiming that check.
 
-The 004 source audit corrected the following legacy claims:
+Check these details when revising a module manual.
 
 | Area | Current Implementation |
 | --- | --- |
-| Super Echo timing | 512 host frames per positive delay level; 31 levels, plus FIR tap latency. The 16 ms tooltip calibration assumes 32 kHz. |
-| Super Echo mix/filter | Wet signal adds to dry; FIR affects wet audio even with feedback at zero. Mix CV is additive. |
-| FM oscillator inputs | Infinite Stairs, Blocks, Pulses, Mega Tone, Pot Keys, Jairasullator and both wavetable modules add pitch exponentially; Step Saw uses half their FM scale. |
+| Echo timing | 512 frames per positive delay level, plus FIR tap latency. Bypass advances both sides once per frame. The 16 ms tooltip calibration assumes 32 kHz. |
+| Echo mix/filter | Wet signal adds to dry; FIR affects wet audio even with feedback at zero. Mix CV is additive. |
+| FM oscillator inputs | Staircase 2A03, Facets, Pulse FME-7, Tone 76489, Polynomial, Trio AY and both wavetable modules add pitch exponentially. Ramp VRC6 uses half their FM scale. |
 | Noise and pulse CV | Several old per-step voltages were incorrect; tables now follow the actual scaling, truncation and reversed chip registers. |
-| Mini Boss | One operator; VOL is additive, not a multiplicative VCA. Envelope CV uses an 8 V scale. |
-| Boss Fight | Algorithm/feedback/LFO CV uses 7/8 setting per volt. Only gate, retrigger and pitch forward across operators. Both outputs are identical. |
+| Operator 2612 | One operator; VOL is additive, not a multiplicative VCA. Envelope CV uses an 8 V scale. |
+| Voice 2612 | Algorithm/feedback/LFO CV uses 7/8 setting per volt. Only gate, retrigger and pitch forward across operators. Both outputs are identical. |
+| Voice 2151 | Mono gates broadcast. Retriggers only restart a held note. Removed channels reset immediately. |
 | Octal 163 | Active-count depth uses 1.25 V per voice at full depth; changing count changes pitch. One global morph control feeds all eight oscillators per chip instance. |
 | Pocket APU | Wave Level is off/25/50/100%; Morph 0--1 selects the first wave. No implemented noise-sync input, despite the legacy drawing. |
-| Super ADSR | Last slider is SR (sustain rate). Release is fixed at up to 8 ms; sustain threshold is 12.5--100%; all stages use a 32 kHz clock. |
-| Super VCA | Input conversion is 8-bit; level is signed. Frequency drives interpolation and is not a measured cutoff. Mode selection has a compensation inconsistency. |
+| Contour | Last slider is SR (sustain rate). Release is fixed at up to 8 ms; sustain threshold is 12.5--100%; all stages use a 32 kHz clock. |
+| Gaussian | Input conversion is 8-bit; level is signed. Frequency drives interpolation and is not a measured cutoff. Only the mode button updates gain compensation. |
 
 The old Staircase 2A03 exact noise-frequency/MIDI table and Contour
 schematic were retired because they imply calibration or stages not supported
@@ -126,10 +128,9 @@ shape/mode references and all existing bibliography entries are retained or
 rewritten with current meanings. Unverified historical instrument assignments
 are replaced by patch starting points.
 
-Runtime discrepancies discovered during this work are routed to
-[003](../specs/archive/003-source-organization-and-rack-integration.md#manual-audit-follow-ups-004).
-The existing Echo, ADSR and YM2612 issue specs continue to own their fixes;
-manual edits do not resolve those reports.
+The [2.1.1 regression record](../specs/archive/019-audio-and-patch-state.md)
+covers echo bypass, the sync thresholds, channel retirement and invalid
+saved data. Check release-specific claims against those tests.
 
 ## Artwork And Handoffs
 
@@ -172,9 +173,8 @@ legacy illustration provenance gaps are recorded in
 build dependency on RackNES or Fourier. PDF metadata links to the scoped
 license guide rather than declaring one blanket license for the document.
 
-Spec 002 can consume `manual/.build/*.pdf` and the existing completeness
-validator. This migration does not enable release upload or claim that the
-new manuals have been published.
+Use the 15 PDFs in `manual/.build/` as separate release assets after
+validation. Building the collection does not publish it.
 
 Module titles use shared LaTeX text styling, with canonical names in
 `specs/assets/012/directions.json`. Retired per-module logos, chip pictures,

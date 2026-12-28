@@ -95,6 +95,10 @@ struct RampVRC6 : ChipModule<KonamiVRC6> {
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        syncTriggers[channel].reset();
+    }
+
     /// trigger for handling inputs to the sync port for the saw wave
     Trigger::Threshold syncTriggers[PORT_MAX_CHANNELS];
 
@@ -183,7 +187,7 @@ struct RampVRC6 : ChipModule<KonamiVRC6> {
     ///
     inline void processAudio(const ProcessArgs& args, const unsigned& channel) final {
         // detect sync for triangle generator voice
-        const float sync = rescale(inputs[INPUT_SYNC].getVoltage(channel), 0.01f, 0.02f, 0.f, 1.f);
+        const float sync = gateSignal(inputs[INPUT_SYNC].getVoltage(channel), 0.02f);
         if (syncTriggers[channel].process(sync)) apu[channel].reset_phase(2);
         // set frequency for all voices
         setApuFrequency(getFrequency<4, 16>(0, channel), 0, channel);

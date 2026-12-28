@@ -30,6 +30,7 @@
 #include "../../src/Staircase2A03.cpp"
 #include "../../src/PocketAPU.cpp"
 #include <memory>
+#include <vector>
 
 Plugin* plugin_instance = nullptr;
 
@@ -91,4 +92,34 @@ CATCH_TEST_CASE("Ricoh reset initializes registers even in reused storage") {
     chip->reset();
     chip->~Ricoh2A03();
     CATCH_SUCCEED("Construction/reset did not read an uninitialized bool under UBSan");
+}
+
+CATCH_TEST_CASE("Staircase triangle sync accepts a single 20 mV sample at every CV offset") {
+    rack::Context context;
+    rack::contextSet(&context);
+    context.engine = new rack::engine::Engine;
+    context.engine->setSampleRate(48000.f);
+    rack::engine::Module::ProcessArgs args = {};
+    args.sampleRate = 48000;
+    args.sampleTime = 1.f / args.sampleRate;
+    for (int offset = 0; offset < 16; ++offset) {
+        auto render = [&](float pulse) {
+            std::unique_ptr<rack::engine::Module> module(modelStaircase2A03->createModule());
+            auto& sync = module->inputs[Staircase2A03::INPUT_SYNC];
+            sync.channels = 1;
+            for (auto& output : module->outputs) output.channels = 1;
+            std::vector<float> samples;
+            // Allow the chip frame sequencer to load the triangle linear counter.
+            for (int frame = 0; frame < 1536; ++frame) {
+                sync.setVoltage(frame == 1024 + offset ? pulse : 0.f);
+                module->process(args);
+                if (frame >= 1024) samples.push_back(module->outputs[Ricoh2A03::TRIANGLE].getVoltage());
+            }
+            return samples;
+        };
+        const auto baseline = render(0);
+        CATCH_CHECK(render(.019f) == baseline);
+        CATCH_CHECK(render(.020f) != baseline);
+    }
+    rack::contextSet(nullptr);
 }

@@ -111,16 +111,12 @@ struct Contour : Module {
         auto& gateInput = inputs[INPUT_GATE + lane];
         const float gateVoltage = channel < static_cast<unsigned>(gateInput.getChannels())
             ? gateInput.getVoltage(channel) : 0.f;
-        // Compare voltage thresholds directly: rescale() can round 0.01 V
-        // slightly above zero and prevent a held gate from rearming.
-        const float gateCV = gateVoltage >= 2.f ? 1.f : gateVoltage <= 0.01f ? 0.f : 0.5f;
-        const bool gate = gateTrigger[lane][channel].process(gateCV);
+        const bool gate = gateTrigger[lane][channel].process(gateSignal(gateVoltage));
         // get the trigger from the re-trigger input
         auto& retrigInput = inputs[INPUT_RETRIG + lane];
         const float retrigVoltage = channel < static_cast<unsigned>(retrigInput.getChannels())
             ? retrigInput.getVoltage(channel) : 0.f;
-        const float retrigCV = retrigVoltage >= 2.f ? 1.f : retrigVoltage <= 0.01f ? 0.f : 0.5f;
-        const bool retrig = retrigTrigger[lane][channel].process(retrigCV);
+        const bool retrig = retrigTrigger[lane][channel].process(gateSignal(retrigVoltage));
         // OR the two boolean values together
         return gate || retrig;
     }
@@ -153,15 +149,7 @@ struct Contour : Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     inline void process(const ProcessArgs& args) final {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < NUM_INPUTS; port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < NUM_OUTPUTS; port++)
-            outputs[port].setChannels(channels);
+        const unsigned channels = updatePolyphony(*this);
         // Detect every host-sample edge before advancing the slower chip clock.
         // Disconnected voices also see key-off so reconnecting cannot revive a
         // frozen envelope or stale high gate. All storage/work is bounded to 32.
@@ -198,7 +186,6 @@ struct Contour : Module {
                     for (unsigned channel = 0; channel < channels; channel++)
                         active += static_cast<int>(apus[lane][channel].getStage()) == i + 1;
                     active /= channels;
-                    // const auto active = static_cast<int>(apus[lane][0].getStage()) == i + 1;
                     // go in BGR order so blue can be set first
                     lights[LIGHT_ATTACK + 3 * lane + 6 * i + 2].setSmoothBrightness(active, sample_time);
                     // zero out the value if polyphonic

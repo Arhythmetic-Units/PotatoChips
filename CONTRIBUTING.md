@@ -134,6 +134,15 @@ clock/gate behavior.
 Fixture provenance and tolerances are documented in `test/rack/fixtures/README.md`. These checks do not replace
 graphical or audible Rack checks.
 
+Run `make benchmark-modules` from the repository root with the same Rack
+SDK to measure all 15 audio modules. Each combination of 1, 4 and 16 channels
+at 44.1, 48 and 96 kHz warms up for 32 blocks and times 200 blocks of 64
+frames. The harness connects every output, drives the first input with
+0.01 V per channel index, holds named gates at 5 V and feeds named audio
+inputs 1 V. It reports median, p99, maximum and block budget in microseconds.
+These are isolated module timings. Repeat runs under comparable host load
+and compiler flags before drawing performance conclusions.
+
 DSP exceptions use `std::runtime_error` without a Rack substitute. PCM's
 numeric comparison overloads permit either Catch2 include order.
 

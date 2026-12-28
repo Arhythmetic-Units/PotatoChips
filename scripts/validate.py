@@ -60,11 +60,13 @@ def package(path):
 
 
 def manuals(directory):
-    """Spec 004's strict publication gate; current legacy PDFs may fail."""
+    """Check the published filename, PDF title and printed release identity."""
     expected = [m for m in MANIFEST['modules'] if not m.get('disabled') and m.get('manualUrl')]
     if len(expected) != 15:
         raise ValueError('Review manual inventory when enabled modules change')
     names = {Path(urlparse(m['manualUrl']).path).name for m in expected}
+    if len(names) != len(expected):
+        raise ValueError('Each manual needs a distinct release filename')
     if {p.name for p in directory.glob('*.pdf')} != names:
         raise ValueError('Missing or unexpected manual PDF; require all 15 sound modules, no blanks/disabled entries')
     for module in expected:
@@ -75,10 +77,12 @@ def manuals(directory):
         author = re.search(r'^Author:\s*(.+)', info, re.M)
         if not title or not author or len(text.split()) < 100:
             raise ValueError(f'Missing metadata or meaningful text: {path.name}')
-        if module['name'].lower() not in (title[1] + ' ' + text).lower():
-            raise ValueError(f'Module identity missing: {path.name}')
+        expected_title = f"{module['name']} User Manual | v{MANIFEST['version']}"
+        if title[1].strip() != expected_title:
+            raise ValueError(f'Wrong module or version in PDF title: {path.name}')
+        pages = [page for page in text.split('\f') if page.strip()]
         version = r'(?<![\w.])v?' + re.escape(MANIFEST['version']) + r'(?![\w.])'
-        if not re.search(version, text) or '??' in text:
+        if not all(re.search(version, page) for page in pages) or '??' in text:
             raise ValueError(f'Wrong/missing version or unresolved references: {path.name}')
 
 

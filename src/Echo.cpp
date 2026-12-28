@@ -175,50 +175,43 @@ struct Echo : Module {
 
     /// @brief Return the value of the stereo input from the panel.
     ///
-    /// @param args the sample arguments (sample rate, sample time, etc.)
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param channel the polyphonic channel to get the audio input for
     /// @param lane the stereo delay lane to get the input voltage for
-    /// @returns the 8-bit stereo input for the given lane
+    /// @returns the signed 16-bit input for the given lane
     ///
-    inline int16_t getInput(const ProcessArgs& args, const unsigned& channel, const unsigned& lane) {
+    inline int16_t getInput(float meterTime, const unsigned& channel, const unsigned& lane) {
         const float normal = lane ? inputs[INPUT_AUDIO + lane - 1].getVoltage(channel) : 0.f;
         const float gain = params[PARAM_GAIN + lane].getValue();
         const float input = gain * Math::Eurorack::fromAC(inputs[INPUT_AUDIO + lane].getNormalVoltage(normal, channel));
-        inputVUMeter[lane].process(args.sampleTime, input);
+        inputVUMeter[lane].process(meterTime, input);
         static constexpr float MAX = std::numeric_limits<int16_t>::max();
         return MAX * Math::clip(input, -1.f, 1.f);
     }
 
-    /// @brief Return the clean value of the stereo input from the panel.
+    /// @brief Route gained audio directly to one output.
     ///
-    /// @param args the sample arguments (sample rate, sample time, etc.)
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param channel the polyphonic channel to get the audio input for
     /// @param lane the stereo delay lane to get the input voltage for
-    /// @returns the 8-bit stereo input for the given lane
     ///
-    inline void bypassChannel(const ProcessArgs& args, const unsigned& channel, const unsigned& lane) {
-        // update the FIR Coefficients (so the lights still respond in bypass)
-        for (unsigned i = 0; i < SonyS_DSP::Echo::FIR_COEFFICIENT_COUNT; i++)
-            apu[channel].setFIR(i, getFIRCoefficient(channel, i));
+    inline void bypassChannel(float meterTime, const unsigned& channel, const unsigned& lane) {
         // get the normal voltage from the left/right pair
         const float gain = params[PARAM_GAIN + lane].getValue();
         const float normal = lane ? inputs[INPUT_AUDIO + lane - 1].getVoltage(channel) : 0.f;
         const float voltage = gain * inputs[INPUT_AUDIO + lane].getNormalVoltage(normal, channel);
         // process the input on the VU meter
-        inputVUMeter[lane].process(args.sampleTime, Math::Eurorack::fromAC(voltage));
-        outputVUMeter[lane].process(args.sampleTime, Math::Eurorack::fromAC(voltage));
+        inputVUMeter[lane].process(meterTime, Math::Eurorack::fromAC(voltage));
+        outputVUMeter[lane].process(meterTime, Math::Eurorack::fromAC(voltage));
         outputs[OUTPUT_AUDIO + lane].setVoltage(voltage, channel);
     }
 
     /// @brief Process the CV inputs for the given channel.
     ///
-    /// @param args the sample arguments (sample rate, sample time, etc.)
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param channel the polyphonic channel to process the CV inputs to
     ///
-    inline void processChannel(const ProcessArgs& args, const unsigned& channel) {
-        // update the FIR Coefficients
-        for (unsigned i = 0; i < SonyS_DSP::Echo::FIR_COEFFICIENT_COUNT; i++)
-            apu[channel].setFIR(i, getFIRCoefficient(channel, i));
+    inline void processChannel(float meterTime, const unsigned& channel) {
         // update the delay parameters
         apu[channel].setDelay(getDelay(channel));
         apu[channel].setFeedback(getFeedback(channel));
@@ -226,16 +219,16 @@ struct Echo : Module {
         apu[channel].setMixRight(getMix(channel, SonyS_DSP::StereoSample::RIGHT));
         // run a stereo sample through the echo buffer + filter
         auto output = apu[channel].run(
-            getInput(args, channel, SonyS_DSP::StereoSample::LEFT),
-            getInput(args, channel, SonyS_DSP::StereoSample::RIGHT)
+            getInput(meterTime, channel, SonyS_DSP::StereoSample::LEFT),
+            getInput(meterTime, channel, SonyS_DSP::StereoSample::RIGHT)
         );
         // write the stereo output to the ports
         for (unsigned i = 0; i < SonyS_DSP::StereoSample::CHANNELS; i++) {
-            // get the sample in [0, 1] (clipped by the finite precision of the
+            // get the signed sample near [-1, 1] (clipped by the finite precision of the
             // emulation)
             const float sample = output.samples[i] / static_cast<float>(std::numeric_limits<int16_t>::max());
             // approximate the VU meter by scaling the sample slightly
-            outputVUMeter[i].process(args.sampleTime, 1.2 * sample);
+            outputVUMeter[i].process(meterTime, 1.2 * sample);
             // set the output
             outputs[OUTPUT_AUDIO + i].setVoltage(5.f * sample, channel);
         }
@@ -246,25 +239,21 @@ struct Echo : Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     inline void process(const ProcessArgs& args) final {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < NUM_INPUTS; port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < NUM_OUTPUTS; port++)
-            outputs[port].setChannels(channels);
-        if (params[PARAM_BYPASS].getValue()) {  // bypass the chip emulator
-            for (unsigned channel = 0; channel < channels; channel++) {
-                for (unsigned i = 0; i < SonyS_DSP::StereoSample::CHANNELS; i++) {
-                    bypassChannel(args, channel, i);
-                    apu[channel].run(0, 0);
-                }
+        const unsigned channels = updatePolyphony(*this);
+        const float meterTime = args.sampleTime / channels;
+        const bool bypass = params[PARAM_BYPASS].getValue();
+        for (unsigned channel = 0; channel < channels; ++channel) {
+            // Keep FIR modulation and indicators live during bypass.
+            for (unsigned i = 0; i < SonyS_DSP::Echo::FIR_COEFFICIENT_COUNT; ++i)
+                apu[channel].setFIR(i, getFIRCoefficient(channel, i));
+            if (bypass) {
+                for (unsigned lane = 0; lane < SonyS_DSP::StereoSample::CHANNELS; ++lane)
+                    bypassChannel(meterTime, channel, lane);
+                // One call advances both sides of the stereo delay.
+                apu[channel].run(0, 0);
+            } else {
+                processChannel(meterTime, channel);
             }
-        } else {  // process audio samples on the chip engine.
-            for (unsigned channel = 0; channel < channels; channel++)
-                processChannel(args, channel);
         }
         if (lightDivider.process()) {  // update the LEDs on the panel
             setVULight3(inputVUMeter[0], &lights[LIGHT_VU_INPUT]);

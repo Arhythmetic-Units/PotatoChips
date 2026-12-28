@@ -23,7 +23,6 @@ Pitch, FM and Level normal across A, B and C, starting at 0, 5 and 10\,V.
 Envelope V/OCT inherits Pulse C pitch when empty. The configured envelope
 FM parameter is not applied by the current processing path.
 
-Sync detects rising edges at 2\,V and rearms below 0.01\,V. Pulse sync forwards
-A to B to C, then to envelope sync. Patch Pulse A Sync explicitly when you
-need a known reset source: its empty-input fallback currently reads the
-preceding envelope-mode input instead of a fixed zero.
+Sync triggers at 2\,V and rearms at or below 0.01\,V. Sync A defaults to
+0\,V and feeds B, then C, then envelope sync. Patch any later socket to
+replace the signal from that point onward.

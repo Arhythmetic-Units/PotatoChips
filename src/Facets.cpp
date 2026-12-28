@@ -15,6 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include <atomic>
 #include "plugin.hpp"
 #include "dsp/mi_edges/wavetable.hpp"
 #include "dsp/trigger_threshold.hpp"
@@ -60,6 +61,11 @@ struct Facets : rack::Module {
         NUM_LIGHTS
     };
 
+    using Shape = Oscillator::MutableIntstrumentsEdges::DigitalOscillator::Shape;
+    static constexpr int SHAPES = static_cast<int>(Shape::Count);
+    /// Menu and patch selection. Only the engine writes the oscillators.
+    std::atomic<uint8_t> shapes[NUM_VOICES];
+
     /// the digital oscillator instance (1 for each channel)
     Oscillator::MutableIntstrumentsEdges::DigitalOscillator oscillator[PORT_MAX_CHANNELS][NUM_VOICES];
 
@@ -85,6 +91,7 @@ struct Facets : rack::Module {
     Facets() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned i = 0; i < NUM_VOICES; i++) {
+            shapes[i] = 0;
             std::string name = "Voice " + std::to_string(i + 1);
             configParam(PARAM_FREQ + i, -2.5f, 2.5f, 0.f, name + " Frequency", " Hz", 2, dsp::FREQ_C4);
             configParam(PARAM_FM + i, -1.f, 1.f, 0.f, name + " FM");
@@ -105,16 +112,15 @@ struct Facets : rack::Module {
     /// @brief Respond to the module being randomized by the engine.
     inline void onRandomize() override {
         for (unsigned voice = 0; voice < NUM_VOICES; voice++) {
-            const auto shape = static_cast<Oscillator::MutableIntstrumentsEdges::DigitalOscillator::Shape>(random::u32() % 6);
-            for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel++) {
-                oscillator[channel][voice].setShape(shape);
-            }
+            shapes[voice] = random::u32() % SHAPES;
         }
     }
 
     /// @brief Respond to the module being reset by the engine.
     void onReset() override {
         // reset the CV and light divider clocks
+        for (auto& shape : shapes) shape = 0;
+        for (auto& trigger : triggers) trigger.reset();
         cvDivider.reset();
         lightDivider.reset();
         // reset the audio processing unit for all poly channels
@@ -131,7 +137,7 @@ struct Facets : rack::Module {
         json_t* rootJ = json_object();
         for (unsigned voice = 0; voice < NUM_VOICES; voice++) {
             const auto key = "shape" + std::to_string(voice + 1);
-            const auto value = static_cast<int>(oscillator[0][voice].getShape());
+            const auto value = shapes[voice].load();
             json_object_set_new(rootJ, key.c_str(), json_integer(value));
         }
         return rootJ;
@@ -145,12 +151,8 @@ struct Facets : rack::Module {
         for (unsigned voice = 0; voice < NUM_VOICES; voice++) {
             const auto key = "shape" + std::to_string(voice + 1);
             json_t* shapeObject = json_object_get(rootJ, key.c_str());
-            if (shapeObject) {
-                for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel++) {
-                    auto shape = static_cast<Oscillator::MutableIntstrumentsEdges::DigitalOscillator::Shape>(json_integer_value(shapeObject));
-                    oscillator[channel][voice].setShape(shape);
-                }
-            }
+            if (validChoice(shapeObject, SHAPES))
+                shapes[voice] = static_cast<uint8_t>(json_integer_value(shapeObject));
         }
     }
 
@@ -163,21 +165,11 @@ struct Facets : rack::Module {
     float getFrequency(const unsigned& oscillator, const unsigned& channel) {
         // get the pitch from the parameter and control voltage
         float pitch = params[PARAM_FREQ + oscillator].getValue();
-        // get the normalled input voltage based on the voice index. Voice 0
-        // has no prior voltage, and is thus normalled to 0V. Reset this port's
-        // voltage afterward to propagate the normalling chain forward.
-        const auto normalPitch = oscillator ? inputs[INPUT_FREQ + oscillator - 1].getVoltage(channel) : 0.f;
-        const auto pitchCV = inputs[INPUT_FREQ + oscillator].getNormalVoltage(normalPitch, channel);
-        inputs[INPUT_FREQ + oscillator].setVoltage(pitchCV, channel);
+        const auto pitchCV = normalChain(&inputs[INPUT_FREQ], oscillator, channel, 0.f);
         pitch += pitchCV;
         // get the attenuverter parameter value
         const auto att = params[PARAM_FM + oscillator].getValue();
-        // get the normalled input voltage based on the voice index. Voice 0
-        // has no prior voltage, and is thus normalled to 5V. Reset this port's
-        // voltage afterward to propagate the normalling chain forward.
-        const auto normalMod = oscillator ? inputs[INPUT_FM + oscillator - 1].getVoltage(channel) : 5.f;
-        const auto mod = inputs[INPUT_FM + oscillator].getNormalVoltage(normalMod, channel);
-        inputs[INPUT_FM + oscillator].setVoltage(mod, channel);
+        const auto mod = normalChain(&inputs[INPUT_FM], oscillator, channel, 5.f);
         pitch += att * mod / 5.f;
         // convert the pitch to frequency based on standard exponential scale
         return Math::clip(rack::dsp::FREQ_C4 * powf(2.0, pitch), 0.0f, 20000.0f);
@@ -192,12 +184,7 @@ struct Facets : rack::Module {
     inline float getVolume(const unsigned& oscillator, const unsigned& channel) {
         // get the level from the parameter knob
         auto level = params[PARAM_LEVEL + oscillator].getValue();
-        // get the normalled input voltage based on the voice index. Voice 0
-        // has no prior voltage, and is thus normalled to 10V. Reset this port's
-        // voltage afterward to propagate the normalling chain forward.
-        const auto normal = oscillator ? inputs[INPUT_LEVEL + oscillator - 1].getVoltage(channel) : 10.f;
-        const auto voltage = inputs[INPUT_LEVEL + oscillator].getNormalVoltage(normal, channel);
-        inputs[INPUT_LEVEL + oscillator].setVoltage(voltage, channel);
+        const auto voltage = normalChain(&inputs[INPUT_LEVEL], oscillator, channel, 10.f);
         // apply the control voltage to the level. Normal to a constant
         // 10V source instead of checking if the cable is connected
         level = roundf(level * Math::Eurorack::fromDC(voltage));
@@ -213,17 +200,8 @@ struct Facets : rack::Module {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) {
         for (unsigned voice = 0; voice < NUM_VOICES; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
-            // set the envelope mode light in RGB order
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
+            // set the waveform light in RGB order
             const auto shape = static_cast<int>(oscillator[0][voice].getShape()) + 1;
             auto deltaTime = args.sampleTime * lightDivider.getDivision();
             bool red = shape & 0x4;
@@ -237,21 +215,17 @@ struct Facets : rack::Module {
 
     /// @brief Process a sample.
     void process(const ProcessArgs &args) override {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < inputs.size(); port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < outputs.size(); port++)
-            outputs[port].setChannels(channels);
+        const unsigned channels = updatePolyphony(*this);
         // Set the shape parameter for each voice
         for (unsigned voice = 0; voice < NUM_VOICES; voice++) {
+            auto shape = shapes[voice].load();
             if (triggers[voice].process(params[PARAM_SHAPE + voice].getValue())) {
-                for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel++) {
-                    oscillator[channel][voice].cycleShape();
-                }
+                const uint8_t next = (shape + 1) % SHAPES;
+                if (shapes[voice].compare_exchange_strong(shape, next)) shape = next;
+            }
+            if (oscillator[0][voice].getShape() != static_cast<Shape>(shape)) {
+                for (auto& channel : oscillator)
+                    channel[voice].setShape(static_cast<Shape>(shape));
             }
         }
         // process audio samples on the DSP engines.
@@ -271,7 +245,7 @@ struct Facets : rack::Module {
                 outputs[OUTPUT_AUDIO + voice].setVoltage(Math::Eurorack::toAC(output), channel);
             }
         }
-        processLights(args, channels);
+        if (lightDivider.process()) processLights(args, channels);
     }
 };
 
@@ -326,12 +300,11 @@ struct FacetsWidget : rack::ModuleWidget {
             /// the voice to update the shape of
             unsigned voice = 0;
             /// the selected shape for this menu item
-            Oscillator::MutableIntstrumentsEdges::DigitalOscillator::Shape shape;
+            uint8_t shape;
 
             /// Respond to an action update to this item
             void onAction(const event::Action& e) override {
-                for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel ++)
-                    module->oscillator[channel][voice].setShape(shape);
+                module->shapes[voice] = shape;
             }
         };
 
@@ -345,14 +318,13 @@ struct FacetsWidget : rack::ModuleWidget {
             /// @brief Create a child menu with selections for oscillator shapes.
             Menu* createChildMenu() override {
                 Menu* menu = new Menu;
-                for (int i = 0; i < 6; i++) {
-                    auto shape = static_cast<Oscillator::MutableIntstrumentsEdges::DigitalOscillator::Shape>(i);
+                for (int i = 0; i < Facets::SHAPES; i++) {
                     ShapeValueItem* item = new ShapeValueItem;
                     item->text = LABELS[i];
-                    item->rightText = CHECKMARK(module->oscillator[0][voice].getShape() == shape);
+                    item->rightText = CHECKMARK(module->shapes[voice] == i);
                     item->module = module;
                     item->voice = voice;
-                    item->shape = shape;
+                    item->shape = i;
                     menu->addChild(item);
                 }
                 return menu;

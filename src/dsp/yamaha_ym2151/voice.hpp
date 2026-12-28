@@ -83,7 +83,8 @@ class Voice : private ymfm::ymfm_interface {
             history[side][history_pos] = output.data[side] / 32768.f;
             double sum = 0;
             for (unsigned tap = 0; tap < FILTER_TAPS; ++tap)
-                sum += coefficients[tap] * history[side][(history_pos + FILTER_TAPS - tap) % FILTER_TAPS];
+                sum += coefficients[tap] *
+                       history[side][(history_pos + FILTER_TAPS - tap) % FILTER_TAPS];
             previous[side] = current[side];
             current[side] = static_cast<float>(sum);
         }
@@ -107,11 +108,13 @@ class Voice : private ymfm::ymfm_interface {
         chip.save_restore(snapshot);
         chip.invalidate_caches();
         pitch_pending = false;
-        desired.fill(0); dirty.fill(false);
+        desired.fill(0);
+        dirty.fill(false);
         control_read = control_count = event_read = event_count = 0;
         startup_writes = 0;
         clocks = busy_end = accepted_keys = rejected_events = 0;
-        phase = 0; history_pos = 0;
+        phase = 0;
+        history_pos = 0;
         for (unsigned side = 0; side < 2; ++side) {
             std::fill(history[side], history[side] + FILTER_TAPS, 0.f);
             previous[side] = current[side] = 0;
@@ -128,8 +131,8 @@ class Voice : private ymfm::ymfm_interface {
         double sum = 0;
         for (unsigned i = 0; i < FILTER_TAPS; ++i) {
             double x = i - (FILTER_TAPS - 1) * 0.5;
-            double window = 0.42 - 0.5 * std::cos(2 * pi * i / (FILTER_TAPS - 1))
-                + 0.08 * std::cos(4 * pi * i / (FILTER_TAPS - 1));
+            double window = 0.42 - 0.5 * std::cos(2 * pi * i / (FILTER_TAPS - 1)) +
+                            0.08 * std::cos(4 * pi * i / (FILTER_TAPS - 1));
             coefficients[i] = std::sin(2 * pi * cutoff * x) / (pi * x) * window;
             sum += coefficients[i];
         }
@@ -172,7 +175,8 @@ class Voice : private ymfm::ymfm_interface {
     void pitch(float volts) {
         static const uint8_t codes[12] = {0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14};
         double semitones = std::isfinite(volts) ? 47.0 + 12.0 * volts : 47.0;
-        int steps = static_cast<int>(std::round(std::max(0.0, std::min(95.984375, semitones)) * 64));
+        int steps =
+            static_cast<int>(std::round(std::max(0.0, std::min(95.984375, semitones)) * 64));
         int note = steps / 64;
         // Queue one transaction, then snapshot both values at its first write.
         const uint8_t kc = static_cast<uint8_t>((note / 12) * 16 + codes[note % 12]);
@@ -189,15 +193,19 @@ class Voice : private ymfm::ymfm_interface {
     /// @brief Render normalized decoded stereo DAC output, without normalling.
     void process(float* output) {
         phase += NATIVE_RATE / host_rate;
-        while (phase >= 1) { native_step(); phase -= 1; }
+        while (phase >= 1) {
+            native_step();
+            phase -= 1;
+        }
         for (unsigned side = 0; side < 2; ++side)
-            output[side] = previous[side] + static_cast<float>(phase) * (current[side] - previous[side]);
+            output[side] =
+                previous[side] + static_cast<float>(phase) * (current[side] - previous[side]);
     }
 
     /// @brief Owned heap payload; allocator bookkeeping is host-dependent.
     size_t heap_bytes() const {
-        return reset_state.capacity() + 8 * sizeof(ymfm::fm_channel<ymfm::opm_registers>)
-            + 32 * sizeof(ymfm::fm_operator<ymfm::opm_registers>);
+        return reset_state.capacity() + 8 * sizeof(ymfm::fm_channel<ymfm::opm_registers>) +
+               32 * sizeof(ymfm::fm_operator<ymfm::opm_registers>);
     }
     unsigned queued_keys() const { return event_count; }
     unsigned queued_controls() const { return control_count; }

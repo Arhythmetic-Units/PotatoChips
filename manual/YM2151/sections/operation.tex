@@ -42,15 +42,15 @@ Unplugging R does not change L. Noise follows operator 4's envelope and VOL,
 and is audible only when the chosen algorithm routes that operator to output.
 
 \manualchapter{CPU and troubleshooting}{sec:practical}
-The production engine is the pinned ymfm OPM core with mechanical C++11
-compatibility changes. Nuked-OPM is retained only as an independent test
-reference: the initial 16-chip prototype exceeded one thread's real-time
-budget. On the local macOS arm64 validation machine, production Rack-module
-benchmarks at 44.1, 48 and 96\,kHz with 64/256-frame workloads measured
-roughly 10--12\% median callback time for 16 lanes, single-threaded.
-These are headless production-module measurements, not a guarantee for every
-machine or a complete patch. Leave headroom for other modules and audio I/O.
+\subsection{Manage CPU load}
+Each active lane runs its own YM2151 emulation. A wide modulation cable
+can keep 16 voices active even with one note held. If audio breaks up,
+check the widest input first. Reduce the voice count on your MIDI-CV
+module and match the widths of the modulation cables. A larger audio
+buffer can give Rack more time to process each block at the cost of
+extra latency.
 
+\subsection{Check the signal path}
 If silent, check GATE, output routing, carrier VOL and AR. If a held sound
 fades, reduce SR or D1 and inspect SL. If AM does nothing, enable AM on an
 audible operator and raise AMD and AMS. If a patch changes when a poly cable

@@ -27,11 +27,100 @@
 #include <plugin.hpp>
 #define CATCH_CONFIG_PREFIX_ALL
 #include "catch_amalgamated.hpp"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <vector>
 #include <fstream>
 #include <iomanip>
 #include <memory>
 #include <sstream>
 extern void init(rack::Plugin*);
+
+namespace {
+/// @brief Verify invalid patch fields leave the existing selection intact.
+void checkPatchData(rack::engine::Module& module, const std::string& slug) {
+    const char* key = nullptr;
+    int count = 0;
+    if (slug == "Blocks") {
+        key = "shape1";
+        count = 6;
+    } else if (slug == "AY_3_8910") {
+        key = "envMode";
+        count = 8;
+    } else if (slug == "SuperVCA") {
+        key = "filterMode";
+        count = 4;
+    }
+    if (key) {
+        json_t* patch = json_object();
+        json_object_set_new(patch, key, json_integer(count - 1));
+        module.dataFromJson(patch);
+        for (auto value : {json_integer(-1), json_integer(count), json_integer(256),
+                           json_real(1.5), json_string("bad")}) {
+            json_object_set_new(patch, key, value);
+            module.dataFromJson(patch);
+            json_t* state = module.dataToJson();
+            CATCH_CHECK(json_integer_value(json_object_get(state, key)) == count - 1);
+            json_decref(state);
+        }
+        json_decref(patch);
+    }
+    if (slug != "106" && slug != "GBS") return;
+    json_t* patch = json_object();
+    json_t* table = json_array();
+    json_object_set_new(patch, "wavetable0", table);
+    for (int i = 0; i < 32; ++i) json_array_append_new(table, json_integer(15));
+    module.dataFromJson(patch);
+    json_array_set_new(table, 0, json_integer(0));
+    for (auto value : {json_integer(-1), json_integer(16), json_integer(256),
+                       json_null(), json_real(1.5)}) {
+        json_array_set_new(table, 31, value);
+        module.dataFromJson(patch);
+    }
+    json_array_remove(table, 31);
+    module.dataFromJson(patch);
+    json_t* state = module.dataToJson();
+    json_t* saved = json_object_get(state, "wavetable0");
+    CATCH_CHECK(json_array_size(saved) == 32);
+    for (int i = 0; i < 32; ++i)
+        CATCH_CHECK(json_integer_value(json_array_get(saved, i)) == 15);
+    json_decref(state);
+    json_decref(patch);
+}
+
+/// @brief Compare meter decay after a shared impulse at two cable widths.
+void checkMeters(rack::Model& model) {
+    const bool echo = model.slug == "SuperEcho";
+    if (!echo && model.slug != "SuperVCA") return;
+    for (bool bypass : {false, true}) {
+        float mono[12] = {};
+        for (int channels : {1, 16}) {
+            std::unique_ptr<rack::engine::Module> module(model.createModule());
+            module->params.back().setValue(bypass);
+            // The first audio input follows filter and level CV on SuperVCA.
+            auto& input = module->inputs[echo ? 0 : 3];
+            input.channels = channels;
+            rack::engine::Module::ProcessArgs args = {};
+            args.sampleRate = 48000;
+            args.sampleTime = 1.f / args.sampleRate;
+            for (int frame = 0; frame < 1024; ++frame) {
+                for (int c = 0; c < channels; ++c)
+                    input.setVoltage(frame < 32 ? 5.f : 0.f, c);
+                module->process(args);
+            }
+            for (int i = 0; i < 12; ++i) {
+                const float brightness = module->lights[i].getBrightness();
+                if (channels == 1) mono[i] = brightness;
+                else CATCH_CHECK(brightness == Catch::Approx(mono[i]).margin(.001));
+            }
+        }
+        CATCH_CHECK(mono[1] > 0);
+        if (bypass) CATCH_CHECK(mono[7] > 0);
+    }
+}
+}  // namespace
 
 CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
     rack::Context context;
@@ -39,7 +128,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
     context.engine = new rack::engine::Engine;
     rack::Plugin plugin;
     plugin.slug = "KautenjaDSP-PotatoChips";
-    plugin.version = "2.1.0";
+    plugin.version = "2.1.1";
     init(&plugin);
     rack::plugin::plugins.push_back(&plugin);
     CATCH_REQUIRE(plugin.models.size() == 17);
@@ -68,6 +157,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         context.engine->setSampleRate(48000.f);
         std::unique_ptr<rack::engine::Module> module(model->createModule());
         CATCH_INFO(model->slug);
+        checkMeters(*model);
         json_t* saved = module->toJson();
         std::unique_ptr<rack::engine::Module> restored(model->createModule());
         restored->fromJson(saved);
@@ -79,6 +169,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         json_decref(after);
         for (unsigned i = 0; i < module->params.size(); ++i)
             CATCH_CHECK(module->params[i].getValue() == restored->params[i].getValue());
+        checkPatchData(*restored, model->slug);
         out << model->slug << ' ' << module->params.size() << ' ' << module->inputs.size()
             << ' ' << module->outputs.size() << ' ' << module->lights.size() << '\n';
         for (auto quantity : module->paramQuantities)
@@ -188,6 +279,61 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         json_decref(patch);
     }
     CATCH_CHECK(patchModuleCount > 40);
+    rack::plugin::plugins.clear();
+    rack::contextSet(nullptr);
+}
+
+CATCH_TEST_CASE("Module process timing at fixed polyphony", "[.][benchmark]") {
+    rack::Context context;
+    rack::contextSet(&context);
+    context.engine = new rack::engine::Engine;
+    rack::Plugin plugin;
+    plugin.slug = "KautenjaDSP-PotatoChips";
+    plugin.version = "2.1.1";
+    init(&plugin);
+    rack::plugin::plugins.push_back(&plugin);
+    std::puts("model,rate,channels,frames,median_us,p99_us,max_us,budget_us");
+    for (auto model : plugin.models) {
+        if (model->slug.find("Blank") != std::string::npos) continue;
+        for (float rate : {44100.f, 48000.f, 96000.f}) {
+            context.engine->setSampleRate(rate);
+            for (int channels : {1, 4, 16}) {
+                std::unique_ptr<rack::engine::Module> module(model->createModule());
+                for (auto& output : module->outputs) output.channels = 1;
+                for (size_t i = 0; i < module->inputs.size(); ++i) {
+                    const auto& name = module->inputInfos[i]->name;
+                    const bool gate = name.find("Gate") != std::string::npos;
+                    const bool audio = name.find("Audio") != std::string::npos;
+                    if (i != 0 && !gate && !audio) continue;
+                    module->inputs[i].channels = channels;
+                    for (int c = 0; c < channels; ++c)
+                        module->inputs[i].setVoltage(gate ? 5.f : audio ? 1.f : c * .01f, c);
+                }
+                rack::engine::Module::ProcessArgs args = {};
+                args.sampleRate = rate;
+                args.sampleTime = 1.f / rate;
+                auto block = [&]() {
+                    for (int frame = 0; frame < 64; ++frame) {
+                        module->process(args);
+                        ++args.frame;
+                    }
+                };
+                for (int i = 0; i < 32; ++i) block();
+                CATCH_REQUIRE(module->outputs.front().getChannels() == channels);
+                using Clock = std::chrono::steady_clock;
+                std::vector<double> samples(200);
+                for (auto& sample : samples) {
+                    const auto start = Clock::now();
+                    block();
+                    sample = std::chrono::duration<double, std::micro>(Clock::now() - start).count();
+                }
+                std::sort(samples.begin(), samples.end());
+                std::printf("%s,%.0f,%d,64,%.3f,%.3f,%.3f,%.3f\n", model->slug.c_str(),
+                    rate, channels, (samples[99] + samples[100]) / 2, samples[197],
+                    samples.back(), 64e6 / rate);
+            }
+        }
+    }
     rack::plugin::plugins.clear();
     rack::contextSet(nullptr);
 }

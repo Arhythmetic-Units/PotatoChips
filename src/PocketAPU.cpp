@@ -168,16 +168,7 @@ struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
     /// @returns a new JSON object with this module's state stored into it
     ///
     json_t* dataToJson() final {
-        json_t* rootJ = json_object();
-        for (int table = 0; table < NUM_WAVEFORMS; table++) {
-            json_t* array = json_array();
-            for (int sample = 0; sample < SAMPLES_PER_WAVETABLE; sample++)
-                json_array_append_new(array, json_integer(wavetable[table][sample]));
-            auto key = "wavetable" + std::to_string(table);
-            json_object_set_new(rootJ, key.c_str(), array);
-        }
-
-        return rootJ;
+        return waveBank->toJson();
     }
 
     /// @brief Load the module's state from a JSON object.
@@ -185,17 +176,14 @@ struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
     /// @param rootJ a JSON object with state data to load into this module
     ///
     void dataFromJson(json_t* rootJ) final {
-        for (int table = 0; table < NUM_WAVEFORMS; table++) {
-            auto key = "wavetable" + std::to_string(table);
-            json_t* data = json_object_get(rootJ, key.c_str());
-            if (data) {
-                for (int sample = 0; sample < SAMPLES_PER_WAVETABLE; sample++)
-                    wavetable[table][sample] = json_integer_value(json_array_get(data, sample));
-            }
-        }
+        waveBank->fromJson(rootJ);
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        lfsr[channel].reset();
+    }
+
     /// @brief Get the frequency for the given oscillator
     ///
     /// @param oscillator the oscillator to return the frequency for
@@ -261,13 +249,12 @@ struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
     ///
     inline float getWavetablePosition(unsigned channel) {
         auto param = params[PARAM_WAVETABLE].getValue();
-        // auto att = params[PARAM_WAVETABLE_ATT].getValue();
         // get the CV as 1V per wave-table
         auto normalMod = inputs[INPUT_WAVETABLE - 1].getVoltage(channel);
         // rescale from a 7V range to the parameter space in [-5, 5]
         auto cv = rescale(inputs[INPUT_WAVETABLE].getNormalVoltage(normalMod, channel), -7.f, 7.f, -5.f, 5.f);
         // wave-tables are indexed maths style on panel, subtract 1 for CS style
-        return Math::clip(param + /*att * */ cv, 1.f, 5.f) - 1;
+        return Math::clip(param + cv, 1.f, 5.f) - 1;
     }
 
     /// @brief Return the period of the noise oscillator from the panel controls.
@@ -351,7 +338,7 @@ struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
     /// @param channel the polyphonic channel to process the CV inputs to
     ///
     inline void processCV(const ProcessArgs& args, const unsigned& channel) final {
-        lfsr[channel].process(rescale(inputs[INPUT_LFSR].getVoltage(channel), 0.01f, 2.f, 0.f, 1.f));
+        lfsr[channel].process(gateSignal(inputs[INPUT_LFSR].getVoltage(channel)));
         // turn on the power
         apu[channel].write(NintendoGBS::POWER_CONTROL_STATUS, 0b10000000);
         // set the global volume
@@ -431,16 +418,7 @@ struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) final {
         for (unsigned voice = 0; voice < NintendoGBS::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
         }
     }
 };

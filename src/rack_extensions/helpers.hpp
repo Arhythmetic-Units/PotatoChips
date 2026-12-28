@@ -18,7 +18,33 @@
 #ifndef KAUTENJA_RACK_HELPERS_HPP
 #define KAUTENJA_RACK_HELPERS_HPP
 
+#include <algorithm>
+#include <atomic>
+#include <cstdint>
 #include "rack.hpp"
+
+/// @brief Match outputs to the widest input, with one voice when unpatched.
+inline int updatePolyphony(rack::engine::Module& module) {
+    int channels = 1;
+    for (auto& input : module.inputs)
+        channels = std::max(channels, input.getChannels());
+    channels = std::min(channels, rack::engine::PORT_MAX_CHANNELS);
+    for (auto& output : module.outputs) output.setChannels(channels);
+    return channels;
+}
+
+/// @brief Map volts to low, hold or high without rounding at the boundaries.
+inline float gateSignal(float volts, float high = 2.f) {
+    return volts >= high ? 1.f : volts <= 0.01f ? 0.f : 0.5f;
+}
+
+static_assert(ATOMIC_CHAR_LOCK_FREE == 2, "Mode controls must be lock-free");
+
+/// @brief Reject invalid saved choices before narrowing to a chip register.
+inline bool validChoice(json_t* value, int count) {
+    return json_is_integer(value) && json_integer_value(value) >= 0
+        && json_integer_value(value) < count;
+}
 
 /// @brief Set the given 3-color VU meter light based on given VU meter.
 ///
@@ -31,7 +57,7 @@ inline void setVULight3(rack::dsp::VuMeter2& vuMeter, rack::engine::Light* light
     // set the red light based on total brightness and
     // brightness from 0dB to 3dB
     (light + 0)->setBrightness(brightness * vuMeter.getBrightness(0, 3));
-    // set the red light based on inverted total brightness and
+    // set the green light based on inverted total brightness and
     // brightness from -12dB to 0dB
     (light + 1)->setBrightness((1 - brightness) * vuMeter.getBrightness(-12, 0));
     // set the blue light to off

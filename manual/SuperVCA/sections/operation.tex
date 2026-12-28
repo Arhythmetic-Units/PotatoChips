@@ -15,11 +15,11 @@ feedback. Reduce Input Gain to avoid additional clipping.
 
 \subsection{Saved modes and polyphony}
 Parameters and the chosen filter mode are saved in patches. Reset selects
-Loud, and randomize chooses a mode. The current button updates a loudness
-compensation value that the context menu and patch recall do not update.
-If the recalled mode has a different level, cycle through the modes with the
-button to return to the desired one; this known inconsistency is recorded
-for a runtime fix. Filter history is not serialized.
+Loud, and randomize chooses a mode. Only the panel button updates loudness
+compensation. A mode chosen from the menu or recalled from a patch may
+sound quieter or louder. To restore the button's gain setting, lower your
+monitoring level and cycle back to the desired mode with the button.
+Rack does not save filter history.
 
 The widest input selects 1--16 channels for both lanes. Inputs read matching
 polyphonic channels rather than repeating a mono envelope across all of them.

@@ -208,3 +208,34 @@ CATCH_TEST_CASE("Echo mono and polyphonic wet audio matches the pre-fix module")
         CATCH_CHECK(echoAudio(rate, channels) == expected_hash);
     }
 }
+
+CATCH_TEST_CASE("Echo bypass preserves stereo delay and feedback timing") {
+    Host host;
+    auto module = std::make_unique<Echo>();
+    Module::ProcessArgs args = {};
+    args.sampleRate = 48000;
+    args.sampleTime = 1.f / args.sampleRate;
+    module->params[Echo::PARAM_DELAY].setValue(1);
+    module->params[Echo::PARAM_FEEDBACK].setValue(64);
+    module->params[Echo::PARAM_FIR_COEFFICIENT].setValue(0);
+    module->params[Echo::PARAM_FIR_COEFFICIENT + 7].setValue(127);
+    for (int side = 0; side < 2; ++side) {
+        module->params[Echo::PARAM_MIX + side].setValue(127);
+        module->inputs[Echo::INPUT_AUDIO + side].channels = 2;
+        module->outputs[side].channels = 1;
+    }
+    // One delay step holds 512 stereo frames. The second repeat is feedback.
+    for (int frame = 0; frame <= 1024; ++frame) {
+        module->params[Echo::PARAM_BYPASS].setValue(frame > 0 && frame <= 100);
+        for (int side = 0; side < 2; ++side)
+            module->inputs[Echo::INPUT_AUDIO + side].setVoltage(frame ? 0 : 4, side);
+        static_cast<Module&>(*module).process(args);
+        for (int side = 0; side < 2; ++side) {
+            CATCH_REQUIRE(module->outputs[side].getVoltage(1 - side) == 0);
+            const float output = module->outputs[side].getVoltage(side);
+            if (frame == 512) CATCH_CHECK(output > 3.8f);
+            else if (frame == 1024) CATCH_CHECK(output == Catch::Approx(1.95).margin(.05));
+            else if (frame) CATCH_REQUIRE(output == 0);
+        }
+    }
+}
