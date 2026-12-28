@@ -57,6 +57,7 @@ inventory change. OPX includes an explicit research gate for PCM/FM behavior.
 | [015](015-ym2414-voice-and-operator.md) | Voice 2414 and Operator 2414: OPZ waveforms, ratio/fixed frequency and modular PM | OPZ core/adapter, two modules, panels/manuals, native/frequency/PM tests | Planned; resolve extended chip controls and multiplexed writes, preserve the existing OPM core contract. |
 | [016](016-ym2413-voice-and-operator.md) | Voice 2413 and Operator 2413: OPLL presets/custom instrument, rhythm and modular PM | OPLL core/bank, two modules, panels/manuals, role/rhythm/PM tests | Planned; share OPL import with 014, verify instrument provenance and native operator-role behavior. |
 | [017](017-ymf271-voice-and-operator.md) | Voice 271 and Operator 271: OPX group modes, FM/PCM and modular PM | OPX core/adapter, sample assets/storage, two modules, panels/manuals, hybrid/PM tests | Planned; research waveform/PFM/loop gaps and prove C++11, fidelity, sample lifecycle and performance before UI work. |
+| [018](archive/018-audio-and-patch-state.md) | Echo timing, controls, patch validation and module benchmarks | `src/`, `test/rack/`, `mk/rack.mk` | Complete and archived for 2.1.1. |
 
 The archived specs establish the inventory, executable baseline, source
 organization, manual system, and capture tooling for subsequent work.

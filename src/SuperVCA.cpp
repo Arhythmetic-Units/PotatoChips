@@ -13,6 +13,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include <atomic>
 #include "plugin.hpp"
 #include "dsp/math.hpp"
 #include "dsp/eurorack.hpp"
@@ -29,7 +30,7 @@ struct SuperVCA : Module {
     static constexpr unsigned LANES = 2;
 
     /// the mode the filter is in
-    uint8_t filterMode = 0;
+    std::atomic<uint8_t> filterMode{0};
 
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
@@ -90,6 +91,7 @@ struct SuperVCA : Module {
 
     /// @brief Respond to the module being reset by the engine.
     inline void onReset() override {
+        filterModeTrigger.reset();
         filterMode = 0;
     }
 
@@ -114,12 +116,16 @@ struct SuperVCA : Module {
     ///
     void dataFromJson(json_t* rootJ) override {
         json_t* filterModeObject = json_object_get(rootJ, "filterMode");
-        if (filterModeObject) filterMode = json_integer_value(filterModeObject);
+        if (validChoice(filterModeObject, SonyS_DSP::GaussianInterpolationFilter::FILTER_MODES))
+            filterMode = static_cast<uint8_t>(json_integer_value(filterModeObject));
     }
 
  protected:
     /// the Sony S-DSP sound chip emulator
     SonyS_DSP::GaussianInterpolationFilter apu[LANES][PORT_MAX_CHANNELS];
+
+    /// One mode snapshot for both lanes and all channels.
+    uint8_t frameMode = 0;
 
     /// a loudness compensation multiplier for the filter mode
     float loudnessCompensation = 1.f;
@@ -162,40 +168,43 @@ struct SuperVCA : Module {
 
     /// @brief Get the input signal.
     ///
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param lane the processing lane to get the input signal of
     /// @param channel the polyphony channel to get the input signal of
     /// @returns the input signal for the given lane and polyphony channel
     ///
-    inline float getInput(const unsigned& lane, const unsigned& channel) {
+    inline float getInput(float meterTime, const unsigned& lane, const unsigned& channel) {
         const float gain = params[PARAM_GAIN + lane].getValue();
         const float input = gain * Math::Eurorack::fromAC(normalChain(&inputs[INPUT_AUDIO], lane, channel, 0.f));
-        inputVUMeter[lane].process(APP->engine->getSampleTime(), input);
+        inputVUMeter[lane].process(meterTime, input);
         return input;
     }
 
     /// @brief Get the input signal in fixed point.
     ///
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param lane the processing lane to get the input signal of
     /// @param channel the polyphony channel to get the input signal of
     /// @returns the input signal for the given lane and polyphony channel
     ///
-    inline int8_t getInputFixed(const unsigned& lane, const unsigned& channel) {
+    inline int8_t getInputFixed(float meterTime, const unsigned& lane, const unsigned& channel) {
         constexpr float MAX = std::numeric_limits<int8_t>::max();
-        return MAX * Math::clip(getInput(lane, channel), -1.f, 1.f);
+        return MAX * Math::clip(getInput(meterTime, lane, channel), -1.f, 1.f);
     }
 
     /// @brief Process the CV inputs for the given channel.
     ///
+    /// @param meterTime the share of one frame in seconds for this channel
     /// @param lane the processing lane to get the input signal of
     /// @param channel the polyphonic channel to process the CV inputs to
     ///
-    inline void processChannel(const unsigned& lane, const unsigned& channel) {
+    inline void processChannel(float meterTime, const unsigned& lane, const unsigned& channel) {
         apu[lane][channel].setFrequency(getFrequency(lane, channel));
-        apu[lane][channel].setFilter(3 - filterMode);
+        apu[lane][channel].setFilter(3 - frameMode);
         apu[lane][channel].setVolume(getVolume(lane, channel));
-        float sample = apu[lane][channel].run(getInputFixed(lane, channel));
+        float sample = apu[lane][channel].run(getInputFixed(meterTime, lane, channel));
         sample = loudnessCompensation * sample / (1 << 14);
-        outputVUMeter[lane].process(APP->engine->getSampleTime(), sample);
+        outputVUMeter[lane].process(meterTime, sample);
         outputs[OUTPUT_AUDIO + lane].setVoltage(Math::Eurorack::toAC(sample), channel);
     }
 
@@ -204,36 +213,29 @@ struct SuperVCA : Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     void process(const ProcessArgs& args) final {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < NUM_INPUTS; port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < NUM_OUTPUTS; port++)
-            outputs[port].setChannels(channels);
-        // detect presses to the trigger and cycle the filter mode
+        const unsigned channels = updatePolyphony(*this);
+        const float meterTime = args.sampleTime / channels;
+        frameMode = filterMode.load();
         if (filterModeTrigger.process(params[PARAM_FILTER].getValue())) {
-            // update the filter mode and cycle around the maximal value
-            filterMode = (filterMode + 1) % SonyS_DSP::GaussianInterpolationFilter::FILTER_MODES;
-            // update loudness compensation based on the power 2 of the mode.
-            // Because the reciprocal of the filterMode is used on the emulator,
-            // this has the effect of making low modes get more compensation.
-            loudnessCompensation = pow(2, filterMode);
+            const uint8_t next = (frameMode + 1) % SonyS_DSP::GaussianInterpolationFilter::FILTER_MODES;
+            if (filterMode.compare_exchange_strong(frameMode, next)) {
+                frameMode = next;
+                // Preserve the historical button-only compensation for saved patches.
+                loudnessCompensation = static_cast<float>(1u << frameMode);
+            }
         }
         if (params[PARAM_BYPASS].getValue()) {  // bypass the chip emulator
             for (unsigned lane = 0; lane < LANES; lane++) {
                 for (unsigned channel = 0; channel < channels; channel++) {
-                    const float input = getInput(lane, channel);
-                    outputVUMeter[lane].process(args.sampleTime, input);
+                    const float input = getInput(meterTime, lane, channel);
+                    outputVUMeter[lane].process(meterTime, input);
                     outputs[OUTPUT_AUDIO + lane].setVoltage(Math::Eurorack::toAC(input), channel);
                 }
             }
         } else {  // process audio samples on the chip engine.
             for (unsigned lane = 0; lane < LANES; lane++) {
                 for (unsigned channel = 0; channel < channels; channel++)
-                    processChannel(lane, channel);
+                    processChannel(meterTime, lane, channel);
             }
         }
         if (lightDivider.process()) {
@@ -247,9 +249,9 @@ struct SuperVCA : Module {
             // Blue  <- filterMode == 2 -> Quiet
             // Black <- filterMode == 3 -> Barely Audible
             const float deltaTime = args.sampleTime * lightDivider.getDivision();
-            lights[LIGHTS_FILTER + 0].setSmoothBrightness(filterMode == 0, deltaTime);
-            lights[LIGHTS_FILTER + 1].setSmoothBrightness(filterMode == 1, deltaTime);
-            lights[LIGHTS_FILTER + 2].setSmoothBrightness(filterMode == 2, deltaTime);
+            lights[LIGHTS_FILTER + 0].setSmoothBrightness(frameMode == 0, deltaTime);
+            lights[LIGHTS_FILTER + 1].setSmoothBrightness(frameMode == 1, deltaTime);
+            lights[LIGHTS_FILTER + 2].setSmoothBrightness(frameMode == 2, deltaTime);
         }
     }
 };

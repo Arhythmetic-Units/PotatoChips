@@ -32,6 +32,12 @@
 template<typename ChipEmulator>
 struct ChipModule : rack::engine::Module {
  protected:
+    /// Polyphonic width on the preceding host frame.
+    unsigned activeChannels = 0;
+
+    /// @brief Rearm edge detectors without changing the chip's phase policy.
+    virtual void resetTriggers(unsigned channel) {}
+
     /// The BLIP buffers to render audio samples from
     BLIPBuffer buffers[PORT_MAX_CHANNELS][ChipEmulator::OSC_COUNT];
     /// The chip emulators to synthesize sound with
@@ -113,8 +119,11 @@ struct ChipModule : rack::engine::Module {
         cvDivider.reset();
         lightDivider.reset();
         // reset the audio processing unit for all poly channels
-        for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel++)
+        activeChannels = 0;
+        for (unsigned channel = 0; channel < PORT_MAX_CHANNELS; channel++) {
+            resetTriggers(channel);
             apu[channel].reset();
+        }
     }
 
     /// @brief Process a sample.
@@ -122,15 +131,10 @@ struct ChipModule : rack::engine::Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     void process(const rack::engine::Module::ProcessArgs &args) final {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < inputs.size(); port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < outputs.size(); port++)
-            outputs[port].setChannels(channels);
+        const unsigned channels = updatePolyphony(*this);
+        for (unsigned channel = channels; channel < activeChannels; ++channel)
+            resetTriggers(channel);
+        activeChannels = channels;
         // process the audio inputs to the chip using the overridden function
         for (unsigned channel = 0; channel < channels; channel++)
             processAudio(args, channel);

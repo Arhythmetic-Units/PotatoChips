@@ -16,7 +16,8 @@
 #ifndef RACK_EXTENSIONS_WAVETABLE_HPP_
 #define RACK_EXTENSIONS_WAVETABLE_HPP_
 
-#include <array>
+#include <jansson.h>
+#include <string>
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -32,6 +33,38 @@ struct WavetableBank {
         static_assert(ATOMIC_CHAR_LOCK_FREE == 2, "Wavetable samples must be lock-free");
         for (auto& table : samples)
             for (auto& sample : table) sample.store(0, std::memory_order_relaxed);
+    }
+    /// @brief Save all five tables under their historical patch keys.
+    json_t* toJson() const {
+        json_t* root = json_object();
+        for (unsigned i = 0; i < TABLES; ++i) {
+            json_t* data = json_array();
+            for (const auto& sample : samples[i])
+                json_array_append_new(data, json_integer(sample.load(std::memory_order_relaxed)));
+            json_object_set_new(root, ("wavetable" + std::to_string(i)).c_str(), data);
+        }
+        return root;
+    }
+
+    /// @brief Preserve a whole table if any of its 32 four-bit samples is invalid.
+    void fromJson(json_t* root) {
+        for (unsigned i = 0; i < TABLES; ++i) {
+            json_t* data = json_object_get(root, ("wavetable" + std::to_string(i)).c_str());
+            if (json_array_size(data) != SAMPLES) continue;
+            uint8_t values[SAMPLES];
+            unsigned j = 0;
+            for (; j < SAMPLES; ++j) {
+                json_t* sample = json_array_get(data, j);
+                if (!json_is_integer(sample)) break;
+                const auto value = json_integer_value(sample);
+                if (value < 0 || value > 15) break;
+                values[j] = static_cast<uint8_t>(value);
+            }
+            if (j == SAMPLES) {
+                for (unsigned k = 0; k < SAMPLES; ++k)
+                    samples[i][k].store(values[k], std::memory_order_relaxed);
+            }
+        }
     }
 };
 

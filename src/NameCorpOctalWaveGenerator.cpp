@@ -138,28 +138,12 @@ struct NameCorpOctalWaveGenerator : ChipModule<Namco163>, WavetableOwner {
 
     /// @brief Convert the module's state to a JSON object.
     json_t* dataToJson() final {
-        json_t* rootJ = json_object();
-        for (int table = 0; table < NUM_WAVEFORMS; table++) {
-            json_t* array = json_array();
-            for (int sample = 0; sample < SAMPLES_PER_WAVETABLE; sample++)
-                json_array_append_new(array, json_integer(wavetable[table][sample]));
-            auto key = "wavetable" + std::to_string(table);
-            json_object_set_new(rootJ, key.c_str(), array);
-        }
-
-        return rootJ;
+        return waveBank->toJson();
     }
 
     /// @brief Load the module's state from a JSON object.
     void dataFromJson(json_t* rootJ) final {
-        for (int table = 0; table < NUM_WAVEFORMS; table++) {
-            auto key = "wavetable" + std::to_string(table);
-            json_t* data = json_object_get(rootJ, key.c_str());
-            if (data) {
-                for (int sample = 0; sample < SAMPLES_PER_WAVETABLE; sample++)
-                    wavetable[table][sample] = json_integer_value(json_array_get(data, sample));
-            }
-        }
+        waveBank->fromJson(rootJ);
     }
 
  protected:
@@ -351,16 +335,7 @@ struct NameCorpOctalWaveGenerator : ChipModule<Namco163>, WavetableOwner {
         }
 
         for (unsigned voice = 0; voice < Namco163::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHT_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHT_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHT_LEVEL + voice * 3 + 2].setBrightness(0);
+            setVULight3(vuMeter[voice], &lights[LIGHT_LEVEL + voice * 3]);
         }
     }
 };

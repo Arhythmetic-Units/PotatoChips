@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### 2.1.1
+
+-   Echo advances both sides of the delay once per sample during bypass.
+    Feedback and remaining repeats keep their timing when bypass ends.
+-   Echo, Gaussian and Voice 2612 meters now decay at the same rate across
+    polyphonic widths. Facets and Trio AY update indicators once per light tick.
+-   Ignore invalid saved modes, oscillator shapes and incomplete or out-of-range
+    four-bit wavetables. Valid patch keys and module IDs are unchanged.
+-   Synchronize context menu choices with audio processing for Facets,
+    Trio AY, Gaussian and both 2612 modules. Rearm chip triggers on reset
+    and channel removal. Preserve the 20 mV Staircase and Ramp sync edges.
+-   Add a repeatable timing benchmark for all 15 audio modules and regression
+    checks for patch loading, sync, bypass, meters and polyphonic transitions.
+
+### 2.1.0 development
+
 -   Added Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
     eight algorithms, independent LFO/noise, native detune and stereo routing.
 -   Added paired native panels, three original presets, a debug patch, manual,

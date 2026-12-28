@@ -13,6 +13,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include <atomic>
 #include "plugin.hpp"
 #include "dsp/math.hpp"
 #include "dsp/eurorack.hpp"
@@ -38,10 +39,12 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
 
     /// a trigger for handling presses to the change mode button
     Trigger::Threshold envModeTrigger;
+    /// Audio-thread snapshot shared by all voices on one CV tick.
+    uint8_t currentMode = 0;
 
  public:
     /// the mode the envelope generator is in
-    uint8_t envMode = 0;
+    std::atomic<uint8_t> envMode{0};
 
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
@@ -123,6 +126,8 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
     /// @brief Respond to the module being reset by the engine.
     inline void onReset() override {
         ChipModule<GeneralInstrumentAy_3_8910>::onReset();
+        envModeTrigger.reset();
+        currentMode = 0;
         envMode = 0;
     }
 
@@ -145,10 +150,17 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
     ///
     void dataFromJson(json_t* rootJ) override {
         json_t* envModeObject = json_object_get(rootJ, "envMode");
-        if (envModeObject) envMode = json_integer_value(envModeObject);
+        if (validChoice(envModeObject, 8))
+            envMode = static_cast<uint8_t>(json_integer_value(envModeObject));
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        for (auto& trigger : mixerTriggers[channel]) trigger.reset();
+        for (auto& trigger : envTriggers[channel]) trigger.reset();
+        for (auto& trigger : syncTriggers[channel]) trigger.reset();
+    }
+
     /// @brief Return the frequency for the given channel.
     ///
     /// @param oscillator the oscillator to return the frequency for
@@ -238,7 +250,7 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
         // clamp the input within [0, 10]. this allows bipolar signals to
         // be interpreted as unipolar signals for the trigger input
         auto cv = Math::clip(inputs[INPUT_ENVELOPE_ON + osc].getVoltage(channel), 0.f, 10.f);
-        envTriggers[channel][osc].process(rescale(cv, 0.01f, 2.f, 0.f, 1.f));
+        envTriggers[channel][osc].process(gateSignal(cv));
         // return the state of the switch based on the parameter and trig input
         return params[PARAM_ENVELOPE_ON + osc].getValue() - envTriggers[channel][osc].isHigh();
     }
@@ -281,14 +293,6 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
         const auto normalPitch = inputs[INPUT_ENVELOPE_VOCT - 1].getVoltage(channel);
         const auto pitchCV = inputs[INPUT_ENVELOPE_VOCT].getNormalVoltage(normalPitch, channel);
         pitch += pitchCV;
-        // get the attenuverter parameter value
-        // const auto att = params[PARAM_ENVELOPE_FM].getValue();
-        // get the normalled input voltage based on the voice index. Voice 0
-        // has no prior voltage, and is thus normalled to 5V. Reset this port's
-        // voltage afterward to propagate the normalling chain forward.
-        // const auto normalMod = inputs[INPUT_ENVELOPE_FM - 1].getVoltage(channel);
-        // const auto mod = inputs[INPUT_ENVELOPE_FM].getNormalVoltage(normalMod, channel);
-        // pitch += att * mod / 5.f;
         // convert the pitch to frequency based on standard exponential scale
         float freq = 1 * powf(2.0, pitch);
         freq = Math::clip(freq, 0.0f, 20000.0f);
@@ -303,10 +307,15 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
     /// @returns the 4-bit envelope mode from parameters and CV inputs
     ///
     inline uint8_t getEnvelopeMode(unsigned channel) {
-        // TODO: don't process this in a channel-wise processing block
         // detect presses to the trigger and cycle the mode
-        if (envModeTrigger.process(params[PARAM_ENVELOPE_MODE].getValue()))
-            envMode = (envMode + 1) % 8;
+        if (channel == 0) {
+            auto mode = envMode.load();
+            if (envModeTrigger.process(params[PARAM_ENVELOPE_MODE].getValue())) {
+                // A simultaneous menu selection takes precedence over cycling.
+                envMode.compare_exchange_strong(mode, (mode + 1) % 8);
+            }
+            currentMode = envMode.load();
+        }
         // map the envelope modes to new values
         // Bit 4: Continue
         // Bit 3: Attack
@@ -322,7 +331,7 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
             0b1110,  //  /\/\/\   |
             0b1010   //  \/\/\/   |
         };
-        return ENV_MODE_MAP[envMode];
+        return ENV_MODE_MAP[currentMode];
     }
 
     /// @brief Return the mixer byte.
@@ -342,7 +351,7 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
             // clamp the input within [0, 10]. this allows bipolar signals to
             // be interpreted as unipolar signals for the trigger input
             auto cv = Math::clip(inputs[INPUT_TONE + i].getVoltage(channel), 0.f, 10.f);
-            mixerTriggers[channel][i].process(rescale(cv, 0.01f, 2.f, 0.f, 1.f));
+            mixerTriggers[channel][i].process(gateSignal(cv));
             // get the state of the tone based on the parameter and trig input
             bool toneState = params[PARAM_TONE + i].getValue() - mixerTriggers[channel][i].isHigh();
             // invert the state to indicate "OFF" semantics instead of "ON"
@@ -361,14 +370,9 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
     /// Index 3 returns the value of the envelope generators sync input
     ///
     inline bool getReset(unsigned index, unsigned channel) {
-        // get the normalled input from the last voice's port
-        const auto normal = inputs[INPUT_RESET + index - 1].getVoltage(channel);
-        // get the input to this port, defaulting to the normalled input
-        const auto sync = inputs[INPUT_RESET + index].getNormalVoltage(normal, channel);
-        // reset the voltage on this port for the next voice to normal to
-        inputs[INPUT_RESET + index].setVoltage(sync, channel);
+        const auto sync = normalChain(&inputs[INPUT_RESET], index, channel);
         // process the sync trigger and return the result
-        return syncTriggers[channel][index].process(rescale(sync, 0.01f, 2.f, 0.f, 1.f));
+        return syncTriggers[channel][index].process(gateSignal(sync));
     }
 
     /// @brief Process the audio rate inputs for the given channel.
@@ -409,24 +413,12 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) final {
         for (unsigned voice = 0; voice < GeneralInstrumentAy_3_8910::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
-            // set the envelope mode light in RGB order
-            auto deltaTime = args.sampleTime * lightDivider.getDivision();
-            bool red = envMode & 0x4;
-            lights[LIGHTS_ENV_MODE + 0].setSmoothBrightness(red, deltaTime);
-            bool green = envMode & 0x2;
-            lights[LIGHTS_ENV_MODE + 1].setSmoothBrightness(green, deltaTime);
-            bool blue = envMode & 0x1;
-            lights[LIGHTS_ENV_MODE + 2].setSmoothBrightness(blue, deltaTime);
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
+        }
+        const float deltaTime = args.sampleTime * lightDivider.getDivision();
+        for (int i = 0; i < 3; ++i) {
+            const bool on = currentMode & (4 >> i);
+            lights[LIGHTS_ENV_MODE + i].setSmoothBrightness(on, deltaTime);
         }
     }
 };

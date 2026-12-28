@@ -102,6 +102,10 @@ struct PotKeys : ChipModule<AtariPOKEY> {
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        for (auto& trigger : controlTriggers[channel]) trigger.reset();
+    }
+
     // TODO: the oscillator is not tracking VOCT accurately
     /// @brief Return the frequency for the given oscillator.
     ///
@@ -206,7 +210,7 @@ struct PotKeys : ChipModule<AtariPOKEY> {
         uint8_t controlByte = 0;
         for (std::size_t bit = 0; bit < AtariPOKEY::CTL_FLAGS; bit++) {
             if (bit == 3 or bit == 4) continue;  // ignore 16-bit
-            controlTriggers[channel][bit].process(rescale(inputs[INPUT_CONTROL + bit].getPolyVoltage(channel), 0.01f, 2.f, 0.f, 1.f));
+            controlTriggers[channel][bit].process(gateSignal(inputs[INPUT_CONTROL + bit].getPolyVoltage(channel)));
             bool state = (1 - params[PARAM_CONTROL + bit].getValue()) - !controlTriggers[channel][bit].isHigh();
             // the position for the current button's index
             controlByte |= state << bit;
@@ -253,16 +257,7 @@ struct PotKeys : ChipModule<AtariPOKEY> {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) final {
         for (unsigned voice = 0; voice < AtariPOKEY::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
         }
     }
 };

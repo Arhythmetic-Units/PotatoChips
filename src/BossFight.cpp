@@ -77,7 +77,7 @@ struct BossFight : rack::Module {
 
  public:
     /// Whether to attempt to prevent clicks from the envelope generator
-    bool prevent_clicks = false;
+    std::atomic<bool> prevent_clicks{false};
 
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
@@ -240,7 +240,7 @@ struct BossFight : rack::Module {
     ///
     void dataFromJson(json_t* rootJ) final {
         json_t* prevent_clicks_object = json_object_get(rootJ, "prevent_clicks");
-        if (prevent_clicks_object)
+        if (json_is_boolean(prevent_clicks_object))
             prevent_clicks = json_boolean_value(prevent_clicks_object);
     }
 
@@ -292,22 +292,15 @@ struct BossFight : rack::Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     void process(const ProcessArgs& args) override {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < inputs.size(); port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < outputs.size(); port++)
-            outputs[port].setChannels(channels);
+        const unsigned channels = updatePolyphony(*this);
+        const bool smooth = prevent_clicks.load();
         // process control voltage when the CV divider is high
         const bool updateCV = cvDivider.process();
         for (unsigned channel = 0; channel < channels; channel++)
             if (updateCV || channel >= activeChannels) processCV(args, channel);
         for (unsigned channel = channels; channel < activeChannels; channel++) {
             for (unsigned op = 0; op < YamahaYM2612::Voice4Op::NUM_OPERATORS; op++) {
-                apu[channel].set_gate(op, false, prevent_clicks);
+                apu[channel].set_gate(op, false, smooth);
                 gate_triggers[op][channel].reset();
                 retrig_triggers[op][channel].reset();
             }
@@ -322,12 +315,12 @@ struct BossFight : rack::Module {
                 // Preserve forward normalling and per-operator overrides while
                 // observing every host sample, including sampled low intervals.
                 gate = inputs[INPUT_GATE + op].getNormalVoltage(gate, channel);
-                gate_triggers[op][channel].process(rescale(gate, 0.01f, 2.f, 0.f, 1.f));
+                gate_triggers[op][channel].process(gateSignal(gate));
                 retrig = inputs[INPUT_RETRIG + op].getNormalVoltage(retrig, channel);
-                const bool trigger = retrig_triggers[op][channel].process(rescale(retrig, 0.01f, 2.f, 0.f, 1.f));
+                const bool trigger = retrig_triggers[op][channel].process(gateSignal(retrig));
                 // Complete the key pair before stepping the shared chip context.
-                if (trigger) apu[channel].set_gate(op, false, prevent_clicks);
-                apu[channel].set_gate(op, gate_triggers[op][channel].isHigh() || trigger, prevent_clicks);
+                if (trigger) apu[channel].set_gate(op, false, smooth);
+                apu[channel].set_gate(op, gate_triggers[op][channel].isHigh() || trigger, smooth);
                 const float frequency = params[PARAM_FREQ + op].getValue();
                 pitch = inputs[INPUT_PITCH + op].getNormalVoltage(pitch, channel);
                 apu[channel].set_frequency(op, Math::Eurorack::voct2freq(Math::clip(frequency + pitch, -6.5f, 6.5f)));
@@ -335,7 +328,7 @@ struct BossFight : rack::Module {
             // set the output voltage based on the 14-bit signed PCM sample
             const int16_t audio_output = (apu[channel].step() * getSaturation(channel)) >> 7;
             // update the VU meter before clipping to more accurately detect it
-            vuMeter.process(args.sampleTime, audio_output / static_cast<float>(1 << 13));
+            vuMeter.process(args.sampleTime / channels, audio_output / static_cast<float>(1 << 13));
             // convert the clipped audio to a floating point sample and set
             // the output voltage for the channel
             const auto sample = YamahaYM2612::Operator::clip(audio_output) / static_cast<float>(1 << 13);

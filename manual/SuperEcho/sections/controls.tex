@@ -27,8 +27,8 @@ samples. The output sums dry and filtered wet signals and clips to about
 $\pm5$ V. The right audio input normals to the left; the outputs stay separate.
 
 Bypass defaults off. When enabled it routes gained input directly to output;
-it bypasses the echo, not a Gaussian filter. The buffer continues advancing
-with zero input rather than freezing. Bypass does not apply the active path's
+it bypasses the echo, not a Gaussian filter. The buffer advances once per frame
+with zero input. Bypass does not apply the active path's
 $\pm5$ V limiter. Gain therefore remains relevant even when bypassed.
 \subsection{Right side: eight FIR coefficients}
 Each numbered FIR row has a horizontal coefficient slider. Drag right to

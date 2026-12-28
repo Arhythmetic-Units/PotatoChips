@@ -89,6 +89,10 @@ struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        lfsr[channel].reset();
+    }
+
     /// @brief Get the 10-bit frequency parameter for the given pulse voice.
     ///
     /// @param voice the voice to return the frequency for
@@ -194,7 +198,7 @@ struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
         for (unsigned voice = 0; voice < TexasInstrumentsSN76489::TONE_COUNT; voice++)
             apu[channel].set_amplifier_level(voice, getVolume(voice, channel));
         // noise generator
-        lfsr[channel].process(rescale(inputs[INPUT_LFSR].getVoltage(channel), 0.01f, 2.f, 0.f, 1.f));
+        lfsr[channel].process(gateSignal(inputs[INPUT_LFSR].getVoltage(channel)));
         apu[channel].set_noise(getNoisePeriod(channel), !(params[PARAM_LFSR].getValue() - lfsr[channel].isHigh()), false);
         apu[channel].set_amplifier_level(TexasInstrumentsSN76489::NOISE, getVolume(TexasInstrumentsSN76489::NOISE, channel));
     }
@@ -206,16 +210,7 @@ struct MegaTone : ChipModule<TexasInstrumentsSN76489> {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) final {
         for (unsigned voice = 0; voice < TexasInstrumentsSN76489::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
         }
     }
 };

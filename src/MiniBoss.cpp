@@ -13,6 +13,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 
+#include <atomic>
 #include <functional>
 #include "plugin.hpp"
 #include "dsp/math.hpp"
@@ -74,7 +75,7 @@ struct MiniBoss : rack::Module {
 
  public:
     /// Whether to attempt to prevent clicks from the envelope generator
-    bool prevent_clicks = false;
+    std::atomic<bool> prevent_clicks{false};
 
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
@@ -223,7 +224,7 @@ struct MiniBoss : rack::Module {
     ///
     void dataFromJson(json_t* rootJ) override {
         json_t* prevent_clicks_object = json_object_get(rootJ, "prevent_clicks");
-        if (prevent_clicks_object)
+        if (json_is_boolean(prevent_clicks_object))
             prevent_clicks = json_boolean_value(prevent_clicks_object);
     }
 
@@ -247,7 +248,7 @@ struct MiniBoss : rack::Module {
     inline bool getGate(unsigned channel) {
         const auto input = channel < static_cast<unsigned>(inputs[INPUT_GATE].getChannels()) ?
             inputs[INPUT_GATE].getVoltage(channel) : 0.f;
-        gates[channel].process(rescale(input, 0.01f, 2.f, 0.f, 1.f));
+        gates[channel].process(gateSignal(input));
         return gates[channel].isHigh();
     }
 
@@ -259,7 +260,7 @@ struct MiniBoss : rack::Module {
     inline bool getRetrigger(unsigned channel) {
         const auto input = channel < static_cast<unsigned>(inputs[INPUT_RETRIG].getChannels()) ?
             inputs[INPUT_RETRIG].getVoltage(channel) : 0.f;
-        return retriggers[channel].process(rescale(input, 0.01f, 2.f, 0.f, 1.f));
+        return retriggers[channel].process(gateSignal(input));
     }
 
     /// @brief Return the frequency for the given channel.
@@ -289,15 +290,8 @@ struct MiniBoss : rack::Module {
     /// @param args the sample arguments (sample rate, sample time, etc.)
     ///
     void process(const ProcessArgs& args) override {
-        // get the number of polyphonic channels (defaults to 1 for monophonic).
-        // also set the channels on the output ports based on the number of
-        // channels
-        unsigned channels = 1;
-        for (unsigned port = 0; port < inputs.size(); port++)
-            channels = std::max(inputs[port].getChannels(), static_cast<int>(channels));
-        // set the number of polyphony channels for output ports
-        for (unsigned port = 0; port < outputs.size(); port++)
-            outputs[port].setChannels(channels);
+        const unsigned channels = updatePolyphony(*this);
+        const bool smooth = prevent_clicks.load();
         // process control voltage when the CV divider is high
         const bool updateCV = cvDivider.process();
         for (unsigned channel = 0; channel < channels; channel++) {
@@ -319,7 +313,7 @@ struct MiniBoss : rack::Module {
         }
         // Retiring a lane releases its key and rearms both input detectors.
         for (unsigned channel = channels; channel < activeChannels; channel++) {
-            apu[channel].set_gate(false, prevent_clicks);
+            apu[channel].set_gate(false, smooth);
             gates[channel].reset();
             retriggers[channel].reset();
         }
@@ -330,8 +324,8 @@ struct MiniBoss : rack::Module {
             const bool retrigger = getRetrigger(channel);
             // A retrigger is a key-off/key-on pair with no intervening audio
             // step. Keep chip attenuation and envelope/LFO clocks intact.
-            if (retrigger) apu[channel].set_gate(false, prevent_clicks);
-            apu[channel].set_gate(gate || retrigger, prevent_clicks);
+            if (retrigger) apu[channel].set_gate(false, smooth);
+            apu[channel].set_gate(gate || retrigger, smooth);
             apu[channel].set_frequency(getFrequency(channel));
             // set the output voltage based on the 14-bit signed sample
             const int16_t audio_output = (apu[channel].step(getFM(channel)) * getVolume(channel)) >> 7;

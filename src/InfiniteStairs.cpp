@@ -29,7 +29,7 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
  private:
     /// Schmitt Triggers for handling inputs to the LFSR port
     Trigger::Threshold lfsr[PORT_MAX_CHANNELS];
-    /// trigger for handling inputs to the sync port for the saw wave
+    /// Sync detectors for triangle and noise
     Trigger::Threshold syncTriggers[PORT_MAX_CHANNELS][2];
 
  public:
@@ -109,6 +109,11 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
     }
 
  protected:
+    void resetTriggers(unsigned channel) final {
+        lfsr[channel].reset();
+        for (auto& trigger : syncTriggers[channel]) trigger.reset();
+    }
+
     /// @brief Get the frequency for the given oscillator and polyphony channel
     ///
     /// @param oscillator the oscillator to return the frequency for
@@ -241,10 +246,10 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
             apu[channel].set_frequency(i, getFrequency(i, channel, 8, 1023, 16));
         // triangle wave
         apu[channel].set_frequency(Ricoh2A03::TRIANGLE, getFrequency(Ricoh2A03::TRIANGLE, channel, 2, 2047, 32));
-        // sync input (for triangle and noise oscillator)
+        // Bipolar sync uses a 20 mV crossing, with rearm at 10 mV.
         for (unsigned i = 0; i < Ricoh2A03::OSC_COUNT - Ricoh2A03::TRIANGLE; i++) {
             const float sync = inputs[INPUT_SYNC + i].getPolyVoltage(channel);
-            if (syncTriggers[channel][i].process(rescale(sync, 0.01f, 0.02f, 0.f, 1.f)))
+            if (syncTriggers[channel][i].process(gateSignal(sync, 0.02f)))
                 apu[channel].reset_phase(Ricoh2A03::TRIANGLE + i);
         }
     }
@@ -265,7 +270,7 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
         // triangle wave
         apu[channel].set_voice_volume(Ricoh2A03::TRIANGLE, getVolume(Ricoh2A03::TRIANGLE, channel));
         // noise oscillator
-        lfsr[channel].process(rescale(inputs[INPUT_LFSR].getPolyVoltage(channel), 0.01f, 2.f, 0.f, 1.f));
+        lfsr[channel].process(gateSignal(inputs[INPUT_LFSR].getPolyVoltage(channel)));
         const bool is_lfsr = params[PARAM_LFSR].getValue() - lfsr[channel].isHigh();
         apu[channel].set_noise_period(getNoisePeriod(channel), is_lfsr);
         apu[channel].set_voice_volume(Ricoh2A03::NOISE, getVolume(Ricoh2A03::NOISE, channel));
@@ -278,16 +283,7 @@ struct InfiniteStairs : ChipModule<Ricoh2A03> {
     ///
     inline void processLights(const ProcessArgs& args, const unsigned& channels) final {
         for (unsigned voice = 0; voice < Ricoh2A03::OSC_COUNT; voice++) {
-            // get the global brightness scale from -12 to 3
-            auto brightness = vuMeter[voice].getBrightness(-12, 3);
-            // set the red light based on total brightness and
-            // brightness from 0dB to 3dB
-            lights[LIGHTS_LEVEL + voice * 3 + 0].setBrightness(brightness * vuMeter[voice].getBrightness(0, 3));
-            // set the red light based on inverted total brightness and
-            // brightness from -12dB to 0dB
-            lights[LIGHTS_LEVEL + voice * 3 + 1].setBrightness((1 - brightness) * vuMeter[voice].getBrightness(-12, 0));
-            // set the blue light to off
-            lights[LIGHTS_LEVEL + voice * 3 + 2].setBrightness(0);
+            setVULight3(vuMeter[voice], &lights[LIGHTS_LEVEL + voice * 3]);
         }
     }
 };

@@ -27,6 +27,7 @@
 #define CATCH_CONFIG_PREFIX_ALL
 #include "catch_amalgamated.hpp"
 #include "../../src/engine/chip_module.hpp"
+#include "../../src/dsp/trigger_threshold.hpp"
 
 rack::Plugin* plugin_instance = nullptr;
 
@@ -48,6 +49,8 @@ struct ProbeChip {
     }
 };
 struct ProbeModule : ChipModule<ProbeChip> {
+    Trigger::Threshold gates[16];
+    void resetTriggers(unsigned channel) override { gates[channel].reset(); }
     unsigned audio[16] = {}, cv[16] = {}, lightsCount = 0;
     ProbeModule() { config(0, 1, 2, 0); }
     void processAudio(const ProcessArgs&, const unsigned& channel) override { ++audio[channel]; }
@@ -117,4 +120,34 @@ CATCH_TEST_CASE("ChipModule output normalling and hard clipping are stable") {
         if (clip) expected = std::min(expected, 1.f);
         CATCH_CHECK(module.outputs[1].getVoltage() == Catch::Approx(Math::Eurorack::toAC(expected)));
     }
+}
+
+CATCH_TEST_CASE("Sync and gate hysteresis include both exact voltage boundaries") {
+    for (float high : {0.02f, 2.f}) {
+        Trigger::Threshold trigger;
+        CATCH_CHECK_FALSE(trigger.process(gateSignal(high - .001f, high)));
+        CATCH_CHECK(trigger.process(gateSignal(high, high)));
+        trigger.process(gateSignal(.011f, high));
+        CATCH_CHECK_FALSE(trigger.process(gateSignal(high, high)));
+        trigger.process(gateSignal(.01f, high));
+        CATCH_CHECK(trigger.process(gateSignal(high, high)));
+    }
+}
+
+CATCH_TEST_CASE("ChipModule rearms only retired lanes until a full reset") {
+    Host host;
+    host.context.engine->setSampleRate(48000.f);
+    ProbeModule module;
+    rack::engine::Module::ProcessArgs args = {};
+    args.sampleRate = 48000;
+    args.sampleTime = 1.f / args.sampleRate;
+    for (int channels : {1, 16, 1, 16}) {
+        module.inputs[0].channels = channels;
+        module.process(args);
+        for (int lane = 0; lane < channels; ++lane)
+            CATCH_CHECK(module.gates[lane].process(1.f) == (lane > 0 || args.frame == 0));
+        ++args.frame;
+    }
+    module.onReset();
+    for (auto& gate : module.gates) CATCH_CHECK_FALSE(gate.isHigh());
 }
