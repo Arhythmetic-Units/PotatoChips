@@ -79,7 +79,8 @@ class Echo {
     void reset() {
         buffer_head = fir_offset = delay = feedback = mixLeft = mixRight = 0;
         memset(ram, 0, sizeof ram);
-        memset(fir_buffer, 0, sizeof fir_buffer);
+        for (auto& sample : fir_buffer)
+            sample = StereoSample{};
     }
 
     /// @brief Set the delay parameter to a new value

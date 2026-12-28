@@ -89,5 +89,5 @@ Voice 2151 links the pinned ymfm OPM core under its
 [BSD 3-Clause license](docs/licenses/BSD-3-Clause-ymfm.txt). The independently
 pinned Nuked-OPM core is a test reference only, under
 [LGPL-2.1-or-later](docs/licenses/LGPL-2.1-Nuked-OPM.txt). Exact revisions,
-checksums and the mechanical ymfm C++11 changes are recorded in each
+checksums and local ymfm changes are recorded in each
 `dep/` provenance file and the component inventory.

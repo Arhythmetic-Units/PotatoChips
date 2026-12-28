@@ -1082,7 +1082,7 @@ void fm_channel<RegisterType>::output_4op(output_data &output, uint32_t rshift, 
 //-------------------------------------------------
 
 template<class RegisterType>
-void fm_channel<RegisterType>::output_rhythm_ch6(output_data &output, uint32_t rshift, int32_t clipmax) const
+void fm_channel<RegisterType>::output_rhythm_ch6(output_data &output, uint32_t rshift, int32_t /*clipmax*/) const
 {
 	// AM amount is the same across all operators; compute it once
 	uint32_t am_offset = m_regs.lfo_am_offset(m_choffs);
@@ -1505,6 +1505,8 @@ template<class RegisterType>
 void fm_engine_base<RegisterType>::engine_timer_expired(uint32_t tnum)
 {
 	assert(tnum == 0 || tnum == 1);
+	if (tnum > 1)
+		return;
 
 	// update status
 	if (tnum == 0 && m_regs.enable_timer_a())

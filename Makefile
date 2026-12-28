@@ -14,6 +14,10 @@ DISTRIBUTABLES += LICENSE LICENSING.md docs/licenses res presets
 override OBJECTS := $(patsubst %,.build/plugin/%.o,$(SOURCES))
 override DEPENDENCIES := $(patsubst %,.build/plugin/%.d,$(SOURCES))
 include $(RACK_DIR)/plugin.mk
+# Apple Silicon starts at macOS 11. Rack 2 still defaults to 10.9.
+ifeq ($(ARCH_NAME),mac-arm64)
+FLAGS := $(subst -mmacosx-version-min=10.9,-mmacosx-version-min=11.0,$(FLAGS))
+endif
 # Keep upstream SDK diagnostics separate from project warnings. Retain SDK
 # header dependencies with -MD because -MMD omits system headers.
 FLAGS := $(filter-out -I$(RACK_DIR)/include -I$(RACK_DIR)/dep/include -MMD,$(FLAGS))

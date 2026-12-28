@@ -34,3 +34,16 @@ TEST_CASE("Game Boy wave RAM includes its final register") {
     chip.write(0xFF3F, 0x5A);
     CHECK(chip.read(0xFF3F) == 0x5A);
 }
+
+TEST_CASE("Game Boy reset restores all packed wave RAM bytes") {
+    NintendoGBS chip;
+    static constexpr uint8_t expected[] = {
+        0x84, 0x40, 0x43, 0xAA, 0x2D, 0x78, 0x92, 0x3C,
+        0x60, 0x59, 0x59, 0xB0, 0x34, 0xB8, 0x2E, 0xDA
+    };
+    for (unsigned i = 0; i < sizeof expected; ++i)
+        chip.write(NintendoGBS::WAVE_TABLE_VALUES + i, 0);
+    chip.reset();
+    for (unsigned i = 0; i < sizeof expected; ++i)
+        CHECK(chip.read(NintendoGBS::WAVE_TABLE_VALUES + i) == expected[i]);
+}
