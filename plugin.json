@@ -9,9 +9,9 @@
   "authorEmail": "KautenjaDSP@gmail.com",
   "authorUrl": "https://github.com/Kautenja",
   "pluginUrl": "https://github.com/Arhythmetic-Units/PotatoChips",
-  "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/tree/master#modules",
+  "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/tree/main#modules",
   "sourceUrl": "https://github.com/Arhythmetic-Units/PotatoChips",
-  "changelogUrl": "https://github.com/Arhythmetic-Units/PotatoChips/blob/master/CHANGELOG.md",
+  "changelogUrl": "https://github.com/Arhythmetic-Units/PotatoChips/blob/main/CHANGELOG.md",
   "modules": [
     {
       "slug": "Blocks",

@@ -101,12 +101,14 @@ clean:
         for module in manifest['modules']:
             if not module.get('disabled') and module.get('manualUrl'):
                 name = module['manualUrl'].rsplit('/', 1)[1]
-                (pdfs / name).write_text(module['name'] + '\n' + manifest['version'] + '\n' + 'musical controls ' * 100)
+                # The first line represents PDF metadata, separate from page text.
+                title = f"{module['name']} User Manual | v{manifest['version']}"
+                (pdfs / name).write_text(title + '\n' + manifest['version'] + '\n' + 'musical controls ' * 100)
         tools = self.root / 'tools'
         tools.mkdir()
         for name, body in {
-            'pdfinfo': 'echo "Title: Module manual"; echo "Author: Christian Kauten"',
-            'pdftotext': 'cat "$1"',
+            'pdfinfo': 'echo "Title: $(head -n 1 "$1")"; echo "Author: Christian Kauten"',
+            'pdftotext': 'tail -n +2 "$1"',
         }.items():
             file = tools / name
             file.write_text('#!/bin/sh\n' + body + '\n')
@@ -120,6 +122,10 @@ clean:
         sample = pdfs / 'PotKeys.pdf'
         text = sample.read_text()
         sample.unlink()
+        validate('manuals', pdfs, False)
+        sample.write_text(text.replace('User Manual', 'Wrong title'))
+        validate('manuals', pdfs, False)
+        sample.write_text(text + '\fPage with stale version 0.0.0')
         validate('manuals', pdfs, False)
         sample.write_text(text.replace(manifest['version'], '0.0.0'))
         validate('manuals', pdfs, False)
