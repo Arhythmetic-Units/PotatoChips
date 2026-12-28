@@ -92,7 +92,8 @@ Follow the [prose guide](../docs/style-guides/markdown.md). Keep useful
 bibliographies and reference labels; do not preserve a numerical claim merely
 because it appeared in an older guide.
 
-Check `src/<Module>.cpp`, its parameter quantities and widget placement,
+Check the source file named for the display name without spaces or hyphens
+(for example, `src/Voice2151.cpp`), its parameter quantities and widget placement,
 `src/engine/chip_module.hpp`, and the corresponding `src/dsp/` implementation.
 For example, voice columns and polyphonic cable channels are different;
 mono CV repeats only where the implementation uses Rack's poly accessors.
@@ -127,7 +128,7 @@ shape/mode references and all existing bibliography entries are retained or
 rewritten with current meanings. Unverified historical instrument assignments
 are replaced by patch starting points.
 
-The [2.1.1 regression record](../specs/archive/018-audio-and-patch-state.md)
+The [2.1.1 regression record](../specs/archive/019-audio-and-patch-state.md)
 covers echo bypass, the sync thresholds, channel retirement and invalid
 saved data. Check release-specific claims against those tests.
 

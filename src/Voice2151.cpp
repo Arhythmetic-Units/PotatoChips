@@ -9,7 +9,7 @@
 #include <cmath>
 
 /// @brief Polyphonic OPM voice. All saved state is standard Rack parameters.
-struct YM2151 : Module {
+struct Voice2151 : Module {
     enum ParamIds {
         TUNE,
         ALGORITHM,
@@ -51,7 +51,7 @@ struct YM2151 : Module {
     unsigned divider = 0;
     float sample_rate = 0;
 
-    YM2151() {
+    Voice2151() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, 0);
         configParam(TUNE, -4, 4, 0, "Tune", " oct");
         configParam(ALGORITHM, 0, 7, 0, "Algorithm");
@@ -189,49 +189,49 @@ struct YM2151 : Module {
 };
 
 /// @brief Four operator columns and a shared pitch/modulation column, 60 HP.
-struct YM2151Widget : ModuleWidget {
-    explicit YM2151Widget(YM2151* module) {
+struct Voice2151Widget : ModuleWidget {
+    explicit Voice2151Widget(Voice2151* module) {
         setModule(module);
         setPanel(createThemedPanel(plugin_instance, "res/YM2151.svg"));
         for (float x : {15.f, 870.f})
             for (float y : {0.f, 365.f}) addChild(createWidget<ThemedScrew>(Vec(x, y)));
-        for (int id = 0; id < YM2151::OPERATOR; ++id) {
+        for (int id = 0; id < Voice2151::OPERATOR; ++id) {
             float x = 32 + (id % 3) * 55;
             float y = 65 + (id / 3) * 46;
             addParam(createParamCentered<RoundSmallBlackKnob>(Vec(x, y), module, id));
         }
-        for (int id = 0; id < YM2151::OPERATOR_INPUT; ++id) {
+        for (int id = 0; id < Voice2151::OPERATOR_INPUT; ++id) {
             float x = 24 + (id % 5) * 33;
             float y = 300 + (id / 5) * 42;
             addInput(createInputCentered<ThemedPJ301MPort>(Vec(x, y), module, id));
         }
         for (int op = 0; op < 4; ++op) {
             float left = 180 + op * 180;
-            for (int field = 0; field < YM2151::OP_PARAMS; ++field) {
+            for (int field = 0; field < Voice2151::OP_PARAMS; ++field) {
                 float x = left + 32 + (field % 3) * 55;
                 float y = 65 + (field / 3) * 55;
                 addParam(createParamCentered<RoundSmallBlackKnob>(
-                    Vec(x, y), module, YM2151::OPERATOR + op * YM2151::OP_PARAMS + field));
+                    Vec(x, y), module, Voice2151::OPERATOR + op * Voice2151::OP_PARAMS + field));
             }
             for (int field = 0; field < 7; ++field) {
                 float x = left + 24 + (field % 4) * 43;
                 float y = 300 + (field / 4) * 42;
                 addInput(createInputCentered<ThemedPJ301MPort>(
-                    Vec(x, y), module, YM2151::OPERATOR_INPUT + op * 7 + field));
+                    Vec(x, y), module, Voice2151::OPERATOR_INPUT + op * 7 + field));
             }
         }
         addChild(new IndexedFrameDisplay(
             [this]() {
-                return this->module ? static_cast<YM2151*>(this->module)
+                return this->module ? static_cast<Voice2151*>(this->module)
                                           ->displayAlgorithm.load(std::memory_order_relaxed)
                                     : 0;
             },
             asset::plugin(plugin_instance, "res/YM2151_algorithms/"), 8, Vec(65, 234),
             Vec(100, 40)));
         addOutput(
-            createOutputCentered<ThemedPJ301MPort>(Vec(839, 262), module, YM2151::LEFT_OUTPUT));
+            createOutputCentered<ThemedPJ301MPort>(Vec(839, 262), module, Voice2151::LEFT_OUTPUT));
         addOutput(
-            createOutputCentered<ThemedPJ301MPort>(Vec(875, 262), module, YM2151::RIGHT_OUTPUT));
+            createOutputCentered<ThemedPJ301MPort>(Vec(875, 262), module, Voice2151::RIGHT_OUTPUT));
     }
 };
-Model* modelYM2151 = createModel<YM2151, YM2151Widget>("YM2151");
+Model* modelVoice2151 = createModel<Voice2151, Voice2151Widget>("YM2151");

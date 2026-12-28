@@ -24,21 +24,21 @@ Plugin* plugin_instance;
 ///
 void init(Plugin* instance) {
     plugin_instance = instance;
-    instance->addModel(modelBlocks);
-    instance->addModel(modelJairasullator);
-    instance->addModel(modelInfiniteStairs);
-    instance->addModel(modelPotKeys);
-    instance->addModel(modelStepSaw);
-    instance->addModel(modelPulses);
-    instance->addModel(modelNameCorpOctalWaveGenerator);
-    instance->addModel(modelPalletTownWavesSystem);
-    instance->addModel(modelMegaTone);
-    instance->addModel(modelBossFight);
-    instance->addModel(modelMiniBoss);
-    instance->addModel(modelSuperEcho);
-    instance->addModel(modelSuperADSR);
-    instance->addModel(modelSuperVCA);
-    instance->addModel(modelChipS_SMP_Blank1);
-    instance->addModel(modelBossFight_Blank1);
-    instance->addModel(modelYM2151);
+    instance->addModel(modelFacets);
+    instance->addModel(modelTrioAY);
+    instance->addModel(modelStaircase2A03);
+    instance->addModel(modelPolynomial);
+    instance->addModel(modelRampVRC6);
+    instance->addModel(modelPulseFME7);
+    instance->addModel(modelOctal163);
+    instance->addModel(modelPocketAPU);
+    instance->addModel(modelTone76489);
+    instance->addModel(modelVoice2612);
+    instance->addModel(modelOperator2612);
+    instance->addModel(modelEcho);
+    instance->addModel(modelContour);
+    instance->addModel(modelGaussian);
+    instance->addModel(modelSiliconSSMP);
+    instance->addModel(modelContour2612);
+    instance->addModel(modelVoice2151);
 }

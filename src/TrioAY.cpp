@@ -26,7 +26,7 @@
 // ---------------------------------------------------------------------------
 
 /// A General Instrument AY-3-8910 chip emulator module.
-struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
+struct TrioAY : ChipModule<GeneralInstrumentAy_3_8910> {
  private:
     /// triggers for handling inputs to the tone and noise enable switches
     Trigger::Threshold mixerTriggers[PORT_MAX_CHANNELS][2 * GeneralInstrumentAy_3_8910::OSC_COUNT];
@@ -91,8 +91,8 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new Jairasullator module.
-    Jairasullator() : ChipModule<GeneralInstrumentAy_3_8910>(2.5) {
+    /// @brief Initialize a new Trio AY module.
+    TrioAY() : ChipModule<GeneralInstrumentAy_3_8910>(2.5) {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned oscillator = 0; oscillator < GeneralInstrumentAy_3_8910::OSC_COUNT; oscillator++) {
@@ -427,13 +427,13 @@ struct Jairasullator : ChipModule<GeneralInstrumentAy_3_8910> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// @brief The panel widget for Jairasullator.
-struct JairasullatorWidget : ModuleWidget {
+/// @brief The panel widget for Trio AY.
+struct TrioAYWidget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit JairasullatorWidget(Jairasullator *module) {
+    explicit TrioAYWidget(TrioAY *module) {
         setModule(module);
         static constexpr auto panel = "res/Jairasullator.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -445,54 +445,54 @@ struct JairasullatorWidget : ModuleWidget {
         for (unsigned i = 0; i < GeneralInstrumentAy_3_8910::OSC_COUNT; i++) {
             // COLUMN 1
             // Frequency
-            addParam(createParam<Trimpot>(     Vec(12 + 70 * i, 45),  module, Jairasullator::PARAM_FREQ + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 85),  module, Jairasullator::INPUT_VOCT + i));
+            addParam(createParam<Trimpot>(     Vec(12 + 70 * i, 45),  module, TrioAY::PARAM_FREQ + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 85),  module, TrioAY::INPUT_VOCT + i));
             // FM
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 129), module, Jairasullator::INPUT_FM + i));
-            addParam(createParam<Trimpot>(     Vec(12 + 70 * i, 173), module, Jairasullator::PARAM_FM + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 129), module, TrioAY::INPUT_FM + i));
+            addParam(createParam<Trimpot>(     Vec(12 + 70 * i, 173), module, TrioAY::PARAM_FM + i));
             // Level
-            addParam(createParam<Trimpot>( Vec(12 + 70 * i, 221), module, Jairasullator::PARAM_LEVEL + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 263), module, Jairasullator::INPUT_LEVEL + i));
+            addParam(createParam<Trimpot>( Vec(12 + 70 * i, 221), module, TrioAY::PARAM_LEVEL + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(10 + 70 * i, 263), module, TrioAY::INPUT_LEVEL + i));
             // Hard Sync
-            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 70 * i, 316), module, Jairasullator::INPUT_RESET + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 70 * i, 316), module, TrioAY::INPUT_RESET + i));
             // COLUMN 2
             // Tone Enable
-            addParam(createParam<CKSS>(        Vec(49 + 70 * i, 44), module, Jairasullator::PARAM_TONE + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 86), module, Jairasullator::INPUT_TONE + i));
+            addParam(createParam<CKSS>(        Vec(49 + 70 * i, 44), module, TrioAY::PARAM_TONE + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 86), module, TrioAY::INPUT_TONE + i));
             // Noise Enable
-            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 130), module, Jairasullator::INPUT_NOISE + i));
-            addParam(createParam<CKSS>(        Vec(49 + 70 * i, 171), module, Jairasullator::PARAM_NOISE + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 130), module, TrioAY::INPUT_NOISE + i));
+            addParam(createParam<CKSS>(        Vec(49 + 70 * i, 171), module, TrioAY::PARAM_NOISE + i));
             // Envelope Enables
-            addParam(createParam<CKSS>(Vec(49 + 70 * i, 225), module, Jairasullator::PARAM_ENVELOPE_ON + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 264), module, Jairasullator::INPUT_ENVELOPE_ON + i));
+            addParam(createParam<CKSS>(Vec(49 + 70 * i, 225), module, TrioAY::PARAM_ENVELOPE_ON + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(45 + 70 * i, 264), module, TrioAY::INPUT_ENVELOPE_ON + i));
             // Output
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(52 + 70 * i, 297), module, Jairasullator::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(45 + 70 * i, 324), module, Jairasullator::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(52 + 70 * i, 297), module, TrioAY::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(45 + 70 * i, 324), module, TrioAY::OUTPUT_OSCILLATOR + i));
         }
         // Envelope / LFO Frequency
-        addParam(createParam<Trimpot>(Vec(222, 47), module, Jairasullator::PARAM_ENVELOPE_FREQ));
-        addInput(createInput<ThemedPJ301MPort>(Vec(220, 86), module, Jairasullator::INPUT_ENVELOPE_VOCT));
+        addParam(createParam<Trimpot>(Vec(222, 47), module, TrioAY::PARAM_ENVELOPE_FREQ));
+        addInput(createInput<ThemedPJ301MPort>(Vec(220, 86), module, TrioAY::INPUT_ENVELOPE_VOCT));
         // Envelope / LFO Frequency Mod (NOTE: DISABLED)
-        // addInput(createInput<ThemedPJ301MPort>(Vec(220, 130), module, Jairasullator::INPUT_ENVELOPE_FM));
-        // addParam(createParam<Trimpot>(Vec(222, 175), module, Jairasullator::PARAM_ENVELOPE_FM));
+        // addInput(createInput<ThemedPJ301MPort>(Vec(220, 130), module, TrioAY::INPUT_ENVELOPE_FM));
+        // addParam(createParam<Trimpot>(Vec(222, 175), module, TrioAY::PARAM_ENVELOPE_FM));
         // Noise Period
-        addInput(createInput<ThemedPJ301MPort>(Vec(220, 130), module, Jairasullator::INPUT_NOISE_PERIOD));
-        addParam(createParam<Trimpot>(Vec(222, 175), module, Jairasullator::PARAM_NOISE_PERIOD));
+        addInput(createInput<ThemedPJ301MPort>(Vec(220, 130), module, TrioAY::INPUT_NOISE_PERIOD));
+        addParam(createParam<Trimpot>(Vec(222, 175), module, TrioAY::PARAM_NOISE_PERIOD));
         // Envelope Mode
-        addParam(createParam<TL1105>(Vec(222, 228), module, Jairasullator::PARAM_ENVELOPE_MODE));
-        addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(227, 272), module, Jairasullator::LIGHTS_ENV_MODE));
+        addParam(createParam<TL1105>(Vec(222, 228), module, TrioAY::PARAM_ENVELOPE_MODE));
+        addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(227, 272), module, TrioAY::LIGHTS_ENV_MODE));
         // Envelope Reset / Hard Sync
-        addInput(createInput<ThemedPJ301MPort>(Vec(220, 316), module, Jairasullator::INPUT_ENVELOPE_RESET));
+        addInput(createInput<ThemedPJ301MPort>(Vec(220, 316), module, TrioAY::INPUT_ENVELOPE_RESET));
     }
 
     void appendContextMenu(Menu* menu) override {
         // get a pointer to the module
-        Jairasullator* const module = dynamic_cast<Jairasullator*>(this->module);
+        TrioAY* const module = dynamic_cast<TrioAY*>(this->module);
 
         /// a structure for holding changes to the model items
         struct EnvelopeModeItem : MenuItem {
             /// the module to update
-            Jairasullator* module;
+            TrioAY* module;
 
             /// the currently selected envelope mode
             int envMode;
@@ -529,4 +529,4 @@ struct JairasullatorWidget : ModuleWidget {
 };
 
 /// the global instance of the model
-Model *modelJairasullator = createModel<Jairasullator, JairasullatorWidget>("AY_3_8910");
+Model *modelTrioAY = createModel<TrioAY, TrioAYWidget>("AY_3_8910");

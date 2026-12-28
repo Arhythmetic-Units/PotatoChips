@@ -24,7 +24,7 @@
 // ---------------------------------------------------------------------------
 
 /// @brief A SunSoft FME7 chip emulator module.
-struct Pulses : ChipModule<SunSoftFME7> {
+struct PulseFME7 : ChipModule<SunSoftFME7> {
  public:
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
@@ -51,8 +51,8 @@ struct Pulses : ChipModule<SunSoftFME7> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new FME7 Chip module.
-    Pulses() {
+    /// @brief Initialize a new Pulse FME-7 module.
+    PulseFME7() {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         // set the output buffer for each individual voice
@@ -184,13 +184,13 @@ struct Pulses : ChipModule<SunSoftFME7> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for Pulses.
-struct PulsesWidget : ModuleWidget {
+/// The panel widget for Pulse FME-7.
+struct PulseFME7Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit PulsesWidget(Pulses *module) {
+    explicit PulseFME7Widget(PulseFME7 *module) {
         setModule(module);
         static constexpr auto panel = "res/Pulses.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -201,20 +201,20 @@ struct PulsesWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         for (unsigned i = 0; i < SunSoftFME7::OSC_COUNT; i++) {
             // Frequency
-            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 45),  module, Pulses::PARAM_FREQ        + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 85),  module, Pulses::INPUT_VOCT        + i));
+            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 45),  module, PulseFME7::PARAM_FREQ        + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 85),  module, PulseFME7::INPUT_VOCT        + i));
             // FM
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 129), module, Pulses::INPUT_FM          + i));
-            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 173), module, Pulses::PARAM_FM          + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 129), module, PulseFME7::INPUT_FM          + i));
+            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 173), module, PulseFME7::PARAM_FM          + i));
             // Level
-            addParam(createParam<Trimpot>( Vec(15 + 35 * i, 221), module, Pulses::PARAM_LEVEL       + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 263), module, Pulses::INPUT_LEVEL       + i));
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(17 + 35 * i, 297), module, Pulses::LIGHTS_LEVEL + 3 * i));
+            addParam(createParam<Trimpot>( Vec(15 + 35 * i, 221), module, PulseFME7::PARAM_LEVEL       + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 263), module, PulseFME7::INPUT_LEVEL       + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(17 + 35 * i, 297), module, PulseFME7::LIGHTS_LEVEL + 3 * i));
             // Output
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(13 + 35 * i, 324), module, Pulses::OUTPUT_OSCILLATOR + i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(13 + 35 * i, 324), module, PulseFME7::OUTPUT_OSCILLATOR + i));
         }
     }
 };
 
 /// the global instance of the model
-Model *modelPulses = createModel<Pulses, PulsesWidget>("FME7");
+Model *modelPulseFME7 = createModel<PulseFME7, PulseFME7Widget>("FME7");

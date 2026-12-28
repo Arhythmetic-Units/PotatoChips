@@ -26,7 +26,7 @@ Local evidence:
     [plugin.hpp](../../src/plugin.hpp) contain no YM2151 model. The current
     source search finds only a shared phase-table comment mentioning it.
     The historical roadmap is not evidence of an implemented module.
--   [BossFight.cpp](../../src/BossFight.cpp) demonstrates four operator control
+-   [BossFight.cpp](../../src/Voice2612.cpp) demonstrates four operator control
     groups, algorithm display, polyphony, and gate/retrigger handling. Its
     YM2612 code also implements independent operator pitch and simplified
     looping envelopes. Reusing that implementation with a new label would

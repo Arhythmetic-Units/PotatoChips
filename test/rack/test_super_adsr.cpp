@@ -26,7 +26,7 @@
 #undef PRIVATE
 #define CATCH_CONFIG_PREFIX_ALL
 #include "catch_amalgamated.hpp"
-#include "../../src/SuperADSR.cpp"
+#include "../../src/Contour.cpp"
 #include <memory>
 #include <vector>
 
@@ -39,27 +39,27 @@ struct Host {
         rack::contextSet(&context);
         context.engine = new rack::engine::Engine;
         plugin.slug = "KautenjaDSP-PotatoChips";
-        plugin.addModel(modelSuperADSR);
+        plugin.addModel(modelContour);
         rack::plugin::plugins.push_back(&plugin);
     }
     ~Host() {
         rack::plugin::plugins.clear();
         plugin.models.clear();
-        modelSuperADSR->plugin = nullptr;
+        modelContour->plugin = nullptr;
         rack::contextSet(nullptr);
     }
 };
-void process(SuperADSR& module, float rate) {
+void process(Contour& module, float rate) {
     rack::engine::Module::ProcessArgs args = {};
     args.sampleRate = rate;
     args.sampleTime = 1.f / rate;
     static_cast<Module&>(module).process(args);
 }
-void connect(SuperADSR& module, int channels = 1) {
+void connect(Contour& module, int channels = 1) {
     for (auto& output : module.outputs) output.channels = channels;
     module.inputs[0].channels = module.inputs[1].channels = channels;
 }
-void fast(SuperADSR& module) {
+void fast(Contour& module) {
     for (int lane = 0; lane < 2; ++lane) {
         module.params[2 + lane].setValue(0);
         module.params[4 + lane].setValue(7);
@@ -84,7 +84,7 @@ CATCH_TEST_CASE("Contour follows the same chip-tick waveform through every stage
         }
         for (bool stage : visited) CATCH_REQUIRE(stage);
         for (float rate : {22050.f, 32000.f, 44100.f, 48000.f, 96000.f}) {
-            SuperADSR module;
+            Contour module;
             connect(module);
             module.params[0].setValue(amplitude);
             const int frames = std::lround(.75 * rate);
@@ -111,7 +111,7 @@ CATCH_TEST_CASE("Contour follows the same chip-tick waveform through every stage
 CATCH_TEST_CASE("Contour key-off time is rate independent and survives a host-rate change") {
     Host host;
     for (float rate : {44100.f, 48000.f, 96000.f}) {
-        SuperADSR module;
+        Contour module;
         connect(module); fast(module);
         module.inputs[0].setVoltage(5);
         for (int n = 0; n < 100; ++n) process(module, rate);
@@ -123,7 +123,7 @@ CATCH_TEST_CASE("Contour key-off time is rate independent and survives a host-ra
         for (int n = 0; n < 100; ++n) process(module, rate);
         CATCH_CHECK(module.outputs[0].getVoltage() == 0);
     }
-    SuperADSR module;
+    Contour module;
     connect(module); fast(module);
     module.inputs[0].setVoltage(5);
     for (int n = 0; n < 101; ++n) process(module, 48000);
@@ -138,7 +138,7 @@ CATCH_TEST_CASE("Contour key-off time is rate independent and survives a host-ra
     }
     CATCH_CHECK(std::abs(elapsed - 253. / 32000) <= 1. / 48000 + 1. / 32000 + 1e-12);
     // A fractional tick is not restarted on a host-rate change.
-    SuperADSR phase;
+    Contour phase;
     connect(phase); fast(phase);
     phase.inputs[0].setVoltage(5);
     process(phase, 96000); // 1/3 tick retained.
@@ -148,7 +148,7 @@ CATCH_TEST_CASE("Contour key-off time is rate independent and survives a host-ra
 
 CATCH_TEST_CASE("Contour latches sub-tick edges and preserves retrigger priority and hysteresis") {
     Host host;
-    SuperADSR module;
+    Contour module;
     connect(module); fast(module);
     module.inputs[2].channels = 1;
     module.inputs[0].setVoltage(1.99f);
@@ -204,7 +204,7 @@ CATCH_TEST_CASE("Contour latches sub-tick edges and preserves retrigger priority
 
 CATCH_TEST_CASE("Contour lanes and 16 voices remain independent through disconnect and reconnect") {
     Host host;
-    SuperADSR module;
+    Contour module;
     connect(module, 16); fast(module);
     module.params[1].setValue(-128);
     for (int lane = 0; lane < 2; ++lane) for (int c = 0; c < 16; ++c)
@@ -235,20 +235,20 @@ CATCH_TEST_CASE("Contour lanes and 16 voices remain independent through disconne
 
 CATCH_TEST_CASE("Contour reset and saved parameters keep their existing meaning") {
     Host host;
-    std::unique_ptr<Module> module(modelSuperADSR->createModule());
+    std::unique_ptr<Module> module(modelContour->createModule());
     CATCH_CHECK(module->params.size() == 10);
     CATCH_CHECK(module->inputs.size() == 4);
     CATCH_CHECK(module->outputs.size() == 4);
     CATCH_CHECK(module->lights.size() == 30);
     for (int id = 0; id < 10; ++id) module->params[id].setValue(module->getParamQuantity(id)->maxValue);
     json_t* saved = module->toJson();
-    std::unique_ptr<Module> restored(modelSuperADSR->createModule());
+    std::unique_ptr<Module> restored(modelContour->createModule());
     restored->fromJson(saved);
     for (int id = 0; id < 10; ++id) CATCH_CHECK(module->params[id].getValue() == restored->params[id].getValue());
     json_decref(saved);
     host.context.engine->resetModule(module.get());
     for (auto quantity : module->paramQuantities) CATCH_CHECK(quantity->getValue() == quantity->defaultValue);
-    SuperADSR active;
+    Contour active;
     connect(active); fast(active);
     active.inputs[0].setVoltage(5);
     for (int n = 0; n < 100; ++n) process(active, 48000);
@@ -260,7 +260,7 @@ CATCH_TEST_CASE("Contour reset and saved parameters keep their existing meaning"
     for (int n = 0; n < 500; ++n) process(active, 48000);
     CATCH_CHECK(active.outputs[0].getVoltage() == 0);
     // Reloaded progress is fresh; patch state contains no oscillator/envelope clock.
-    connect(static_cast<SuperADSR&>(*restored));
-    for (int n = 0; n < 1000; ++n) process(static_cast<SuperADSR&>(*restored), 48000);
+    connect(static_cast<Contour&>(*restored));
+    for (int n = 0; n < 1000; ++n) process(static_cast<Contour&>(*restored), 48000);
     CATCH_CHECK(restored->outputs[0].getVoltage() == 0);
 }

@@ -28,7 +28,7 @@
 // ---------------------------------------------------------------------------
 
 /// @brief The digital oscillator from the Mutable Instruments Edges module.
-struct Blocks : rack::Module {
+struct Facets : rack::Module {
     static constexpr std::size_t NUM_VOICES = 4;
 
     /// the indexes of parameters (knobs, switches, etc.) on the module
@@ -87,8 +87,8 @@ struct Blocks : rack::Module {
     /// a clock divider for running LED updates slower than audio rate
     Trigger::Divider lightDivider;
 
-    /// Initialize a new Blocks oscillator module.
-    Blocks() {
+    /// Initialize a new Facets module.
+    Facets() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned i = 0; i < NUM_VOICES; i++) {
             shapes[i] = 0;
@@ -254,8 +254,8 @@ struct Blocks : rack::Module {
 // ---------------------------------------------------------------------------
 
 /// The widget structure that lays out the panel of the module and the UI menus.
-struct BlocksWidget : rack::ModuleWidget {
-    explicit BlocksWidget(Blocks *module) {
+struct FacetsWidget : rack::ModuleWidget {
+    explicit FacetsWidget(Facets *module) {
         setModule(module);
         static const auto panel = "res/Blocks.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -265,23 +265,23 @@ struct BlocksWidget : rack::ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         // parameter knobs, inputs, outputs for each voice
-        for (unsigned i = 0; i < Blocks::NUM_VOICES; i++) {
-            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 32), module, Blocks::PARAM_FREQ + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 71), module, Blocks::INPUT_FREQ + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 99), module, Blocks::INPUT_FM + i));
-            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 144), module, Blocks::PARAM_FM + i));
-            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 170), module, Blocks::PARAM_LEVEL + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 210), module, Blocks::INPUT_LEVEL + i));
-            addChild(createLight<LargeLight<RedGreenBlueLight>>(Vec(14 + 35 * i, 246), module, Blocks::LIGHTS_SHAPE + 3 * i));
-            addParam(createParam<TL1105>(Vec(14 + 35 * i, 282), module, Blocks::PARAM_SHAPE + i));
-            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(29 + 35 * i, 319), module, Blocks::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, Blocks::OUTPUT_AUDIO + i));
+        for (unsigned i = 0; i < Facets::NUM_VOICES; i++) {
+            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 32), module, Facets::PARAM_FREQ + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 71), module, Facets::INPUT_FREQ + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 99), module, Facets::INPUT_FM + i));
+            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 144), module, Facets::PARAM_FM + i));
+            addParam(createParam<Trimpot>(Vec(12 + 35 * i, 170), module, Facets::PARAM_LEVEL + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(10 + 35 * i, 210), module, Facets::INPUT_LEVEL + i));
+            addChild(createLight<LargeLight<RedGreenBlueLight>>(Vec(14 + 35 * i, 246), module, Facets::LIGHTS_SHAPE + 3 * i));
+            addParam(createParam<TL1105>(Vec(14 + 35 * i, 282), module, Facets::PARAM_SHAPE + i));
+            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(29 + 35 * i, 319), module, Facets::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(10 + 35 * i, 324), module, Facets::OUTPUT_AUDIO + i));
         }
     }
 
     void appendContextMenu(Menu* menu) override {
         // get a pointer to the module
-        Blocks* const module = dynamic_cast<Blocks*>(this->module);
+        Facets* const module = dynamic_cast<Facets*>(this->module);
 
         // string representations of the envelope modes
         static const std::string LABELS[6] = {
@@ -296,7 +296,7 @@ struct BlocksWidget : rack::ModuleWidget {
         /// @brief a structure for holding changes to the oscillator shape.
         struct ShapeValueItem : MenuItem {
             /// the module to update
-            Blocks* module;
+            Facets* module;
             /// the voice to update the shape of
             unsigned voice = 0;
             /// the selected shape for this menu item
@@ -311,14 +311,14 @@ struct BlocksWidget : rack::ModuleWidget {
         /// @brief An individual oscillator shape menu item.
         struct ShapeItem : MenuItem {
             /// the module to update
-            Blocks* module;
+            Facets* module;
             /// the voice to update the shape of
             unsigned voice = 0;
 
             /// @brief Create a child menu with selections for oscillator shapes.
             Menu* createChildMenu() override {
                 Menu* menu = new Menu;
-                for (int i = 0; i < Blocks::SHAPES; i++) {
+                for (int i = 0; i < Facets::SHAPES; i++) {
                     ShapeValueItem* item = new ShapeValueItem;
                     item->text = LABELS[i];
                     item->rightText = CHECKMARK(module->shapes[voice] == i);
@@ -332,7 +332,7 @@ struct BlocksWidget : rack::ModuleWidget {
         };
 
         // Iterate over each voice and add a menu item for the
-        for (unsigned voice = 0; voice < Blocks::NUM_VOICES; voice++) {
+        for (unsigned voice = 0; voice < Facets::NUM_VOICES; voice++) {
             ShapeItem* shapeItem = new ShapeItem;
             shapeItem->text = "Oscillator " + std::to_string(voice + 1) + " Shape";
             shapeItem->rightText = RIGHT_ARROW;
@@ -344,4 +344,4 @@ struct BlocksWidget : rack::ModuleWidget {
 };
 
 /// the global instance of the model
-Model *modelBlocks = createModel<Blocks, BlocksWidget>("Blocks");
+Model *modelFacets = createModel<Facets, FacetsWidget>("Blocks");

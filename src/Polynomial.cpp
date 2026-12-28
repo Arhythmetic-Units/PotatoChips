@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Atari POKEY chip emulator module.
-struct PotKeys : ChipModule<AtariPOKEY> {
+struct Polynomial : ChipModule<AtariPOKEY> {
  private:
     /// triggers for handling inputs to the control ports
     Trigger::Threshold controlTriggers[PORT_MAX_CHANNELS][AtariPOKEY::CTL_FLAGS];
@@ -63,8 +63,8 @@ struct PotKeys : ChipModule<AtariPOKEY> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new POKEY Chip module.
-    PotKeys() : ChipModule<AtariPOKEY>() {
+    /// @brief Initialize a new Polynomial module.
+    Polynomial() : ChipModule<AtariPOKEY>() {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         for (unsigned i = 0; i < AtariPOKEY::OSC_COUNT; i++) {
@@ -266,13 +266,13 @@ struct PotKeys : ChipModule<AtariPOKEY> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for POKEY.
-struct PotKeysWidget : ModuleWidget {
+/// The panel widget for Polynomial.
+struct PolynomialWidget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit PotKeysWidget(PotKeys *module) {
+    explicit PolynomialWidget(Polynomial *module) {
         setModule(module);
         static constexpr auto panel = "res/PotKeys.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -284,30 +284,30 @@ struct PotKeysWidget : ModuleWidget {
         // the vertical spacing between the same component on different oscillators
         for (unsigned i = 0; i < AtariPOKEY::OSC_COUNT; i++) {  // oscillator control
             // Frequency
-            addParam(createParam<Trimpot>(   Vec(13 + 35 * i, 31),  module, PotKeys::PARAM_FREQ        + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(11 + 35 * i, 70),  module, PotKeys::INPUT_VOCT        + i));
+            addParam(createParam<Trimpot>(   Vec(13 + 35 * i, 31),  module, Polynomial::PARAM_FREQ        + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(11 + 35 * i, 70),  module, Polynomial::INPUT_VOCT        + i));
             // FM
-            addInput(createInput<ThemedPJ301MPort>(Vec(11 + 35 * i, 98), module, PotKeys::INPUT_FM          + i));
-            addParam(createParam<Trimpot>(   Vec(13 + 35 * i, 143), module, PotKeys::PARAM_FM          + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(11 + 35 * i, 98), module, Polynomial::INPUT_FM          + i));
+            addParam(createParam<Trimpot>(   Vec(13 + 35 * i, 143), module, Polynomial::PARAM_FM          + i));
             // Level
-            addParam(createParam<Trimpot>(Vec(13 + 35 * i, 169), module, PotKeys::PARAM_LEVEL       + i));
-            addInput(createInput<ThemedPJ301MPort>( Vec(11 + 35 * i, 209), module, PotKeys::INPUT_LEVEL       + i));
+            addParam(createParam<Trimpot>(Vec(13 + 35 * i, 169), module, Polynomial::PARAM_LEVEL       + i));
+            addInput(createInput<ThemedPJ301MPort>( Vec(11 + 35 * i, 209), module, Polynomial::INPUT_LEVEL       + i));
             // Noise
-            addParam(createParam<Trimpot>(Vec(13 + 35 * i, 241), module, PotKeys::PARAM_NOISE + i));
-            addInput(createInput<ThemedPJ301MPort>( Vec(11 + 35 * i, 281), module, PotKeys::INPUT_NOISE + i));
+            addParam(createParam<Trimpot>(Vec(13 + 35 * i, 241), module, Polynomial::PARAM_NOISE + i));
+            addInput(createInput<ThemedPJ301MPort>( Vec(11 + 35 * i, 281), module, Polynomial::INPUT_NOISE + i));
             // Output
-            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(30 + 35 * i, 319), module, PotKeys::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(11 + 35 * i, 324), module, PotKeys::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(30 + 35 * i, 319), module, Polynomial::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(11 + 35 * i, 324), module, Polynomial::OUTPUT_OSCILLATOR + i));
         }
         float offset = 0;
         for (unsigned i = 0; i < AtariPOKEY::CTL_FLAGS; i++) {  // Global control
             if (i == 3 or i == 4) continue;  // ignore 16-bit (not implemented)
-            addParam(createParam<CKSS>(Vec(152, 45 + offset), module, PotKeys::PARAM_CONTROL + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(175, 44 + offset), module, PotKeys::INPUT_CONTROL + i));
+            addParam(createParam<CKSS>(Vec(152, 45 + offset), module, Polynomial::PARAM_CONTROL + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(175, 44 + offset), module, Polynomial::INPUT_CONTROL + i));
             offset += 56;
         }
     }
 };
 
 /// the global instance of the model
-rack::Model *modelPotKeys = rack::createModel<PotKeys, PotKeysWidget>("POKEY");
+rack::Model *modelPolynomial = rack::createModel<Polynomial, PolynomialWidget>("POKEY");

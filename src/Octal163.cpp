@@ -26,7 +26,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Namco 163 chip emulator module.
-struct NameCorpOctalWaveGenerator : ChipModule<Namco163>, WavetableOwner {
+struct Octal163 : ChipModule<Namco163>, WavetableOwner {
  private:
     /// the number of active oscillators on the chip
     unsigned num_oscillators[PORT_MAX_CHANNELS];
@@ -74,8 +74,8 @@ struct NameCorpOctalWaveGenerator : ChipModule<Namco163>, WavetableOwner {
     /// the wave-tables to morph between
     std::atomic<uint8_t> (&wavetable)[NUM_WAVEFORMS][SAMPLES_PER_WAVETABLE] = waveBank->samples;
 
-    /// @brief Initialize a new 106 Chip module.
-    NameCorpOctalWaveGenerator() : ChipModule<Namco163>() {
+    /// @brief Initialize a new Octal 163 module.
+    Octal163() : ChipModule<Namco163>() {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         configParam(PARAM_NUM_OSCILLATORS,      Namco163::OSC_COUNT, 1, 4, "Active Channels");
@@ -344,13 +344,13 @@ struct NameCorpOctalWaveGenerator : ChipModule<Namco163>, WavetableOwner {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for 106.
-struct NameCorpOctalWaveGeneratorWidget : ModuleWidget {
+/// The panel widget for Octal 163.
+struct Octal163Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit NameCorpOctalWaveGeneratorWidget(NameCorpOctalWaveGenerator *module) {
+    explicit Octal163Widget(Octal163 *module) {
         setModule(module);
         static constexpr auto panel = "res/NameCorpOctalWaveGenerator.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -360,7 +360,7 @@ struct NameCorpOctalWaveGeneratorWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         // the fill colors for the wave-table editor lines
-        static constexpr NVGcolor colors[NameCorpOctalWaveGenerator::NUM_WAVEFORMS] = {
+        static constexpr NVGcolor colors[Octal163::NUM_WAVEFORMS] = {
             {{{1.f, 0.f, 0.f, 1.f}}},  // red
             {{{0.f, 1.f, 0.f, 1.f}}},  // green
             {{{0.f, 0.f, 1.f, 1.f}}},  // blue
@@ -368,7 +368,7 @@ struct NameCorpOctalWaveGeneratorWidget : ModuleWidget {
             {{{1.f, 1.f, 1.f, 1.f}}}   // white
         };
         /// the default wave-table for each page of the wave-table editor
-        static constexpr uint8_t* wavetables[NameCorpOctalWaveGenerator::NUM_WAVEFORMS] = {
+        static constexpr uint8_t* wavetables[Octal163::NUM_WAVEFORMS] = {
             SINE,
             PW5,
             RAMP_UP,
@@ -378,13 +378,13 @@ struct NameCorpOctalWaveGeneratorWidget : ModuleWidget {
         // Add wave-table editors. If the module is displaying in/being
         // rendered for the library, the module will be null and a dummy
         // waveform is displayed
-        for (int waveform = 0; waveform < NameCorpOctalWaveGenerator::NUM_WAVEFORMS; waveform++) {
+        for (int waveform = 0; waveform < Octal163::NUM_WAVEFORMS; waveform++) {
             // get the wave-table buffer for this editor
             // setup a table editor for the buffer
             auto table_editor = new WaveTableEditor(
                 module, waveform, wavetables[waveform], // live storage or browser preview
-                NameCorpOctalWaveGenerator::SAMPLES_PER_WAVETABLE,  // wave-table length
-                NameCorpOctalWaveGenerator::BIT_DEPTH,              // waveform bit depth
+                Octal163::SAMPLES_PER_WAVETABLE,  // wave-table length
+                Octal163::BIT_DEPTH,              // waveform bit depth
                 Vec(10, 26 + 68 * waveform),     // position
                 Vec(135, 60),                    // size
                 colors[waveform],                // line fill color
@@ -395,28 +395,28 @@ struct NameCorpOctalWaveGeneratorWidget : ModuleWidget {
             addChild(table_editor);
         }
         // oscillator select
-        addParam(createParam<Rogan3PWhite>(Vec(165, 40), module, NameCorpOctalWaveGenerator::PARAM_NUM_OSCILLATORS));
-        addParam(createParam<Trimpot>(Vec(177, 108), module, NameCorpOctalWaveGenerator::PARAM_NUM_OSCILLATORS_ATT));
-        addInput(createInput<ThemedPJ301MPort>(Vec(174, 151), module, NameCorpOctalWaveGenerator::INPUT_NUM_OSCILLATORS));
+        addParam(createParam<Rogan3PWhite>(Vec(165, 40), module, Octal163::PARAM_NUM_OSCILLATORS));
+        addParam(createParam<Trimpot>(Vec(177, 108), module, Octal163::PARAM_NUM_OSCILLATORS_ATT));
+        addInput(createInput<ThemedPJ301MPort>(Vec(174, 151), module, Octal163::INPUT_NUM_OSCILLATORS));
         // wave-table morph
-        addParam(createParam<Rogan3PWhite>(Vec(165, 212), module, NameCorpOctalWaveGenerator::PARAM_WAVETABLE));
-        addParam(createParam<Trimpot>(Vec(177, 280), module, NameCorpOctalWaveGenerator::PARAM_WAVETABLE_ATT));
-        addInput(createInput<ThemedPJ301MPort>(Vec(174, 323), module, NameCorpOctalWaveGenerator::INPUT_WAVETABLE));
+        addParam(createParam<Rogan3PWhite>(Vec(165, 212), module, Octal163::PARAM_WAVETABLE));
+        addParam(createParam<Trimpot>(Vec(177, 280), module, Octal163::PARAM_WAVETABLE_ATT));
+        addInput(createInput<ThemedPJ301MPort>(Vec(174, 323), module, Octal163::INPUT_WAVETABLE));
         // individual oscillator controls
         for (unsigned i = 0; i < Namco163::OSC_COUNT; i++) {
             const auto offset = i * 35;
-            addParam(createParam<Trimpot>(     Vec(228 + offset, 49), module, NameCorpOctalWaveGenerator::PARAM_FREQ + i    ));
-            addParam(createParam<Trimpot>(     Vec(228 + offset, 92), module, NameCorpOctalWaveGenerator::PARAM_FM + i      ));
-            addParam(createParam<Trimpot>(     Vec(228 + offset, 135), module, NameCorpOctalWaveGenerator::PARAM_VOLUME + i  ));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 187), module, NameCorpOctalWaveGenerator::INPUT_VOCT + i    ));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 230), module, NameCorpOctalWaveGenerator::INPUT_FM + i      ));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 273), module, NameCorpOctalWaveGenerator::INPUT_VOLUME + i  ));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(225 + offset, 316), module, NameCorpOctalWaveGenerator::OUTPUT_OSCILLATOR + i));
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(224 + offset, 305), module, NameCorpOctalWaveGenerator::LIGHT_CHANNEL + 3 * i));
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(239 + offset, 305), module, NameCorpOctalWaveGenerator::LIGHT_LEVEL + 3 * i));
+            addParam(createParam<Trimpot>(     Vec(228 + offset, 49), module, Octal163::PARAM_FREQ + i    ));
+            addParam(createParam<Trimpot>(     Vec(228 + offset, 92), module, Octal163::PARAM_FM + i      ));
+            addParam(createParam<Trimpot>(     Vec(228 + offset, 135), module, Octal163::PARAM_VOLUME + i  ));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 187), module, Octal163::INPUT_VOCT + i    ));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 230), module, Octal163::INPUT_FM + i      ));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(225 + offset, 273), module, Octal163::INPUT_VOLUME + i  ));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(225 + offset, 316), module, Octal163::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(224 + offset, 305), module, Octal163::LIGHT_CHANNEL + 3 * i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(239 + offset, 305), module, Octal163::LIGHT_LEVEL + 3 * i));
         }
     }
 };
 
 /// the global instance of the model
-Model *modelNameCorpOctalWaveGenerator = createModel<NameCorpOctalWaveGenerator, NameCorpOctalWaveGeneratorWidget>("106");
+Model *modelOctal163 = createModel<Octal163, Octal163Widget>("106");

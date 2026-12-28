@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------------------
 
 /// A low-pass gate module based on the S-SMP chip from Nintendo SNES.
-struct SuperVCA : Module {
+struct Gaussian : Module {
     /// the number of processing lanes on the module
     static constexpr unsigned LANES = 2;
 
@@ -65,8 +65,8 @@ struct SuperVCA : Module {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new S-SMP(Gauss) Chip module.
-    SuperVCA() {
+    /// @brief Initialize a new Gaussian module.
+    Gaussian() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         configParam<TriggerParamQuantity>(PARAM_FILTER, 0, 1, 0, "Filter Mode");
         configParam(PARAM_GAIN + 0, 0, Math::decibels2amplitude(6.f), 1, "Input Gain (Left)", " dB", -10, 20);
@@ -260,13 +260,13 @@ struct SuperVCA : Module {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// @brief The panel widget for S-SMP-Gauss.
-struct SuperVCAWidget : ModuleWidget {
+/// @brief The panel widget for Gaussian.
+struct GaussianWidget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit SuperVCAWidget(SuperVCA* module) {
+    explicit GaussianWidget(Gaussian* module) {
         setModule(module);
         static constexpr auto panel = "res/SuperVCA.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -274,24 +274,24 @@ struct SuperVCAWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         // Bypass
-        addParam(createParam<CKSS>(Vec(15, 32), module, SuperVCA::PARAM_BYPASS));
+        addParam(createParam<CKSS>(Vec(15, 32), module, Gaussian::PARAM_BYPASS));
         // Filter Mode
-        addParam(createParam<TL1105>(Vec(49, 32), module, SuperVCA::PARAM_FILTER));
-        addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(67, 44), module, SuperVCA::LIGHTS_FILTER));
-        for (unsigned i = 0; i < SuperVCA::LANES; i++) {
+        addParam(createParam<TL1105>(Vec(49, 32), module, Gaussian::PARAM_FILTER));
+        addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(67, 44), module, Gaussian::LIGHTS_FILTER));
+        for (unsigned i = 0; i < Gaussian::LANES; i++) {
             // Frequency
-            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 77), module, SuperVCA::PARAM_FREQ + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 114), module, SuperVCA::INPUT_VOCT + i));
+            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 77), module, Gaussian::PARAM_FREQ + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 114), module, Gaussian::INPUT_VOCT + i));
             // Volume
-            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 163), module, SuperVCA::PARAM_VOLUME + i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 200), module, SuperVCA::INPUT_VOLUME + i));
+            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 163), module, Gaussian::PARAM_VOLUME + i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 200), module, Gaussian::INPUT_VOLUME + i));
             // Stereo Input Ports
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(5 + 39 * i, 236), module, SuperVCA::LIGHT_VU_INPUT + 3 * i));
-            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 243), module, SuperVCA::INPUT_AUDIO + i));
-            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 278), module, SuperVCA::PARAM_GAIN + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(5 + 39 * i, 236), module, Gaussian::LIGHT_VU_INPUT + 3 * i));
+            addInput(createInput<ThemedPJ301MPort>(Vec(12 + 39 * i, 243), module, Gaussian::INPUT_AUDIO + i));
+            addParam(createParam<Trimpot>(Vec(15 + 39 * i, 278), module, Gaussian::PARAM_GAIN + i));
             // Stereo Output Ports
-            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(5 + 39 * i, 311), module, SuperVCA::LIGHT_VU_OUTPUT + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(12 + 39 * i, 323), module, SuperVCA::OUTPUT_AUDIO + i));
+            addChild(createLight<MediumLight<RedGreenBlueLight>>(Vec(5 + 39 * i, 311), module, Gaussian::LIGHT_VU_OUTPUT + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(12 + 39 * i, 323), module, Gaussian::OUTPUT_AUDIO + i));
         }
     }
 
@@ -301,12 +301,12 @@ struct SuperVCAWidget : ModuleWidget {
     ///
     void appendContextMenu(Menu* menu) override {
         // get a pointer to the module
-        SuperVCA* const module = dynamic_cast<SuperVCA*>(this->module);
+        Gaussian* const module = dynamic_cast<Gaussian*>(this->module);
 
         /// a structure for holding changes to the model items
         struct FilterModeItem : MenuItem {
             /// the module to update
-            SuperVCA* module;
+            Gaussian* module;
 
             /// the currently selected envelope mode
             int filterMode;
@@ -334,4 +334,4 @@ struct SuperVCAWidget : ModuleWidget {
 };
 
 /// the global instance of the model
-rack::Model *modelSuperVCA = createModel<SuperVCA, SuperVCAWidget>("SuperVCA");
+rack::Model *modelGaussian = createModel<Gaussian, GaussianWidget>("SuperVCA");

@@ -28,7 +28,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Eurorack FM operator module based on the Yamaha YM2612.
-struct MiniBoss : rack::Module {
+struct Operator2612 : rack::Module {
     // Read-only regression access; no diagnostics run in the audio path.
     friend struct YM2612ModuleTestAccess;
  private:
@@ -136,8 +136,8 @@ struct MiniBoss : rack::Module {
         NUM_LIGHTS
     };
 
-    /// Initialize a new Boss Fight module.
-    MiniBoss() {
+    /// Initialize a new Operator 2612 module.
+    Operator2612() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         // global parameters
         configParam(PARAM_FB,  0, 7, 0, "Feedback");
@@ -364,13 +364,13 @@ struct MiniBoss : rack::Module {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for MiniBoss.
-struct MiniBossWidget : ModuleWidget {
+/// The panel widget for Operator 2612.
+struct Operator2612Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit MiniBossWidget(MiniBoss *module) {
+    explicit Operator2612Widget(Operator2612 *module) {
         setModule(module);
         setPanel(createThemedPanel(plugin_instance, "res/MiniBoss.svg"));
         // Panel Screws
@@ -381,23 +381,23 @@ struct MiniBossWidget : ModuleWidget {
         // ADSR
         for (unsigned i = 0; i < 6; i++) {
             const auto pos = Vec(7 + 33 * i, 41);
-            const auto param = MiniBoss::PARAM_AR + i;
-            const auto light = MiniBoss::LIGHT_AR + 3 * i;
+            const auto param = Operator2612::PARAM_AR + i;
+            const auto light = Operator2612::LIGHT_AR + 3 * i;
             auto slider =
                 createLightParam<LEDLightSlider<RedGreenBlueLight>>(pos, module, param, light);
             slider->snap = true;
             addParam(slider);
         }
         // Looping ADSR, Key Scaling
-        addParam(createParam<CKSS>(Vec(209, 43), module, MiniBoss::PARAM_SSG_ENABLE));
-        addParam(createParam<Trimpot>(Vec(208, 98), module, MiniBoss::PARAM_RS));
+        addParam(createParam<CKSS>(Vec(209, 43), module, Operator2612::PARAM_SSG_ENABLE));
+        addParam(createParam<Trimpot>(Vec(208, 98), module, Operator2612::PARAM_RS));
         // Frequency, Multiplier, FM, LFO, Volume
         const unsigned KNOB_PER_ROW = 4;
         for (unsigned row = 0; row < 2; row++) {
             for (unsigned knob = 0; knob < KNOB_PER_ROW; knob++) {
                 const auto position = Vec(13 + 60 * knob, 157 + 68 * row);
                 // get the index of the parameter. there are 4 knobs per row
-                const auto index = MiniBoss::PARAM_FREQ + KNOB_PER_ROW * row + knob;
+                const auto index = Operator2612::PARAM_FREQ + KNOB_PER_ROW * row + knob;
                 auto param = createParam<Rogan2PWhite>(position,  module, index);
                 // knobs 2,3,4 on all rows are discrete. knob 1 is continuous
                 param->snap = knob > 0;
@@ -407,11 +407,11 @@ struct MiniBossWidget : ModuleWidget {
         // ports
         for (unsigned j = 0; j < 6; j++) {
             const auto x = 13 + j * 37;
-            addInput(createInput<ThemedPJ301MPort>(Vec(x, 288), module, MiniBoss::INPUT_AR + j));
+            addInput(createInput<ThemedPJ301MPort>(Vec(x, 288), module, Operator2612::INPUT_AR + j));
             if (j >= 5) continue;
-            addInput(createInput<ThemedPJ301MPort>(Vec(x, 331), module, MiniBoss::INPUT_GATE + j));
+            addInput(createInput<ThemedPJ301MPort>(Vec(x, 331), module, Operator2612::INPUT_GATE + j));
         }
-        addOutput(createOutput<ThemedPJ301MPort>(Vec(198, 331), module, MiniBoss::OUTPUT_OSC));
+        addOutput(createOutput<ThemedPJ301MPort>(Vec(198, 331), module, Operator2612::OUTPUT_OSC));
     }
 
     /// @brief Append the context menu to the module when right clicked.
@@ -420,12 +420,12 @@ struct MiniBossWidget : ModuleWidget {
     ///
     void appendContextMenu(Menu* menu) override {
         // get a pointer to the module
-        MiniBoss* const module = dynamic_cast<MiniBoss*>(this->module);
+        Operator2612* const module = dynamic_cast<Operator2612*>(this->module);
 
         /// a structure for holding changes to the model items
         struct PreventClicksItem : MenuItem {
             /// the module to update
-            MiniBoss* module;
+            Operator2612* module;
 
             /// Response to an action update to this item
             void onAction(const event::Action& e) override {
@@ -444,4 +444,4 @@ struct MiniBossWidget : ModuleWidget {
     }
 };
 
-Model *modelMiniBoss = createModel<MiniBoss, MiniBossWidget>("MiniBoss");
+Model *modelOperator2612 = createModel<Operator2612, Operator2612Widget>("MiniBoss");

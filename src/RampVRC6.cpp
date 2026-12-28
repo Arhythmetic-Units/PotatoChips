@@ -25,7 +25,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Konami VRC6 chip emulator module.
-struct StepSaw : ChipModule<KonamiVRC6> {
+struct RampVRC6 : ChipModule<KonamiVRC6> {
     /// the indexes of parameters (knobs, switches, etc.) on the module
     enum ParamIds {
         ENUMS(PARAM_FREQ, KonamiVRC6::OSC_COUNT),
@@ -57,8 +57,8 @@ struct StepSaw : ChipModule<KonamiVRC6> {
         NUM_LIGHTS
     };
 
-    /// @brief Initialize a new VRC6 Chip module.
-    StepSaw() : ChipModule<KonamiVRC6>(5.f) {
+    /// @brief Initialize a new Ramp VRC6 module.
+    RampVRC6() : ChipModule<KonamiVRC6>(5.f) {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         configParam(PARAM_FREQ + 0,  -2.5f, 2.5f, 0.f, "Pulse 1 Frequency", " Hz", dsp::FREQ_SEMITONE, dsp::FREQ_C4);
@@ -221,13 +221,13 @@ struct StepSaw : ChipModule<KonamiVRC6> {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for VRC6.
-struct StepSawWidget : ModuleWidget {
+/// The panel widget for Ramp VRC6.
+struct RampVRC6Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit StepSawWidget(StepSaw *module) {
+    explicit RampVRC6Widget(RampVRC6 *module) {
         setModule(module);
         static constexpr auto panel = "res/StepSaw.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -238,26 +238,26 @@ struct StepSawWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         for (unsigned i = 0; i < KonamiVRC6::OSC_COUNT; i++) {
             // Frequency
-            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 32),  module, StepSaw::PARAM_FREQ  + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 71),  module, StepSaw::INPUT_VOCT  + i));
+            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 32),  module, RampVRC6::PARAM_FREQ  + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 71),  module, RampVRC6::INPUT_VOCT  + i));
             // FM
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 99), module, StepSaw::INPUT_FM    + i));
-            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 144), module, StepSaw::PARAM_FM    + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 99), module, RampVRC6::INPUT_FM    + i));
+            addParam(createParam<Trimpot>(     Vec(15 + 35 * i, 144), module, RampVRC6::PARAM_FM    + i));
             // Level
-            addParam(createParam<Trimpot>( Vec(15 + 35 * i, 170), module, StepSaw::PARAM_LEVEL + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 210), module, StepSaw::INPUT_LEVEL + i));
+            addParam(createParam<Trimpot>( Vec(15 + 35 * i, 170), module, RampVRC6::PARAM_LEVEL + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(13 + 35 * i, 210), module, RampVRC6::INPUT_LEVEL + i));
             if (i < 2) {  // pulse width for tone generator
-                addParam(createParam<Trimpot>(Vec(15 + 35 * i, 241), module, StepSaw::PARAM_PW + i));
-                addInput(createInput<ThemedPJ301MPort>(Vec(13 + 35 * i, 281), module, StepSaw::INPUT_PW + i));
+                addParam(createParam<Trimpot>(Vec(15 + 35 * i, 241), module, RampVRC6::PARAM_PW + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(13 + 35 * i, 281), module, RampVRC6::INPUT_PW + i));
             } else {  // sync for saw wave
-                addInput(createInput<ThemedPJ301MPort>(Vec(13 + 35 * i, 264), module, StepSaw::INPUT_SYNC));
+                addInput(createInput<ThemedPJ301MPort>(Vec(13 + 35 * i, 264), module, RampVRC6::INPUT_SYNC));
             }
             // Output
-            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(32 + 35 * i, 319), module, StepSaw::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(13 + 35 * i, 324), module, StepSaw::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(32 + 35 * i, 319), module, RampVRC6::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(13 + 35 * i, 324), module, RampVRC6::OUTPUT_OSCILLATOR + i));
         }
     }
 };
 
 /// the global instance of the model
-rack::Model *modelStepSaw = createModel<StepSaw, StepSawWidget>("VRC6");
+rack::Model *modelRampVRC6 = createModel<RampVRC6, RampVRC6Widget>("VRC6");

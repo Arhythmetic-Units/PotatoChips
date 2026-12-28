@@ -28,7 +28,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Eurorack module based on the Yamaha YM2612.
-struct BossFight : rack::Module {
+struct Voice2612 : rack::Module {
     // Read-only regression access; no diagnostics run in the audio path.
     friend struct YM2612ModuleTestAccess;
  private:
@@ -140,8 +140,8 @@ struct BossFight : rack::Module {
     /// the current FM algorithm
     uint8_t algorithm[PORT_MAX_CHANNELS] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
 
-    /// Initialize a new Boss Fight module.
-    BossFight() {
+    /// Initialize a new Voice 2612 module.
+    Voice2612() {
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         // global parameters
         configParam(PARAM_AL, 0, 7, 7, "Algorithm");
@@ -351,13 +351,13 @@ struct BossFight : rack::Module {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for BossFight.
-struct BossFightWidget : ModuleWidget {
+/// The panel widget for Voice 2612.
+struct Voice2612Widget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit BossFightWidget(BossFight *module) {
+    explicit Voice2612Widget(Voice2612 *module) {
         setModule(module);
         setPanel(createThemedPanel(plugin_instance, "res/BossFight.svg"));
         // Panel Screws
@@ -368,7 +368,7 @@ struct BossFightWidget : ModuleWidget {
         // Algorithm Display
         addChild(new IndexedFrameDisplay(
             [&]() {
-                return this->module ? reinterpret_cast<BossFight*>(this->module)->displayAlgorithm.load(std::memory_order_relaxed) : 0;
+                return this->module ? reinterpret_cast<Voice2612*>(this->module)->displayAlgorithm.load(std::memory_order_relaxed) : 0;
             },
             asset::plugin(plugin_instance, "res/BossFight_algorithms/"),
             YamahaYM2612::Voice4Op::NUM_ALGORITHMS,
@@ -376,48 +376,48 @@ struct BossFightWidget : ModuleWidget {
             Vec(110, 70)
         ));
         // Algorithm, Feedback, LFO, Saturation
-        addParam(createParam<Rogan3PWhite>(Vec(10, 116),  module, BossFight::PARAM_AL));
-        addParam(createParam<Rogan3PWhite>(Vec(77, 116),  module, BossFight::PARAM_FB));
-        addParam(createParam<Rogan3PWhite>(Vec(10, 187), module, BossFight::PARAM_LFO));
-        addParam(createParam<Rogan3PWhite>(Vec(77, 187), module, BossFight::PARAM_SATURATION));
+        addParam(createParam<Rogan3PWhite>(Vec(10, 116),  module, Voice2612::PARAM_AL));
+        addParam(createParam<Rogan3PWhite>(Vec(77, 116),  module, Voice2612::PARAM_FB));
+        addParam(createParam<Rogan3PWhite>(Vec(10, 187), module, Voice2612::PARAM_LFO));
+        addParam(createParam<Rogan3PWhite>(Vec(77, 187), module, Voice2612::PARAM_SATURATION));
         // Saturation Indicator
-        addChild(createLightCentered<MediumLight<RedLight>>   (Vec(20, 270), module, BossFight::VU_LIGHTS + 0));
-        addChild(createLightCentered<MediumLight<RedLight>>   (Vec(20, 285), module, BossFight::VU_LIGHTS + 1));
-        addChild(createLightCentered<MediumLight<YellowLight>>(Vec(20, 300), module, BossFight::VU_LIGHTS + 2));
-        addChild(createLightCentered<MediumLight<YellowLight>>(Vec(20, 315), module, BossFight::VU_LIGHTS + 3));
-        addChild(createLightCentered<MediumLight<GreenLight>> (Vec(20, 330), module, BossFight::VU_LIGHTS + 4));
-        addChild(createLightCentered<MediumLight<GreenLight>> (Vec(20, 345), module, BossFight::VU_LIGHTS + 5));
+        addChild(createLightCentered<MediumLight<RedLight>>   (Vec(20, 270), module, Voice2612::VU_LIGHTS + 0));
+        addChild(createLightCentered<MediumLight<RedLight>>   (Vec(20, 285), module, Voice2612::VU_LIGHTS + 1));
+        addChild(createLightCentered<MediumLight<YellowLight>>(Vec(20, 300), module, Voice2612::VU_LIGHTS + 2));
+        addChild(createLightCentered<MediumLight<YellowLight>>(Vec(20, 315), module, Voice2612::VU_LIGHTS + 3));
+        addChild(createLightCentered<MediumLight<GreenLight>> (Vec(20, 330), module, Voice2612::VU_LIGHTS + 4));
+        addChild(createLightCentered<MediumLight<GreenLight>> (Vec(20, 345), module, Voice2612::VU_LIGHTS + 5));
         // Global Ports
-        addInput(createInput<ThemedPJ301MPort>  (Vec(63, 249), module, BossFight::INPUT_AL));
-        addInput(createInput<ThemedPJ301MPort>  (Vec(98, 249), module, BossFight::INPUT_FB));
-        addInput(createInput<ThemedPJ301MPort>  (Vec(63, 293), module, BossFight::INPUT_LFO));
-        addInput(createInput<ThemedPJ301MPort>  (Vec(98, 293), module, BossFight::INPUT_SATURATION));
-        addOutput(createOutput<ThemedPJ301MPort>(Vec(63, 337), module, BossFight::OUTPUT_MASTER + 0));
-        addOutput(createOutput<ThemedPJ301MPort>(Vec(98, 337), module, BossFight::OUTPUT_MASTER + 1));
+        addInput(createInput<ThemedPJ301MPort>  (Vec(63, 249), module, Voice2612::INPUT_AL));
+        addInput(createInput<ThemedPJ301MPort>  (Vec(98, 249), module, Voice2612::INPUT_FB));
+        addInput(createInput<ThemedPJ301MPort>  (Vec(63, 293), module, Voice2612::INPUT_LFO));
+        addInput(createInput<ThemedPJ301MPort>  (Vec(98, 293), module, Voice2612::INPUT_SATURATION));
+        addOutput(createOutput<ThemedPJ301MPort>(Vec(63, 337), module, Voice2612::OUTPUT_MASTER + 0));
+        addOutput(createOutput<ThemedPJ301MPort>(Vec(98, 337), module, Voice2612::OUTPUT_MASTER + 1));
         // Operator Parameters and Inputs
         for (unsigned i = 0; i < YamahaYM2612::Voice4Op::NUM_OPERATORS; i++) {
             auto offset = i * 210;
             // ADSR
-            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 35),  module, BossFight::PARAM_AR + i));
-            addParam(createParam<Rogan2PWhite>(Vec(223 + offset, 60),  module, BossFight::PARAM_TL + i));
-            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 103), module, BossFight::PARAM_D1 + i));
-            addParam(createParam<Rogan2PWhite>(Vec(223 + offset, 147), module, BossFight::PARAM_SL + i));
-            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 173), module, BossFight::PARAM_D2 + i));
-            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 242), module, BossFight::PARAM_RR + i));
+            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 35),  module, Voice2612::PARAM_AR + i));
+            addParam(createParam<Rogan2PWhite>(Vec(223 + offset, 60),  module, Voice2612::PARAM_TL + i));
+            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 103), module, Voice2612::PARAM_D1 + i));
+            addParam(createParam<Rogan2PWhite>(Vec(223 + offset, 147), module, Voice2612::PARAM_SL + i));
+            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 173), module, Voice2612::PARAM_D2 + i));
+            addParam(createParam<Rogan2PWhite>(Vec(159 + offset, 242), module, Voice2612::PARAM_RR + i));
             // Looping ADSR, Key Scaling
-            addParam(createParam<CKSS>(Vec(216 + offset, 203), module, BossFight::PARAM_SSG_ENABLE + i));
-            addParam(createParam<Trimpot>(Vec(248 + offset, 247), module, BossFight::PARAM_RS + i));
+            addParam(createParam<CKSS>(Vec(216 + offset, 203), module, Voice2612::PARAM_SSG_ENABLE + i));
+            addParam(createParam<Trimpot>(Vec(248 + offset, 247), module, Voice2612::PARAM_RS + i));
             // Frequency and modulation
-            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 35),  module, BossFight::PARAM_FREQ + i));
-            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 103), module, BossFight::PARAM_MUL + i));
-            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 173), module, BossFight::PARAM_AMS + i));
-            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 242), module, BossFight::PARAM_FMS + i));
+            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 35),  module, Voice2612::PARAM_FREQ + i));
+            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 103), module, Voice2612::PARAM_MUL + i));
+            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 173), module, Voice2612::PARAM_AMS + i));
+            addParam(createParam<Rogan2PWhite>(Vec(290 + offset, 242), module, Voice2612::PARAM_FMS + i));
             // Input Ports
             const auto op_offset = 210 * i;
             for (unsigned j = 0; j < 6; j++) {
                 const auto x = 140 + op_offset + j * 35;
-                addInput(createInput<ThemedPJ301MPort>(Vec(x, 295), module, BossFight::INPUT_AR + 4 * j + i));
-                addInput(createInput<ThemedPJ301MPort>(Vec(x, 339), module, BossFight::INPUT_GATE + 4 * j + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(x, 295), module, Voice2612::INPUT_AR + 4 * j + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(x, 339), module, Voice2612::INPUT_GATE + 4 * j + i));
             }
         }
     }
@@ -428,12 +428,12 @@ struct BossFightWidget : ModuleWidget {
     ///
     void appendContextMenu(Menu* menu) override {
         // get a pointer to the module
-        BossFight* const module = dynamic_cast<BossFight*>(this->module);
+        Voice2612* const module = dynamic_cast<Voice2612*>(this->module);
 
         /// a structure for holding changes to the model items
         struct PreventClicksItem : MenuItem {
             /// the module to update
-            BossFight* module;
+            Voice2612* module;
 
             /// Response to an action update to this item
             void onAction(const event::Action& e) override {
@@ -452,4 +452,4 @@ struct BossFightWidget : ModuleWidget {
     }
 };
 
-Model *modelBossFight = createModel<BossFight, BossFightWidget>("2612");
+Model *modelVoice2612 = createModel<Voice2612, Voice2612Widget>("2612");

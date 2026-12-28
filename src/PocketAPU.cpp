@@ -27,7 +27,7 @@
 // ---------------------------------------------------------------------------
 
 /// A Nintendo GameBoy Sound System chip emulator module.
-struct PalletTownWavesSystem : ChipModule<NintendoGBS>, WavetableOwner {
+struct PocketAPU : ChipModule<NintendoGBS>, WavetableOwner {
  private:
     /// a Trigger for handling inputs to the LFSR port
     Trigger::Threshold lfsr[PORT_MAX_CHANNELS];
@@ -76,8 +76,8 @@ struct PalletTownWavesSystem : ChipModule<NintendoGBS>, WavetableOwner {
     /// the wave-tables to morph between
     std::atomic<uint8_t> (&wavetable)[NUM_WAVEFORMS][SAMPLES_PER_WAVETABLE] = waveBank->samples;
 
-    /// @brief Initialize a new GBS Chip module.
-    PalletTownWavesSystem() : ChipModule<NintendoGBS>() {
+    /// @brief Initialize a new Pocket APU module.
+    PocketAPU() : ChipModule<NintendoGBS>() {
         normal_outputs = true;
         config(NUM_PARAMS, NUM_INPUTS, NUM_OUTPUTS, NUM_LIGHTS);
         configParam(PARAM_FREQ + 0, -2.5f, 2.5f, 0.f, "Pulse 1 Frequency", " Hz", 2, dsp::FREQ_C4);
@@ -427,13 +427,13 @@ struct PalletTownWavesSystem : ChipModule<NintendoGBS>, WavetableOwner {
 // MARK: Widget
 // ---------------------------------------------------------------------------
 
-/// The panel widget for GBS.
-struct PalletTownWavesSystemWidget : ModuleWidget {
+/// The panel widget for Pocket APU.
+struct PocketAPUWidget : ModuleWidget {
     /// @brief Initialize a new widget.
     ///
     /// @param module the back-end module to interact with
     ///
-    explicit PalletTownWavesSystemWidget(PalletTownWavesSystem *module) {
+    explicit PocketAPUWidget(PocketAPU *module) {
         setModule(module);
         static constexpr auto panel = "res/PalletTownWavesSystem.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
@@ -443,7 +443,7 @@ struct PalletTownWavesSystemWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         // the fill colors for the wave-table editor lines
-        static constexpr NVGcolor colors[PalletTownWavesSystem::NUM_WAVEFORMS] = {
+        static constexpr NVGcolor colors[PocketAPU::NUM_WAVEFORMS] = {
             {{{1.f, 0.f, 0.f, 1.f}}},  // red
             {{{0.f, 1.f, 0.f, 1.f}}},  // green
             {{{0.f, 0.f, 1.f, 1.f}}},  // blue
@@ -451,7 +451,7 @@ struct PalletTownWavesSystemWidget : ModuleWidget {
             {{{1.f, 1.f, 1.f, 1.f}}}   // white
         };
         /// the default wave-table for each page of the wave-table editor
-        static constexpr uint8_t* wavetables[PalletTownWavesSystem::NUM_WAVEFORMS] = {
+        static constexpr uint8_t* wavetables[PocketAPU::NUM_WAVEFORMS] = {
             SINE,
             PW5,
             RAMP_UP,
@@ -459,15 +459,15 @@ struct PalletTownWavesSystemWidget : ModuleWidget {
             RAMP_DOWN
         };
         // add wave-table editors
-        for (int wave = 0; wave < PalletTownWavesSystem::NUM_WAVEFORMS; wave++) {
+        for (int wave = 0; wave < PocketAPU::NUM_WAVEFORMS; wave++) {
             // get the wave-table buffer for this editor. if the module is
             // displaying in/being rendered for the library, the module will
             // be null and a dummy waveform is displayed
             // setup a table editor for the buffer
             auto table_editor = new WaveTableEditor(
                 module, wave, wavetables[wave], // live storage or browser preview
-                PalletTownWavesSystem::SAMPLES_PER_WAVETABLE,  // wave-table length
-                PalletTownWavesSystem::BIT_DEPTH,              // waveform bit depth
+                PocketAPU::SAMPLES_PER_WAVETABLE,  // wave-table length
+                PocketAPU::BIT_DEPTH,              // waveform bit depth
                 Vec(11, 26 + 67 * wave),         // position
                 Vec(136, 60),                    // size
                 colors[wave]                     // line fill color
@@ -477,34 +477,34 @@ struct PalletTownWavesSystemWidget : ModuleWidget {
         }
         for (unsigned i = 0; i < NintendoGBS::OSC_COUNT; i++) {
             // Frequency / Noise Period
-            auto freq = createParam<Trimpot>(  Vec(162 + 35 * i, 32),  module, PalletTownWavesSystem::PARAM_FREQ        + i);
+            auto freq = createParam<Trimpot>(  Vec(162 + 35 * i, 32),  module, PocketAPU::PARAM_FREQ        + i);
             freq->snap = i == 3;
             addParam(freq);
-            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 71),  module, PalletTownWavesSystem::INPUT_VOCT        + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 71),  module, PocketAPU::INPUT_VOCT        + i));
             // FM / LFSR
-            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 99), module, PalletTownWavesSystem::INPUT_FM          + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 99), module, PocketAPU::INPUT_FM          + i));
             if (i < 3)
-                addParam(createParam<Trimpot>( Vec(162 + 35 * i, 144), module, PalletTownWavesSystem::PARAM_FM          + i));
+                addParam(createParam<Trimpot>( Vec(162 + 35 * i, 144), module, PocketAPU::PARAM_FM          + i));
             else
-                addParam(createParam<CKSS>(    Vec(269, 141), module, PalletTownWavesSystem::PARAM_FM                  + i));
+                addParam(createParam<CKSS>(    Vec(269, 141), module, PocketAPU::PARAM_FM                  + i));
             // Level
-            addParam(createParam<Trimpot>( Vec(162 + 35 * i, 170), module, PalletTownWavesSystem::PARAM_LEVEL       + i));
-            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 210), module, PalletTownWavesSystem::INPUT_LEVEL       + i));
+            addParam(createParam<Trimpot>( Vec(162 + 35 * i, 170), module, PocketAPU::PARAM_LEVEL       + i));
+            addInput(createInput<ThemedPJ301MPort>(  Vec(160 + 35 * i, 210), module, PocketAPU::INPUT_LEVEL       + i));
             // PW
             if (i < 3) {  // Pulse Width / Waveform
-                auto pw = createParam<Trimpot>(Vec(162 + 35 * i, 241), module, PalletTownWavesSystem::PARAM_PW + i);
+                auto pw = createParam<Trimpot>(Vec(162 + 35 * i, 241), module, PocketAPU::PARAM_PW + i);
                 pw->snap = i < 2;
                 addParam(pw);
-                addInput(createInput<ThemedPJ301MPort>(Vec(160 + 35 * i, 281), module, PalletTownWavesSystem::INPUT_PW + i));
+                addInput(createInput<ThemedPJ301MPort>(Vec(160 + 35 * i, 281), module, PocketAPU::INPUT_PW + i));
             } else {  // LFSR Reset
-                // addInput(createInput<ThemedPJ301MPort>(Vec(160 + 35 * i, 264), module, PalletTownWavesSystem::INPUT_PW + i));
+                // addInput(createInput<ThemedPJ301MPort>(Vec(160 + 35 * i, 264), module, PocketAPU::INPUT_PW + i));
             }
             // Output
-            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(179 + 35 * i, 326), module, PalletTownWavesSystem::LIGHTS_LEVEL + 3 * i));
-            addOutput(createOutput<ThemedPJ301MPort>(Vec(160 + 35 * i, 331), module, PalletTownWavesSystem::OUTPUT_OSCILLATOR + i));
+            addChild(createLight<SmallLight<RedGreenBlueLight>>(Vec(179 + 35 * i, 326), module, PocketAPU::LIGHTS_LEVEL + 3 * i));
+            addOutput(createOutput<ThemedPJ301MPort>(Vec(160 + 35 * i, 331), module, PocketAPU::OUTPUT_OSCILLATOR + i));
         }
     }
 };
 
 /// the global instance of the model
-Model *modelPalletTownWavesSystem = createModel<PalletTownWavesSystem, PalletTownWavesSystemWidget>("GBS");
+Model *modelPocketAPU = createModel<PocketAPU, PocketAPUWidget>("GBS");

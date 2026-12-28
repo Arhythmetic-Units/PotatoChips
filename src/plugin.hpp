@@ -29,23 +29,23 @@ static constexpr uint32_t CLOCK_RATE = 768000;
 /// the global instance of the plug-in
 extern rack::Plugin* plugin_instance;
 
-extern rack::Model *modelBlocks;
-extern rack::Model *modelJairasullator;
-extern rack::Model *modelInfiniteStairs;
-extern rack::Model *modelPotKeys;
-extern rack::Model *modelStepSaw;
-extern rack::Model *modelPulses;
-extern rack::Model *modelNameCorpOctalWaveGenerator;
-extern rack::Model *modelPalletTownWavesSystem;
-extern rack::Model *modelMegaTone;
-extern rack::Model *modelBossFight;
-extern rack::Model *modelMiniBoss;
-extern rack::Model *modelSuperEcho;
-extern rack::Model *modelSuperADSR;
-extern rack::Model *modelSuperVCA;
-extern rack::Model *modelYM2151;
+extern rack::Model *modelFacets;
+extern rack::Model *modelTrioAY;
+extern rack::Model *modelStaircase2A03;
+extern rack::Model *modelPolynomial;
+extern rack::Model *modelRampVRC6;
+extern rack::Model *modelPulseFME7;
+extern rack::Model *modelOctal163;
+extern rack::Model *modelPocketAPU;
+extern rack::Model *modelTone76489;
+extern rack::Model *modelVoice2612;
+extern rack::Model *modelOperator2612;
+extern rack::Model *modelEcho;
+extern rack::Model *modelContour;
+extern rack::Model *modelGaussian;
+extern rack::Model *modelVoice2151;
 
-extern rack::Model *modelChipS_SMP_Blank1;
-extern rack::Model *modelBossFight_Blank1;
+extern rack::Model *modelSiliconSSMP;
+extern rack::Model *modelContour2612;
 
 #endif  // PLUGIN_HPP
