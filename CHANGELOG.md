@@ -1,8 +1,6 @@
 # Change Log
 
-## Unreleased
-
-### 2.1.1
+## 2.1.1 (Unreleased)
 
 -   Echo advances both sides of the delay once per sample during bypass.
     Feedback and remaining repeats keep their timing when bypass ends.
@@ -16,7 +14,7 @@
 -   Add a repeatable timing benchmark for all 15 audio modules and regression
     checks for patch loading, sync, bypass, meters and polyphonic transitions.
 
-### 2.1.0 development
+### New modules and changes since 2.0.1
 
 -   Added Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
     eight algorithms, independent LFO/noise, native detune and stereo routing.
@@ -46,13 +44,13 @@
 -   Preserve Echo bypass, stereo Mix and stereo input gain during module
     randomization; delay, feedback and FIR shaping still randomize (#97).
 
--   Rebrand all 16 modules with shared outlined titles and hardware-inspired
+-   Rebrand the 16 existing modules with shared outlined titles and hardware-inspired
     light/dark panels. Saved patch identifiers and control positions stay
     unchanged; see the README naming map.
 -   Follow Rack's native dark-panel preference, including screws, ports and
     browser previews. Require Rack 2.4.0 or newer.
--   Update all 14 manuals and regenerate dark production cover images and
-    named wireframe guides. Remove unused legacy logos and illustrations.
+-   Refresh all 15 manuals with linked contents, dark production covers and
+    numbered panel guides. Correct sync, bypass and wavetable instructions.
 
 -   Improve module-browser and Library metadata with chip/console search
     keywords, specific module descriptions, accurate function tags, and
@@ -88,8 +86,6 @@
 -   Replace the legacy social banner with Arhythmetic Units artwork in SVG,
     PNG, and PDF, and display the new banner in the repository README.
 
--   Rewrite all 14 active sound-module manuals with practical patches,
-    source-checked controls and shared Arhythmetic Units publication styling.
 -   Replace copied-source TeX recipes with checked, source-relative latexmk
     builds, stable `.build/` PDF names and build-failure regressions.
 

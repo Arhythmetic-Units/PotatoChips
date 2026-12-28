@@ -27,9 +27,9 @@ samples. The output sums dry and filtered wet signals and clips to about
 $\pm5$ V. The right audio input normals to the left; the outputs stay separate.
 
 Bypass defaults off. When enabled it routes gained input directly to output;
-it bypasses the echo, not a Gaussian filter. The buffer advances once per frame
-with zero input. Bypass does not apply the active path's
-$\pm5$ V limiter. Gain therefore remains relevant even when bypassed.
+the stereo buffer advances once per frame with zero input. Repeats keep
+their timing and can still be audible when you switch bypass off. The dry
+signal skips the $\pm5$\,V limiter, so check Gain before switching.
 \subsection{Right side: eight FIR coefficients}
 Each numbered FIR row has a horizontal coefficient slider. Drag right to
 increase its signed integer value; right-click to enter a number. The track

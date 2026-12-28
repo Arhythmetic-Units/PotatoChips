@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{arhythmetic-manual}[2026/10/01 Arhythmetic Units user manuals]
+\ProvidesPackage{arhythmetic-manual}[2026/12/28 Arhythmetic Units user manuals]
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[scaled=.95]{helvet}
@@ -9,9 +9,10 @@
 \pdfgentounicode=1
 \RequirePackage[table]{xcolor}
 \definecolor{manualAccent}{HTML}{BC1826}
-\definecolor{manualInk}{HTML}{242424}
-\definecolor{manualMuted}{HTML}{555555}
-\definecolor{manualCover}{HTML}{DDDDDD}
+\definecolor{manualInk}{HTML}{1C1D1F}
+\definecolor{manualMuted}{HTML}{5B5E63}
+\definecolor{manualCover}{HTML}{CACACA}
+\definecolor{manualRule}{HTML}{B4B6BC}
 \RequirePackage{graphicx,booktabs,tabularx,longtable,array,tikz}
 \RequirePackage[margin=1in,headheight=18pt,headsep=18pt,footskip=28pt]{geometry}
 \RequirePackage{enumitem,fancyhdr,titlesec,needspace}
@@ -23,12 +24,15 @@
 \hypersetup{pdftitle={\manualname\space User Manual | v\manualversion},
   pdfauthor={Christian Kauten and contributors},
   pdfsubject={Operating \manualname\space in VCV Rack 2},
-  pdfkeywords={Arhythmetic Units, Potato Chips, sound chips, synthesis, VCV Rack, user manual},
+  pdfkeywords={\manualname, Arhythmetic Units, Potato Chips, sound chips, synthesis, VCV Rack, user manual},
   pdfpublisher={Arhythmetic Units},pdflang={en-US},keeppdfinfo=true,
   pdflicenseurl={https://github.com/Arhythmetic-Units/PotatoChips/blob/master/LICENSING.md}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlist{leftmargin=1.5em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlist[enumerate]{label=\textcolor{manualAccent}{\bfseries\arabic*.},leftmargin=1.8em}
+\captionsetup{labelfont={bf,color=manualAccent},justification=raggedright,singlelinecheck=false}
+\AtBeginDocument{\color{manualInk}}
 \renewcommand{\arraystretch}{1.22}
 \raggedbottom
 \widowpenalty=10000
@@ -36,62 +40,75 @@
 \emergencystretch=1em
 \setcounter{secnumdepth}{0}
 \setcounter{tocdepth}{1}
-\titleformat{\section}{\fontsize{18}{22}\selectfont\bfseries\color{manualInk}}{}{0pt}{}
-\titleformat{\subsection}{\fontsize{13}{16}\selectfont\bfseries\color{manualInk}}{}{0pt}{}
+\titleformat{\section}{\fontsize{18}{22}\selectfont\bfseries\color{manualInk}\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\fontsize{13}{16}\selectfont\bfseries\color{manualInk}\raggedright}{}{0pt}{}
 \titlespacing*{\section}{0pt}{16pt}{12pt}
 \titlespacing*{\subsection}{0pt}{14pt}{6pt}
 \AddToHook{cmd/subsection/before}{\Needspace{5\baselineskip}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize Arhythmetic Units}
-\fancyhead[R]{\footnotesize\manualshortname\ / v\manualversion}
+\fancyhead[L]{\footnotesize\textcolor{manualMuted}{ARHYTHMETIC UNITS}}
+\fancyhead[R]{\footnotesize\textcolor{manualMuted}{\manualshortname\ / v\manualversion}}
 \fancyfoot[L]{\footnotesize\textcolor{manualMuted}{\nouppercase{\leftmark}}}
-\fancyfoot[R]{\small\bfseries\thepage}
+\fancyfoot[R]{\small\bfseries\textcolor{manualAccent}{\thepage}}
 \renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{manualRule}\leaders\hrule height .3pt\hfill}}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 \newcommand{\manualchapter}[2]{\clearpage\section{#1}\label{#2}}
+\renewcommand*{\l@section}[2]{%
+  \par\addvspace{9pt}\begingroup
+  \hypersetup{linkcolor=manualInk}%
+  \noindent #1\nobreak\hfill\makebox[2em][r]{\bfseries #2}\par
+  {\color{manualRule}\hrule height .35pt}\endgroup}
 \newcommand{\manualcover}[1]{%
   \hypersetup{pageanchor=false}\thispagestyle{empty}\thispdfpagelabel{Cover}
   \pdfbookmark[1]{Cover}{cover}\pagecolor{manualCover}
-  \begin{center}
-  \vspace*{8pt}
-  {\fontsize{26}{31}\selectfont\bfseries\manualname\par}
-  \vspace{10pt}{\large #1\par}
-  \vfill
-  \includegraphics[width=.95\textwidth,height=.47\textheight,keepaspectratio]{img/Panel.png}\par
-  \vfill
-  \includegraphics[width=.65\textwidth]{../latex/ArhythmeticUnits.pdf}\par
-  \vspace{22pt}{\large User manual\quad /\quad Version \manualversion}\par
-  \vspace{9pt}{\small Potato Chips for VCV Rack 2}\par
-  \end{center}
+  \begingroup\centering\setlength{\parskip}{0pt}
+    \vspace*{4pt}
+    {\small\bfseries POTATO CHIPS\quad / \quad VCV RACK 2\par}
+    \vspace{14pt}
+    {\fontsize{30}{34}\selectfont\bfseries\manualname\par}
+    \vspace{8pt}{\large #1\par}
+    \vfill
+    \includegraphics[width=\textwidth,height=.48\textheight,keepaspectratio]{img/Panel.png}\par
+    \vfill
+    \includegraphics[width=.62\textwidth]{../latex/ArhythmeticUnits.pdf}\par
+    \vspace{14pt}{\small User manual\quad / \quad Version \manualversion\par}
+  \endgroup
   \clearpage\nopagecolor\hypersetup{pageanchor=true}
-  \pagenumbering{roman}\pdfbookmark[1]{Contents}{contents}\tableofcontents
-  \vfill{\small Use the linked contents or PDF outline to navigate.
-  Covers show the production Rack widget. Numbered panel maps identify
-  control groups; the control reference explains their operation.}\par
+  \pagenumbering{roman}\pdfbookmark[1]{Contents}{contents}\markboth{Contents}{}
+  \tableofcontents
+  \vfill
+  {\small\color{manualMuted}Select a title or page number to jump to a chapter.
+  Use the numbered panel map to find controls on \manualname.}\par
   \clearpage\pagenumbering{arabic}}
 \newcommand{\manualpanel}{%
   \manualchapter{Panel map}{sec:panel}
   \begin{center}
   \input{figures/panel-layout.tex}
   \end{center}
-  {\small Numbers identify the groups used in the control reference. Pale circles
-  are inputs; dark centers are outputs. Display areas and indicators are shown
-  without live values. Knob pointers identify controls, not prescribed settings.}}
+  {\small\color{manualMuted}Pale sockets are inputs. Dark sockets are outputs.
+  Knob pointers show control locations. See the \hyperref[sec:controls]{control reference}
+  for settings and voltage ranges.}}
 \input{panel-drawing.tex}
 \newcommand{\manualcolophon}{%
   \clearpage\thispagestyle{empty}\thispdfpagelabel{Publication details}
   \pdfbookmark[1]{Publication details}{colophon}\pagecolor{manualCover}
-  \begin{center}\vspace*{.22\textheight}
-  \includegraphics[width=.65\textwidth]{../latex/ArhythmeticUnits.pdf}\par
-  \vspace{24pt}{\large\manualname\space User Manual}\par
-  Version \manualversion\quad /\quad October 2026\par
-  \vfill
-  {\small Describes the source implementation, not a claim of release availability.\par
-  \href{https://github.com/Arhythmetic-Units/PotatoChips}{Project source}\quad /\quad
-  \href{https://github.com/Arhythmetic-Units/PotatoChips/releases}{Releases and manuals}\par
-  Source code, artwork and imported components have separate
-  \href{https://github.com/Arhythmetic-Units/PotatoChips/blob/master/LICENSING.md}{license terms}.
-  Preserve individual credits and the recorded provenance limitations.}\par
-  \end{center}}
+  \begingroup\centering\setlength{\parskip}{0pt}
+    \hypersetup{urlcolor=manualInk}
+    \vspace*{.34\textheight}
+    \includegraphics[width=.68\textwidth]{../latex/ArhythmeticUnits.pdf}\par
+    \vspace{18pt}{\large\bfseries\manualname\space User Manual\par}
+    \vspace{6pt}{\small Potato Chips \manualversion\quad / \quad VCV Rack 2\par}
+    \vfill
+    {\small Christian Kauten and contributors\par}
+    \vspace{12pt}
+    {\footnotesize
+    \href{https://github.com/Arhythmetic-Units/PotatoChips}{Project source}\quad / \quad
+    \href{https://github.com/Arhythmetic-Units/PotatoChips/releases}{Releases and manuals}\quad / \quad
+    \href{https://github.com/Arhythmetic-Units/PotatoChips/issues}{Report an issue}\par
+    \vspace{6pt}See the
+    \href{https://github.com/Arhythmetic-Units/PotatoChips/blob/master/LICENSING.md}{license terms}
+    for source code, artwork and imported components.}\par
+  \endgroup}

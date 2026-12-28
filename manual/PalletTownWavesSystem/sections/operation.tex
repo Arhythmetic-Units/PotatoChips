@@ -4,7 +4,9 @@ Each of the five editors stores 32 samples with 16 possible levels. The bank
 is shared across all polyphonic channels. Drawing supports undo/redo; patch
 and preset saves include the samples. Reset restores the supplied sine,
 pulse, rising ramp, distorted triangle and falling ramp; randomize replaces
-them with smoothed random waves. Chip phase is not saved.
+them with smoothed random waves. Rack does not save chip phase.
+A saved wave needs 32 whole samples from 0 to 15. If any are missing or
+out of range, that editor keeps its current wave.
 
 For a changing lead, draw a smooth wave in slot 1 and a jagged wave in slot 2.
 Set Wave Morph to 1 and apply a slowly rising CV from 0 to 1.4\,V. Tune the

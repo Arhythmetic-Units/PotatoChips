@@ -3,6 +3,8 @@
 Each editor holds 32 unsigned 4-bit samples (0--15). Drag to draw; the bank is
 shared by all eight oscillators and polyphonic channels. Module-browser previews are read-only. Edits support
 Rack undo/redo. Save the patch or a module preset to keep all five waves.
+If a saved wave has missing or invalid samples, its editor keeps the current
+wave. The other four waves load independently.
 
 Reset restores the supplied sine, pulse, rising ramp, distorted triangle and
 falling ramp. Randomize generates new smoothed waves as well as Rack's

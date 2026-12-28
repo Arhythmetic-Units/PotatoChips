@@ -30,8 +30,9 @@ Verified 2026-12-28 on macOS 27.3 arm64 with Rack 2.6.0 and Apple Clang 21.
 -   Voice 2151 broadcasts a held mono gate through 1, 16, 1 and 16 lanes
     at three rates. Removed voices clear their key history.
 -   All 13 DSP and eight Rack executables passed. The package, dependency
-    checks and all 15 manual validations passed. The revised Echo controls
-    page was inspected visually. No interactive Rack listening session,
+    checks and all 15 manual validations passed. All 124 pages of the revised manuals were
+    reviewed as rendered contact sheets. PDF checks confirmed English
+    metadata, chapter bookmarks and 176 internal link destinations. No interactive Rack listening session,
     sanitizer run or other platform was verified locally.
 
 Run from the repository root with Rack and the documented manual tools
@@ -43,7 +44,9 @@ make -j5 all test-rack
 make -j2 dist
 python3 scripts/validate.py package dist/*.vcvplugin
 python3 scripts/validate.py dependencies
-make -C manual -j3
+make -C manual -j5
+python3 manual/latex/test-build.py
+python3 scripts/validate.py tag v2.1.1
 python3 scripts/validate.py manuals manual/.build
 make benchmark-modules
 git diff --check

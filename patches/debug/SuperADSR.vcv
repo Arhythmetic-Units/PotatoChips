@@ -89,7 +89,7 @@
       "id": 164,
       "plugin": "KautenjaDSP-PotatoChips",
       "model": "SuperADSR",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "params": [
         {
           "id": 0,
