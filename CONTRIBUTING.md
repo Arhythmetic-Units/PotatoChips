@@ -167,7 +167,7 @@ are nonrecovering and must not be hidden with suppression flags.
 ### CI And Editors
 
 [Build CI](.github/workflows/build.yml) runs Linux x64, macOS arm64, and
-Windows x64 on PRs, `master`/`v2.0.2` pushes, version tags, and manual dispatch.
+Windows x64 on PRs, `main`/`v2.0.2` pushes, version tags, and manual dispatch.
 Rack SDK 2.6.3 downloads have checked SHA-256 pins. Windows uses MinGW64/MSVCRT,
 and extracts a separately verified Rack Free runtime for headless tests.
 It puts that DLL after the compiler runtime on PATH. Normal jobs have only

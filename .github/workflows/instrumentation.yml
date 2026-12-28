@@ -3,7 +3,7 @@ name: Coverage and sanitizers
 on:
   pull_request:
   push:
-    branches: [master, v2.0.2]
+    branches: [main, v2.0.2]
   workflow_dispatch:
 
 permissions:
