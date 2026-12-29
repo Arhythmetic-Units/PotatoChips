@@ -140,8 +140,8 @@ Project code uses [GPL-3.0-or-later](LICENSE). Original artwork and branding
 use [CC BY-NC-ND 4.0](docs/licenses/CC-BY-NC-ND-4.0.txt).
 See [LICENSING.md](LICENSING.md) for the demonstration permission, preset
 and patch terms, and trademarks. The [component inventory](docs/licenses/THIRD-PARTY.txt)
-records separate dependency terms and unresolved provenance, including
-the historical YM2612 redistribution restrictions.
+records dependency terms and outstanding asset questions. It distinguishes
+the MAME 0.172 implementation from the historical YM2612 import.
 
 [library]: https://library.vcvrack.com/KautenjaDSP-PotatoChips
 [installing]: https://vcvrack.com/manual/Installing#installing-plugins-not-available-on-the-vcv-library

@@ -1,11 +1,15 @@
 Potato Chips component and provenance inventory
 ==============================================
 
-Scope reviewed at 9b12527d, 2026-10-01. Paths are repository-relative.
+Baseline review at 9b12527d, 2026-10-01. Paths are repository-relative.
 See ../../LICENSING.md for project scope and ../../LICENSE for GPLv3.
 Individual source notices remain intact. An import commit is local evidence,
 not a claim that it identifies the exact upstream revision. License texts
 in this directory accompany the package; test-only entries are marked below.
+
+Spec 020 reviewed the YM2612 code, eight algorithm SVGs, two envelope PNGs
+and Echo presets at 8b5eb40d on 2026-12-29. Local commit IDs refer to
+https://github.com/Arhythmetic-Units/PotatoChips
 
 Blargg / Game_Music_Emu / Nes_Snd_Emu / Blip_Buffer
 -------------------------------------------------
@@ -63,8 +67,41 @@ processor and standalone BRR sample player, their sample-format helpers,
 and their tests were removed on October 1, 2026 after removal of the
 SuperSynth and SuperSampler Rack modules.
 
-MAME-derived Yamaha YM2612
--------------------------
+Yamaha YM2612 DSP in the current source (spec 021)
+-------------------------------------------------
+Rebuilt 2026-12-29 from MAME 0.172, tag mame0172, src/devices/sound/fm.cpp
+(OPN implementation 1.4.2). Copyright Jarek Burczynski and Tatsuyuki Satoh.
+https://github.com/mamedev/mame/blob/f67cb62dbcd3f6158e3c9187b1bd8719c8c5a955/src/devices/sound/fm.cpp
+SHA-256 bd3d79a3029b93e1954dcf70777d93fdc4984425d79c9f0ae49be6d31bb0857d
+Upstream file notice: GPL-2.0+ (version 2 or later). The project uses
+the version 3 option and distributes the adaptation under GPL-3.0-or-later.
+See ../../LICENSE and https://www.mamedev.org/legal.html
+The adaptation targets the OPN synthesis path. No MAME executable,
+register bus, drivers or ROMs are included.
+
+Source and compiled plugin mapping under src/dsp/yamaha_ym2612/:
+  tables.hpp: eg_inc, dt_tab, opn_fktable, lfo_samples_per_step,
+  lfo_ams_depth_shift and lfo_pm_output from the above file, flattened
+  and converted to decimal. init_tables adapted to shared logarithmic
+  levels, half-step sine and mirrored PM tables with float rounding.
+  operator.hpp: init_timetables, frequency conversion, advance_lfo,
+  eg_rate_select/shift (computed by range), advance_eg_channel, op_calc,
+  op_calc1, refresh_fc_eg_slot and update_phase_lfo_slot. Includes
+  frequency overflow handling credited to Nemesis in fm.cpp.
+  voice4op.hpp: setup_connection and chan_calc expressed as eight direct
+  routes with a delayed sample. Used by src/Voice2612.cpp.
+  feedback_operator.hpp: single-slot Rack adapter for src/Operator2612.cpp.
+  Both use operator.hpp and tables.hpp, including shared two-sample
+  feedback logic. Rack adaptations preserve 768 kHz clock scaling,
+  independently keyed pitches, phase-preserving retriggers, loop mode,
+  delayed level updates and external PM for the single-slot module.
+  Existing implementation and tests informed compatibility requirements.
+  The old engine is absent from the current build. Historical credits
+  and the notice below remain for earlier code. This engineering record
+  makes no retroactive license claim or legal certification.
+
+Historical YM2612 implementation through 57a01ed6 (spec 020)
+-----------------------------------------------------------
 Files: src/dsp/yamaha_ym2612/{operator,feedback_operator,voice4op,tables}.hpp
 Authors credited locally: Christian Kauten (2020), Shay Green (2006),
 Jarek Burczynski (2001), Tatsuyuki Satoh (1998), Nicola Salmoria and the
@@ -73,26 +110,75 @@ Local import: 8131f7dc515daee5710d88e21bdb42464d7c26b0,
 src/dsp/Ym2612_Emu.cpp. Its header identifies Game_Music_Emu 0.3.0,
 fm.c version 1.4 (final beta), Jarek Burczynski (2001-2003), Tatsuyuki
 Satoh (1998), and Nicola Salmoria and the MAME team (1997-2005).
-Origins: https://www.slack.net/~ant/libs/audio.html
-         https://github.com/libgme/game-music-emu
-         https://github.com/mamedev/mame
+Exact source: Shay Green's Game_Music_Emu 0.3.0 MAME add-on,
+https://www.slack.net/~ant/libs/mame_ym2612_emu.zip
+ZIP SHA-256 54325409b8133345f04ee209f996274df82d190cde79dbf2eba8ee4c07734650
+Both Ym2612_Emu.cpp and .h match the 2006-01-18 archive members byte
+for byte at import (2020-07-10). The archive readme explicitly selects
+the MAME license in the .cpp. The underlying MAME checkout is unknown.
+Local f119a91d renamed the implementation to ym2612.cpp and changed the
+header to GPL-3.0-or-later with a 0.5.2 reference. No accompanying grant
+was identified. The original bytes establish the add-on version.
 
-IMPORTANT HISTORICAL DISCREPANCY: the import includes MAME's historical
-noncommercial redistribution notice. Its full text is reproduced verbatim
-in MAME-HISTORICAL.txt. Current local headers instead state GPL-3.0-or-later.
-Modern Game_Music_Emu identifies its MAME engine as GPL-2.0-or-later, but
-that alone does not prove the relicensing provenance of this older fork.
-The exact upstream revision and evidence covering all retained portions
-under the later terms remain unresolved. No GPL-only clearance is asserted
-for this family, and this documentation does not change its terms.
+Historical implementation and consumers at the audit revision
+  The yamaha_ym2612 source was reworked in a36d8867 and split in 547204cf,
+  6db9f6c6 and 1af379df. Both Rack modules compile operator.hpp (phase,
+  envelope and attenuation) and tables.hpp. The attack update still uses
+  the complemented volume, shifted counter index and four-bit right shift
+  in the imported EG_ATT branch. Voice2612.cpp uses voice4op.hpp for the
+  eight connection patterns, delayed mem_value and two-sample feedback
+  from setup_connection/chan_calc. Operator2612.cpp uses the single
+  operator adaptation in feedback_operator.hpp (d36a64ff voice1op.hpp,
+  62084f21 subclass). Local changes include independent gates, tuning,
+  looping and per-lane state. These paths ship as source and compiled DSP.
 
-The module import a36d88673d66a374f6366d0ff32e4ab3602248c4 explicitly says
-"copy CV2612 from TercerBrazo to be modified". Imported src/YM2616.cpp has
-Christian Kauten's GPL-3.0-or-later header and evolved into BossFight.cpp;
-MiniBoss.cpp was subsequently derived from that module. An upstream URL,
-revision, and any additional TercerBrazo notices are not established by
-that commit. Preserve this additional lineage rather than attributing the
-whole module solely to the emulator authors.
+Later evidence
+  https://github.com/mamedev/mame/commit/ec5b9deadee9a2f95e0691f7246a8f4663ba3ba9
+  On 2016-01-21 MAME changed src/devices/sound/fm.cpp (1.4.2) from an
+  unspecified license to GPL-2.0+ at Burczynski's request. It lists
+  Burczynski and Satoh. Its attack and delayed sample code correspond
+  to the older engine. The commit does not identify Green's add-on.
+  https://github.com/libgme/game-music-emu/commit/9e31d2d4b0be775257bacb60a46afe6c0c22dff9
+  https://github.com/libgme/game-music-emu/tree/579fc3b64ae20fe3c1adbd4561c44c9f222136b9
+  libgme introduced a MAME replacement for GENS on 2018-06-24. At the
+  2026-11-30 revision, readme.txt identifies the MAME option as GPL-2.0+
+  and gme/Ym2612_MAME.cpp identifies fm2612.c 1.5.1, Genesis Plus GX
+  revision 368. This is a different source history.
+  All entries of eg_inc (152), dt_tab (128) and lfo_pm_output (448)
+  agree across the 2006 add-on, 2016 MAME, 2026 libgme and local
+  ENV_INCREMENT_TABLE, DT_TABLE and LFO_PM_OUTPUT respectively.
+
+IMPORTANT HISTORICAL DISCREPANCY: MAME-HISTORICAL.txt preserves the import
+notice, including the sale and commercial activity restrictions, complete
+source condition for modifications, and notice and disclaimer requirements.
+Those restrictions conflict with the local GPL declaration. Matching code
+and data show common ancestry. Neither later record establishes coverage
+of every retained contribution, including changes specific to Green's
+version. Before redistributing the older implementation under GPL terms,
+obtain a rights review and documented grants for uncovered portions.
+Keep the historical notice. The MAME 0.172 license does not apply
+retroactively to earlier MAME versions.
+
+TercerBrazo CV2612 integration
+-----------------------------
+https://github.com/diegodorado/TercerBrazo/tree/d6797cd4c63eded9b3b99c495c9adfa93372071d
+Version 1.0.3 (2019-10-22), plugin.json names Diego Dorado and declares
+GPL-3.0-or-later. src/CV2612.cpp history also credits Federico Bond,
+including browser preview handling in f69fa17. No separate license header
+in that file. The upstream manifest supports GPL use of that module code.
+Preserve contributor credit and GPL terms with source and binary releases.
+The exact checkout copied is unrecorded. This declaration does not resolve
+the separate emulator history above.
+
+Local a36d88673d66a374f6366d0ff32e4ab3602248c4 (2020-09-16) explicitly
+records the copy. Christian Kauten's GPL-3.0-or-later src/YM2616.cpp
+retains the AL/FB/LFO/AMS/FMS parameter sequence and eight-frame display
+with the same 16.5 DPI parser call. Local polyphony and controls evolved
+through BossFight.cpp to src/Voice2612.cpp. MiniBoss.cpp branched from
+BossFight in d36a64ff for a single operator, now src/Operator2612.cpp
+(renames fbd71d21). The display split out in b8b9cc64, later using
+callbacks (5386d2fe). src/widget/indexed_frame_display.hpp also serves
+Voice 2151, which uses separate artwork and DSP. See figure findings below.
 
 Mutable Instruments Edges
 -------------------------
@@ -166,14 +252,36 @@ Arhythmetic Units Potato Chips social banner
   Lettering uses outlined Arial Rounded MT Bold, Arial, and Arial Bold;
   no font files are distributed. SVG is the master; PNG and PDF are exports.
 
-Recorded provenance gaps and exceptions to blanket ownership assumptions:
-  - res/BossFight_algorithms/0.svg through 7.svg arrived with the TercerBrazo
-    import a36d8867. Their metadata does not establish a separate author or
-    license. Do not assume project CC terms grant rights in upstream artwork.
-  - manual/Voice2612/img/envelope.png and manual/Operator2612/img/envelope.png:
-    diagrams associated with the YM2612 envelope explanation; the Boss Fight
-    bibliography cites Sega's Genesis Sound Software Manual (1992), but the
-    exact image origin and redistribution permission are not recorded.
+Voice 2612 algorithm display
+  Files: res/BossFight_algorithms/0.svg through 7.svg, inclusive.
+  All eight original res/2612algorithms files in a36d8867 match res/alg/
+  at the TercerBrazo revision above byte for byte. Diego Dorado added
+  them in 55cc0d5 (2019-10-21). The Inkscape files lack an explicit
+  artist or artwork grant. Christian Kauten replaced all eight exports
+  in 126284be, changed color in dfea55da and added feedback in afe6aac6.
+  9f5a0952 corrected 3.svg. b152aa91 moved the set to its current path.
+  The Sketch 58 exports retain an identifier (path4944-9) found in the
+  original 0.svg. Neither editor metadata nor that identifier establishes
+  independent authorship or the extent of reuse. Confirm the artist and
+  scope of the upstream GPL declaration or redraw independently before
+  relying on project artwork terms. Review source, packaged runtime SVGs
+  and any reproductions in panel captures or manuals together.
+
+Voice and Operator 2612 envelope illustration
+  manual/Voice2612/img/envelope.png and manual/Operator2612/img/envelope.png
+  are identical to manual/2612/img/envelope.png in 184071d7 (2020-09-17).
+  The first moved in 2ed4a116 and the second was copied in 3320722d.
+  Both are 271 x 121 indexed PNGs without attribution or text chunks.
+  Both references.bib files cite Sega, Genesis Sound Software Manual,
+  February 1992. See "Envelope Specification", printed page 7, 1992-02-21:
+  https://nemesis.hacking-cult.org/MegaDrive/Documentation/GenesisSoftwareManual.pdf
+  The stage labels, key arrows and T1L notation correspond. The scan bears
+  Sega's property marking. Neither the technical citation nor the diagram
+  establishes who drew the raster or permission to reproduce it. Obtain
+  a documented grant or illustrate the envelope independently for both
+  source and PDFs. These PNGs are excluded from the plugin package.
+
+Other provenance gaps
   - Retired manual/{SuperADSR,SuperEcho,SuperVCA}/img/Chip.png: raster board/chip
     illustrations covered by the project's existing artwork declaration;
     the precise source/export chain is not recorded alongside the PNGs.
@@ -183,6 +291,50 @@ Recorded provenance gaps and exceptions to blanket ownership assumptions:
 Keep these gaps visible during the artwork/manual work in specs 003-005/008.
 An original replacement or a verified upstream grant must have its own
 recorded provenance. This inventory does not invent attribution or permission.
+
+Echo FIR factory presets
+------------------------
+Files: presets/SuperEcho/*.vcvm, shipped in source and plugin packages.
+All 60 have distinct ordered values at parameter IDs 4 through 11.
+The two groups below exhaust the directory at the audited revision.
+
+  Default.vcvm: Christian Kauten's local default, 127 then seven zeros.
+  This matches the DSP initialization in 8b49d22b (2020-09-27), now
+  src/dsp/sony_s_dsp/echo.hpp, the dcbcd007 S_SMP_Echo/default.vcvm
+  stub and the explicit example in the generator. No external source
+  identified. Project musical-use permission applies. Obtain separate
+  permission before distributing the preset by itself.
+
+  Transcriptions: all names beginning "Low Pass - " (17), "High Pass - "
+  (6), "Band Pass - " (2), "Band Stop - " (6) or "Weird - " (28).
+  Source credit: Vitor Vilela, "FIR Filter", SnesLab, revision 945,
+  2019-11-18. The revision history credits Vilela through that revision.
+  https://sneslab.net/mw/index.php?title=FIR_Filter&oldid=945
+  https://sneslab.net/wiki/FIR_Filter
+  The site currently states Creative Commons Attribution 4.0 unless
+  otherwise noted: https://creativecommons.org/licenses/by/4.0/
+  Changes by Christian Kauten: tabulated values converted to Rack JSON,
+  names prefixed by filter class, slash replaced with " - ", original
+  spellings retained. All 70 ordered game/tap rows match the tables in
+  notebooks/S_SMP_Echo presets.ipynb at 7f5557e8 (2020-09-28). The
+  notebook embeds HTML without a revision URL. The exact retrieval is
+  unknown. Signed byte conversion and the last row for each repeated
+  output path reproduce all 59 files. Variable $XX became zero for
+  Weird - The Flintstones and Weird - Front Mission, BS Koi ha Balance,
+  BS Dynani Tracer. No other settings remain unclassified.
+
+Both groups appeared under S_SMP_Echo at 7f5557e8. b40193f7, 189ae73c and
+96ab33c1 simplified JSON, limited parameters to FIR and used integers.
+d04a16c9 (2020-11-18) changed folder and model to SuperEcho. All 60 tap
+sequences match 7f5557e8. The notebook was removed in 99472945.
+
+Keep the table credit, links and changes with redistributions. Verify
+the historical terms and scope of the site's grant for the collection.
+The underlying game settings' authors and any separate permissions remain
+unknown. For source, package or standalone preset redistribution, review
+those rights or substitute independently designed settings. Game names
+give no permission. The project's permission for original musical output
+does not settle any of these redistribution questions.
 
 Host resources
 --------------

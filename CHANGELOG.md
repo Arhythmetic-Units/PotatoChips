@@ -40,6 +40,9 @@ times as long as before.
     Restart held notes without a 16-sample release gap, preserving chip
     attenuation, envelope/LFO clocks, soft-reset phase policy and SSG quirks.
     Rearm removed polyphonic lanes; preserve parameter CV's divided cadence.
+-   Rebuild Voice 2612 and Operator 2612 synthesis from the GPL-licensed
+    MAME 0.172 OPN source. Preserve patch identifiers and verify the
+    previous audio behavior with sample comparisons.
 -   Replace undefined signed shifts in YM2612 feedback/modulation with
     equivalent bounded multiplication; before/after audio is unchanged.
 
