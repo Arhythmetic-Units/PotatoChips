@@ -1,7 +1,7 @@
 {
   "slug": "KautenjaDSP-PotatoChips",
   "name": "Potato Chips",
-  "brand": "Arhythmetic Units",
+  "brand": "ArhythmeticUnits",
   "version": "2.1.1",
   "license": "GPL-3.0-or-later",
   "description": "Polyphonic chiptune oscillators, FM synth voices, editable wavetables, envelopes, and effects inspired by classic sound chips.",
