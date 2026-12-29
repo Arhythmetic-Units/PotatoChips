@@ -46,7 +46,7 @@ Use the Library or an actual release asset; the source ZIP is not a plugin.
     connect **V/OCT** to Pulse 1's **V/Oct** input. Use a separate envelope
     and VCA if you want notes to become silent when the keys are released.
 
-The [Staircase 2A03 manual][InfiniteStairs] explains its other voices,
+The [Staircase 2A03 manual][Staircase2A03] explains its other voices,
 voltage ranges, and output mixing. Patching its first output separately
 keeps that voice out of the normalled mix at the next output.
 
@@ -58,21 +58,21 @@ in [manual/](manual/).
 
 | Module | Chip / Source | Use | Manual |
 | --- | --- | --- | --- |
-| Facets | Mutable Instruments Edges | Digital waveforms and stepped noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Blocks.pdf) |
-| Staircase 2A03 | Ricoh 2A03 | NES pulse, triangle, and noise voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/InfiniteStairs.pdf) |
-| Ramp VRC6 | Konami VRC6 | Pulse and quantized saw voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/StepSaw.pdf) |
-| Pulse FME-7 | Sunsoft FME-7 | Three pulse voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Pulses.pdf) |
-| Trio AY | General Instrument AY-3-8910 | Tone, noise, and envelope synthesis | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Jairasullator.pdf) |
-| Polynomial | Atari POKEY | Pulse voices, noise, and distortion modes | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/PotKeys.pdf) |
-| Tone 76489 | Texas Instruments SN76489 | Pulse voices and periodic/white noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/MegaTone.pdf) |
-| Voice 2151 | Yamaha YM2151 | Four-operator FM, per-lane LFO and noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/YM2151.pdf) |
-| Voice 2612 | Yamaha YM2612 | Four-operator FM voice | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/BossFight.pdf) |
-| Operator 2612 | Yamaha YM2612 | Single FM operator with external modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/MiniBoss.pdf) |
-| Octal 163 | Namco 163 | Eight voices with editable wavetables | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/NameCorpOctalWaveGenerator.pdf) |
-| Pocket APU | Game Boy sound system | Pulse, wavetable, and noise voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/PalletTownWavesSystem.pdf) |
-| Contour | Sony S-DSP | Two envelope generators | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/SuperADSR.pdf) |
-| Echo | Sony S-DSP | Stereo echo with an eight-tap FIR filter | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/SuperEcho.pdf) |
-| Gaussian | Sony S-DSP | Two Gaussian interpolation filters/VCAs | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/SuperVCA.pdf) |
+| Facets | Mutable Instruments Edges | Digital waveforms and stepped noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Facets.pdf) |
+| Staircase 2A03 | Ricoh 2A03 | NES pulse, triangle, and noise voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Staircase2A03.pdf) |
+| Ramp VRC6 | Konami VRC6 | Pulse and quantized saw voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/RampVRC6.pdf) |
+| Pulse FME-7 | Sunsoft FME-7 | Three pulse voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/PulseFME7.pdf) |
+| Trio AY | General Instrument AY-3-8910 | Tone, noise, and envelope synthesis | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/TrioAY.pdf) |
+| Polynomial | Atari POKEY | Pulse voices, noise, and distortion modes | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Polynomial.pdf) |
+| Tone 76489 | Texas Instruments SN76489 | Pulse voices and periodic/white noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Tone76489.pdf) |
+| Voice 2151 | Yamaha YM2151 | Four-operator FM, per-lane LFO and noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2151.pdf) |
+| Voice 2612 | Yamaha YM2612 | Four-operator FM voice | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2612.pdf) |
+| Operator 2612 | Yamaha YM2612 | Single FM operator with external modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2612.pdf) |
+| Octal 163 | Namco 163 | Eight voices with editable wavetables | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Octal163.pdf) |
+| Pocket APU | Game Boy sound system | Pulse, wavetable, and noise voices | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/PocketAPU.pdf) |
+| Contour | Sony S-DSP | Two envelope generators | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Contour.pdf) |
+| Echo | Sony S-DSP | Stereo echo with an eight-tap FIR filter | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Echo.pdf) |
+| Gaussian | Sony S-DSP | Two Gaussian interpolation filters/VCAs | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Gaussian.pdf) |
 
 Version 2.1.1 removes the **Contour 2612** and **Silicon S-SMP** art panels.
 Rack may report missing modules when opening patches that contain them.
@@ -86,9 +86,9 @@ The module's sound, parameters and saved state are independent of this
 setting. Older Rack versions are unsupported; upgrade Rack before installing
 this build (pre-2.4 clients do not enforce the minimum-version download rule).
 
-All 15 sound modules keep their existing identifiers. Manuals keep
-their established download filenames. Browser descriptions and keywords
-retain the former names; the following table also provides a direct lookup.
+All 15 sound modules keep their existing identifiers. Manual PDFs use current
+module names without spaces or hyphens. Browser descriptions and keywords
+retain the former names listed below.
 These names and panels describe the checkout; published releases may lag it.
 
 | Former Name | Current Name |
@@ -145,4 +145,4 @@ the historical YM2612 redistribution restrictions.
 
 [library]: https://library.vcvrack.com/KautenjaDSP-PotatoChips
 [installing]: https://vcvrack.com/manual/Installing#installing-plugins-not-available-on-the-vcv-library
-[InfiniteStairs]: https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/InfiniteStairs.pdf
+[Staircase2A03]: https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Staircase2A03.pdf

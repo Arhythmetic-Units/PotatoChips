@@ -37,7 +37,7 @@ def main():
                 raise AssertionError('Expected rejection')
             assert snapshot() == before, 'Failed batch modified publication assets'
 
-        source = captures / 'StepSaw-Light.ppm'
+        source = captures / 'RampVRC6-Light.ppm'
         original = source.read_bytes()
         with Image.open(source) as image:
             image.crop((0, 0, image.width - 1, image.height)).save(source)
@@ -53,7 +53,7 @@ def main():
         must_fail(lambda: export(captures, manuals))
         source.write_bytes(original)
         print('PASS: blank renderer output preserves all PNGs')
-        dark = captures / 'StepSaw-Dark.ppm'
+        dark = captures / 'RampVRC6-Dark.ppm'
         dark_bytes = dark.read_bytes()
         dark.write_bytes(original)
         must_fail(lambda: export(captures, manuals))
@@ -81,13 +81,13 @@ def main():
             must_fail(lambda: export(captures, manuals))
         print('PASS: destination I/O failure rolls back earlier updates')
         batch = json.loads(batch_text)
-        batch['inventory'] = selected('PotKeys')
+        batch['inventory'] = selected('Polynomial')
         batch_path.write_text(json.dumps(batch))
         before = snapshot()
-        export(captures, manuals, 'PotKeys')
+        export(captures, manuals, 'Polynomial')
         changed = [p for p, content in before.items() if p.read_bytes() != content]
-        assert changed == [manuals / 'PotKeys/img/Panel.png']
-        print('PASS: single-module export changes only PotKeys')
+        assert changed == [manuals / 'Polynomial/img/Panel.png']
+        print('PASS: single-module export changes only Polynomial')
         batch_path.write_text(batch_text)
         export(captures, manuals)
         for row in selected():

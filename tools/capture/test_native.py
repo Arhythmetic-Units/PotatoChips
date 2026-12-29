@@ -35,7 +35,7 @@ def main():
 
         def render(plugin, inventory_path):
             return subprocess.run([str(build / 'capture'), str(rack), str(plugin),
-                                   str(output), str(inventory_path), 'Blocks'],
+                                   str(output), str(inventory_path), 'Facets'],
                                   env=env, capture_output=True, text=True, timeout=30)
 
         result = render(ROOT, wrong)

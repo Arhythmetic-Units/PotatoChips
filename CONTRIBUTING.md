@@ -227,7 +227,7 @@ prerequisites, the 15-file inventory, source audit and rendered-page review.
 
 ```shell
 make -C manual
-make -C manual/SuperEcho
+make -C manual/Echo
 python3 manual/latex/test-build.py
 python3 scripts/validate.py manuals manual/.build
 ```
@@ -272,11 +272,11 @@ VCV Library. Work through these checks for an explicitly requested release:
     every resource/preset and rejects packaged test/dependency code.
 5.  Build and inspect all 15 manuals. The collection writes to
     `manual/.build/`; preserve the PDF names used by `plugin.json` and README:
-    `Blocks.pdf`, `InfiniteStairs.pdf`, `StepSaw.pdf`, `Pulses.pdf`,
-    `Jairasullator.pdf`, `PotKeys.pdf`, `MegaTone.pdf`, `BossFight.pdf`,
-    `MiniBoss.pdf`, `NameCorpOctalWaveGenerator.pdf`,
-    `PalletTownWavesSystem.pdf`, `SuperADSR.pdf`, `SuperEcho.pdf`,
-    `SuperVCA.pdf`, and `YM2151.pdf`. PDF assets are published separately
+    `Facets.pdf`, `Staircase2A03.pdf`, `RampVRC6.pdf`, `PulseFME7.pdf`,
+    `TrioAY.pdf`, `Polynomial.pdf`, `Tone76489.pdf`, `Voice2612.pdf`,
+    `Operator2612.pdf`, `Octal163.pdf`,
+    `PocketAPU.pdf`, `Contour.pdf`, `Echo.pdf`,
+    `Gaussian.pdf`, and `Voice2151.pdf`. PDF assets are published separately
     from plugin packages.
 6.  Publish only when authorized. Confirm uploaded release assets and links;
     a checkout, tag, GitHub release, and PDF upload are different outputs.

@@ -69,7 +69,8 @@ times as long as before.
     keywords, specific module descriptions, accurate function tags, and
     the same `ArhythmeticUnits` brand as Fourier and RackNES. Point the
     changelog and manual index at the maintained branch. Preserve module
-    names, slugs, and PDF links.
+    names and slugs. Rename manual directories and PDFs to match the current
+    module names and use the panel title colors throughout each manual.
 
 -   Remove unused math functions and constants while retaining unused methods
     on the remaining DSP classes.

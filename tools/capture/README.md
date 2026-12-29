@@ -18,8 +18,8 @@ From the repository root:
 make -C tools/capture capture
 make -C tools/capture screenshots
 make -C tools/capture drawings
-make -C tools/capture screenshots MODULE=PotKeys
-make -C tools/capture drawings MODULE=PotKeys
+make -C tools/capture screenshots MODULE=Polynomial
+make -C tools/capture drawings MODULE=Polynomial
 make -C tools/capture capture
 make -C tools/capture test
 make -C tools/capture test-native

@@ -170,7 +170,7 @@ Recorded provenance gaps and exceptions to blanket ownership assumptions:
   - res/BossFight_algorithms/0.svg through 7.svg arrived with the TercerBrazo
     import a36d8867. Their metadata does not establish a separate author or
     license. Do not assume project CC terms grant rights in upstream artwork.
-  - manual/BossFight/img/envelope.png and manual/MiniBoss/img/envelope.png:
+  - manual/Voice2612/img/envelope.png and manual/Operator2612/img/envelope.png:
     diagrams associated with the YM2612 envelope explanation; the Boss Fight
     bibliography cites Sega's Genesis Sound Software Manual (1992), but the
     exact image origin and redistribution permission are not recorded.
