@@ -1,4 +1,4 @@
-"""Export static TeX symbols from native geometry and reviewed panel regions.
+"""Overlay reviewed control regions on the dark manual capture.
 
 Copyright 2026 Arhythmetic Units. SPDX-License-Identifier: GPL-3.0-or-later
 """
@@ -26,23 +26,15 @@ def main():
         name = row['manual']
         if not name:
             continue
-        controls = json.loads((args.capture_dir / f'{name}.json').read_text())['controls']
         text = ['% Production widget geometry; regenerate with tools/capture/draw_panels.py.',
                 '% See LICENSING.md for visual-asset terms.',
                 r'\begingroup',
                 r'\pgfmathsetlengthmacro{\panelunit}{min(\textwidth/' +
                 str(row['width'] + 70) + r',.60*\textheight/420)}',
                 r'\begin{tikzpicture}[x=\panelunit,y=-\panelunit]',
-                r'\draw[fill=white,draw=manualMuted,line width=.6pt] (0,0) rectangle (' +
-                str(row['width']) + ',380);']
-        text.append(r'\node[font=\sffamily\bfseries\scriptsize,text=manualInk] at (' +
-                    str(row['width'] / 2) + r',10) {\MakeUppercase{\manualname}};')
+                r'\panelcapture']
         for i, region in enumerate(regions[name], 1):
             text.append(r'\panelregion' + ''.join('{' + str(v) + '}' for v in [i] + region['box']))
-        for control in controls:
-            text.append(('% ' + control['kind'] + ' ' + str(control['id']) + ': ' + control['label']).rstrip())
-            text.append('\\panel' + control['kind'] + ''.join(
-                '{' + f'{control[key]:.4f}' + '}' for key in ('x', 'y', 'width', 'height')))
         for i, region in enumerate(regions[name], 1):
             text.append(r'\panelmarker' + ''.join('{' + str(v) + '}' for v in [i] + region['marker']))
         text += [r'\end{tikzpicture}', r'\endgroup', r'\par\smallskip',

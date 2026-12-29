@@ -160,17 +160,15 @@ update that upload. Artwork terms and provenance are in
 
 ### Module Artwork
 
-Covers use `img/Panel.png`, lossless crops from the real
-Rack widgets. Panel maps use `figures/panel-layout.tex` and shared primitives
-in `latex/panel-drawing.tex`. Their numbered groups match each manual's
-control reference. Display rectangles and indicators intentionally carry no
-live values; the cover shows an actual default-state fixture.
+Covers and panel maps share the dark Rack capture in `img/Panel.png`.
+The maps overlay numbered control groups from `figures/panel-layout.tex`
+using `latex/panel-drawing.tex`. The numbers match the control reference.
 
 See [the capture guide](../tools/capture/README.md) for SDK/OpenGL/Pillow
 prerequisites, deterministic fixtures, reviewed geometry, failure checks and
 refresh commands. Ordinary manual builds need only the committed PNG and TeX
 sources; they never invoke the native renderer. Update the production capture
-and vector guide together when widget geometry changes. Covers use the dark theme for contrast on paper. Echo includes the restored FIR sliders from spec 006.
+and numbered groups together when widget geometry changes.
 
 The shared wordmark `latex/ArhythmeticUnits.pdf` is a byte-for-byte copy of
 RackNES `manual/RackNES/img/ArhythmeticUnits.pdf` at commit

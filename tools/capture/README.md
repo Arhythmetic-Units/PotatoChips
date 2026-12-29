@@ -34,9 +34,9 @@ make -C manual
 ```
 
 `capture` only writes ignored `.build/captures/`. `screenshots` runs a fresh
-capture, validates the entire requested batch and updates `img/Panel.png` from the **Dark** view by default.
-For an explicit light export, pass `--theme Light` to `export_screenshots.py`.
-`drawings` exports production control bounds through shared TikZ primitives,
+capture, validates the entire requested batch and updates `img/Panel.png`
+from the **Dark** view. Light views remain part of theme validation.
+`drawings` overlays numbered groups on that same dark capture,
 using the reviewed groups in `regions.json`. Select a manual directory name
 with `MODULE`. The [inventory](modules.json) maps all 18 slugs to panel
 files, widths and manual directories. Review any changes to this inventory.

@@ -14,9 +14,7 @@ VIEWS = ('Light', 'Dark', 'Preview-Light', 'Preview-Dark',
          'Restored', 'Preview-Restored')
 
 
-def prepare(capture_dir, module=None, theme="Dark"):
-    if theme not in ("Light", "Dark"):
-        raise ValueError("Unknown publication theme")
+def prepare(capture_dir, module=None):
     rows = selected(module)
     batch = json.loads((capture_dir / 'batch.json').read_text())
     if batch['inventory'] != rows or batch['source_sha256'] != fingerprint():
@@ -59,7 +57,7 @@ def prepare(capture_dir, module=None, theme="Dark"):
                                          (10, 20, 10 + row['width'], 400)))
                 if max(ImageStat.Stat(panel).stddev) < 5:
                     raise ValueError(f'Blank render: {name}-{view}')
-                if view == theme and row['manual']:
+                if view == "Dark" and row['manual']:
                     data = io.BytesIO()
                     panel.save(data, format='PNG')
                     images.append((row['manual'], data.getvalue()))
@@ -77,8 +75,8 @@ def prepare(capture_dir, module=None, theme="Dark"):
     return images
 
 
-def export(capture_dir, manual_dir, module=None, theme="Dark"):
-    images = prepare(capture_dir, module, theme)
+def export(capture_dir, manual_dir, module=None):
+    images = prepare(capture_dir, module)
     # Preflight all destinations; retain original bytes for rollback on I/O error.
     destinations = [(manual_dir / name / 'img/Panel.png', data) for name, data in images]
     for path, _ in destinations:
@@ -109,9 +107,8 @@ def main():
     parser.add_argument('capture_dir', type=Path)
     parser.add_argument('manual_dir', type=Path)
     parser.add_argument('--module')
-    parser.add_argument('--theme', choices=['Light', 'Dark'], default='Dark')
     args = parser.parse_args()
-    export(args.capture_dir, args.manual_dir, args.module, args.theme)
+    export(args.capture_dir, args.manual_dir, args.module)
 
 
 if __name__ == '__main__':
