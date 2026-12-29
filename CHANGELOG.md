@@ -132,6 +132,9 @@ times as long as before.
     plugin identifier and all active module identifiers.
 -   Separate source/artwork licensing, inventory imported components and
     provenance gaps, and include complete notices in plugin packages.
+-   Clarify commercial music and recording rights, use of original presets
+    and patches, artwork in monetized demonstrations, and trademarks.
+    Preserve earlier grants and flag unresolved Echo preset origins.
 -   Add installation/first-patch guidance, contributor/support documentation,
     and focused issue/PR templates.
 -   Add agent instructions, shared style guides, and implementation specs.

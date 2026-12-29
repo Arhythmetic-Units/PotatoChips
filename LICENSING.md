@@ -1,9 +1,9 @@
 # Potato Chips Licensing
 
-Potato Chips uses separate terms for source code, visual assets, and
-imported components. This guide records the existing scope; it does not
-relicense the repository. [LICENSE](LICENSE) contains the unmodified GNU
-GPL version 3 text previously stored as `LICENSE-GPLv3.txt`.
+Potato Chips uses separate terms for software, artwork, presets, patches,
+and imported components. Earlier grants remain valid for material released
+under those terms. The additional permissions below apply only to rights
+held by Christian Kauten and Arhythmetic Units.
 
 ## Source Code
 
@@ -11,6 +11,8 @@ Project source in `src/` is distributed under the GNU General Public
 License, version 3 or, at your option, any later version
 (`GPL-3.0-or-later`), as declared in [plugin.json](plugin.json). Existing
 Christian Kauten and contributor notices retain their authors and years.
+The [GPL](LICENSE) covers the project's C++ panel and widget code.
+The artwork terms below impose no additional conditions on that code.
 Imported material also carries the provenance and terms recorded in
 [THIRD-PARTY.txt](docs/licenses/THIRD-PARTY.txt).
 
@@ -29,12 +31,23 @@ logo, and icon as copyright 2020-2024 Christian Kauten, under Creative
 Commons Attribution-NonCommercial-NoDerivatives 4.0 International
 (`CC-BY-NC-ND-4.0`). That scope covers project graphics in `res/` and
 `manual/`; see the [complete text](docs/licenses/CC-BY-NC-ND-4.0.txt).
-The source-code license is not an alternative artwork license.
+The terms follow the original designs across file formats, including light
+and dark panels, custom controls, lettering, logos, manual illustrations,
+panel guides, marketing graphics and rendered exports. Third-party fonts,
+Rack controls and imported illustrations retain their own terms.
+
+You may share unchanged artwork for noncommercial purposes with attribution
+and a license link. You may make private noncommercial adaptations. The CC
+license does not permit sharing adaptations or commercial use. Exceptions
+and limitations under applicable law still apply. See the additional
+permission for demonstrations below.
 
 The component inventory separately identifies imported algorithm diagrams
 and manual raster illustrations whose original author/license is not
 fully established. The project artwork declaration does not establish
-third-party ownership. The runtime footer replacement uses Arhythmetic Units vector artwork,
+third-party ownership.
+
+The runtime footer uses Arhythmetic Units vector artwork,
 copyright 2025-2026 Arhythmetic Units, under the same CC-BY-NC-ND-4.0 terms.
 The shared manual wordmark uses the same terms; its RackNES PDF source and
 revision are recorded in the inventory. The runtime footer source is also in
@@ -52,6 +65,41 @@ The original horizontal Echo slider track and handle in
 `res/HorizontalSlider*.svg` were prepared with Codex in 2026 and use the
 same CC-BY-NC-ND-4.0 project artwork terms. They contain no copied Rack
 graphics; Rack supplies the RGB light and widget implementation.
+
+## Music, Recordings, And Demonstrations
+
+You may create, perform, distribute and sell your original music and
+recordings made with Potato Chips. This permission concerns your musical
+output. Redistribution of the plugin and its components remains subject
+to their respective terms, including the unresolved YM2612 issue above.
+
+Christian Kauten and Arhythmetic Units also permit you to show their
+Potato Chips artwork as it appears in use in screenshots, videos,
+livestreams, tutorials, reviews and demonstrations, including monetized
+ones. This additional permission does not cover distributing artwork
+separately or incorporating it into another product's interface.
+
+## Presets And Patches
+
+You may use and modify our original factory presets and example patches
+in your own music, including commercial performances and recordings.
+This includes the three original Voice 2151 presets in `presets/YM2151/`
+and our original settings in `patches/misc/` and `patches/plugin.vcv`.
+
+The origins of the game-associated Echo filter settings in
+`presets/SuperEcho/` remain under review. Game names do not establish
+authorship or permission. Files in `patches/debug/` serve as test fixtures.
+This musical-use permission grants no additional rights to redistribute
+standalone files or collections, third-party material or other plugins
+referenced by a patch.
+
+## Trademarks
+
+Arhythmetic Units reserves its trademark rights in its name, logo and
+product marks. You may identify the modules by name. No permission is
+granted to imply sponsorship, endorsement or official affiliation.
+For other permissions, contact
+[Arhythmetic Units](mailto:arhythmetic.units@gmail.com).
 
 ## Dependencies And Tests
 
