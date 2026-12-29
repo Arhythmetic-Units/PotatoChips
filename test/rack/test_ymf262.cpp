@@ -224,6 +224,31 @@ CATCH_TEST_CASE("OPL3 engine callback budget", "[.][benchmark]") {
         }
 }
 
+CATCH_TEST_CASE("OPL3 displays follow the first lane after modulation") {
+    Host host;
+    std::unique_ptr<Voice262> voice(new Voice262);
+    std::unique_ptr<Operator262> op(new Operator262);
+    auto& wave = op->inputs[Operator262::OP_CV];
+    wave.channels = 2;
+    wave.setVoltage(10, 1);
+    for (unsigned i = 0; i < 8; ++i) {
+        wave.setVoltage(10.f * i / 7);
+        step(*op, 16);
+        CATCH_CHECK(op->display_frame.load() == i);
+    }
+
+    auto& alg = voice->inputs[Voice262::ALGO_OR_PM];
+    alg.channels = 2;
+    alg.setVoltage(10, 1);
+    for (unsigned i = 0; i < 8; ++i) {
+        voice->params[Voice262::MODE_OR_PM].setValue(i < 2 ? 0 : i < 6 ? 1 : 2);
+        voice->params[Voice262::BASS_CONNECTION].setValue(i % 2);
+        alg.setVoltage(i < 2 ? 10.f * i : i < 6 ? 10.f * (i - 2) / 3 : 0);
+        step(*voice, 16);
+        CATCH_CHECK(voice->display_frame.load() == i);
+    }
+}
+
 CATCH_TEST_CASE("OPL3 parameter CV spans, clamping and missing lanes") {
     Host host;
     std::unique_ptr<Voice262> m(new Voice262);
