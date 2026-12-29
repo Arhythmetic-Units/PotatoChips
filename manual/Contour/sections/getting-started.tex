@@ -1,7 +1,12 @@
-\manualchapter{Start with a gated envelope}{sec:start}
-Formerly Super ADSR. Saved controls retain their meanings; envelope timing
-now uses a fixed chip clock (see the timing section).
+\manualcheck
+  {Send a keyboard gate to the left GATE. Patch OUT beside INV to a VCA
+   controlling a steady tone.}
+  {Hold a note with SR at 31, then lower SR and play again. Listen for the
+   sound to fade while the key is down.}
+  {If the note ends as soon as you lift the key, the envelope is working. SR
+   only changes the decay during the gate.}
 
+\manualchapter{Start with a gated envelope}{sec:start}
 Contour runs two Sony S-DSP-style envelopes. Each lane has stepped timing,
 a signed amplitude control, and normal/inverted outputs. Its fifth slider
 is Sustain Rate (SR), formerly mislabeled RR; it controls decay while held.
@@ -19,3 +24,6 @@ short release; the last slider does not lengthen that release.
 
 For inverted modulation, use the inverted output or set a negative amplitude.
 The two outputs of a lane are exact polarity opposites, not separate envelopes.
+
+Formerly Super ADSR. Saved controls retain their meanings; envelope timing
+now uses a fixed chip clock (see the timing section).

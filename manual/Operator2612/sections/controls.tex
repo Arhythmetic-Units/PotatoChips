@@ -13,9 +13,9 @@ signals and audio.
 \toprule Control & Range; default & Result \\\midrule
 AR & 1--31; 31 & Attack rate; larger values rise faster. \\
 TL & 0--100; 100 & Peak level; larger values are louder. \\
-D1R & 0--31; 0 & First decay rate; zero holds the peak. \\
+DR / D1R & 0--31; 0 & First decay rate; zero holds the peak. \\
 SL / T1L & 0--15; 15 & Level at which the second decay begins. \\
-D2R & 0--31; 0 & Second decay rate; zero holds this level. \\
+SR / D2R & 0--31; 0 & Second decay rate; zero holds this level. \\
 RR & 0--15; 15 & Release rate after gate falls. \\
 \bottomrule
 \end{tabularx}
@@ -30,4 +30,4 @@ in \citet{genesis-sound-software-manual}.
 Each envelope CV adds $mV/8$ to its slider, where $m$ is that slider's maximum.
 The sum is truncated to an integer and clamped to the control range. For
 example, with AR at 15, $+4$\,V adds 15.5 before truncation, giving 30.
-This is an offset; a 0\,V cable leaves the slider's setting intact.
+This is an offset; a 0\,V cable leaves the knob's setting intact.

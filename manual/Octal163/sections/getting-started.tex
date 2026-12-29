@@ -1,6 +1,11 @@
-\manualchapter{Start with one wavetable voice}{sec:start}
-Formerly Name Corp Octal Wave Generator. Existing patches and presets remain compatible.
+\manualcheck
+  {Monitor the rightmost output, 8. Set CHANNELS to 1.}
+  {Turn WAVEFORM from 1 to 2. Listen for a smooth tone turning into a pulse.
+   Keep the voice count fixed while tuning.}
+  {If an editor seems to do nothing, set WAVEFORM to its number. The top
+   editor is 1 and the bottom one is 5.}
 
+\manualchapter{Start with one wavetable voice}{sec:start}
 Octal 163 emulates the Namco 163's multiplexed wavetable voices. It exposes
 five editable waves, interpolation between them, and up to eight active
 oscillators per polyphonic channel. Active voice count changes tuning.
@@ -20,3 +25,5 @@ For a thicker sound, raise Active Channels and retune. Voices become active
 from 8 downward; increasing the count divides the shared chip's time among
 more oscillators and lowers pitch. This is part of the chip behavior, not
 additional polyphonic cable channels.
+
+Formerly Name Corp Octal Wave Generator. Existing patches and presets remain compatible.

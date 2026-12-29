@@ -92,6 +92,11 @@ auxiliaries and temporary renders are not source files to commit.
 
 ## Writing And Source Checks
 
+Start the first section file with `\manualcheck` and its three arguments.
+Give a cable route, a change the reader can hear or see, and a check for
+an unexpected result. This block shares the contents page with the chapter
+links. Keep the first chapter and control reference labels in place.
+
 Use a working first patch, spatial control reference, practical variations
 and troubleshooting. Explain the voltage scale, defaults, quantization,
 normalled cables, polyphonic channel behavior and saved state where relevant.
@@ -125,7 +130,7 @@ Check these details when revising a module manual.
 | Operator 2151 | Unpatched Gate sustains. Mono PM broadcasts and Level follows feedback. |
 | Voice 2151 | Mono gates broadcast. Retriggers only restart a held note. Removed channels reset immediately. |
 | Octal 163 | Active-count depth uses 1.25 V per voice at full depth; changing count changes pitch. One global morph control feeds all eight oscillators per chip instance. |
-| Pocket APU | Wave Level is off/25/50/100%; Morph 0--1 selects the first wave. No implemented noise-sync input, despite the legacy drawing. |
+| Pocket APU | Wave Level is off/25/50/100%; Morph 0--1 selects the first wave. Use AMP for noise articulation. There is no noise sync input. |
 | Contour | Last slider is SR (sustain rate). Release is fixed at up to 8 ms; sustain threshold is 12.5--100%; all stages use a 32 kHz clock. |
 | Gaussian | Input conversion is 8-bit; level is signed. Frequency drives interpolation and is not a measured cutoff. Only the mode button updates gain compensation. |
 
