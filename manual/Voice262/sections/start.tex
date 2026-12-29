@@ -1,0 +1,37 @@
+\manualchapter{Play a bass line}{sec:start}
+Each lane in Voice 262 plays one Yamaha YMF262 (OPL3) channel, a linked
+pair or the chip's rhythm section. Start with low monitor gain and load
+\textbf{Copper Bass} from Rack's preset menu.
+\begin{enumerate}
+\item Patch a keyboard's V/OCT and GATE to the matching jacks on the left.
+Connect A to a mixer. An open Gate stays low.
+\item Hold a note and turn up TL on operator 1. Its modulation fades and
+the sound approaches a sine. Turn TL back down and try FB for a rougher edge.
+\item Turn 2-OP clockwise. Both operators now sound directly. Adjust
+their TL controls independently and reduce LEVEL to leave headroom.
+\item Load \textbf{Paired Reeds}. Change 4-OP while holding a chord.
+The first two operators and last two form separate pairs at setting 2.
+\end{enumerate}
+
+\subsection{Read the connections}
+MODE selects two operators, four operators or Rhythm. At initialization
+only strips 1 and 2 play, in series. In four-operator mode one pitch,
+gate and feedback source govern the linked pair. The table lists signal
+flow from left to right. A plus sign mixes carriers.
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Index & Two operators & Four operators \\
+\midrule
+0 & $1\to2$ & $1\to2\to3\to4$ \\
+1 & $1+2$ & $1+(2\to3\to4)$ \\
+2 & & $(1\to2)+(3\to4)$ \\
+3 & & $1+(2\to3)+4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+ALG CV changes the active melodic connection. Each selector retains its
+setting. Switching modes clears old keys, feedback and filter history,
+then loads the new registers and reads held gates. Operator strips keep
+their settings across modes. A mode change can cut a ringing note short.

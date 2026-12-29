@@ -24,7 +24,9 @@ Metadata must match exactly. Audio permits relative error `1e-5` and absolute
 error `1e-7` for compiler floating-point differences in synthesis and aggregate
 summation; these tolerances are not permission for audible behavior changes.
 The first local run agrees exactly; other architectures require CI verification.
-The restoration test loads all 60 Super Echo presets and 44 saved modules
+Spec 014 appends the two YMF262 metadata blocks without changing earlier
+rows. The restoration test loads six OPL3 presets, the two OPL3 debug
+patches, all 60 Super Echo presets and 44 saved modules
 from [legacy-modules.json](legacy-modules.json). The fixture preserves the
 plugin, model, version, parameters and custom data of every registered
 Potato Chips module in the debug patches at `3e28cab1`. It omits layout,

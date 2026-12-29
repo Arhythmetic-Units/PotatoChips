@@ -1,0 +1,84 @@
+% Production widget geometry; regenerate with tools/capture/draw_panels.py.
+% See LICENSING.md for visual-asset terms.
+\begingroup
+\pgfmathsetlengthmacro{\panelunit}{min(\textwidth/370,.60*\textheight/420)}
+\begin{tikzpicture}[x=\panelunit,y=-\panelunit]
+\draw[fill=white,draw=manualMuted,line width=.6pt] (0,0) rectangle (300,380);
+\node[font=\sffamily\bfseries\scriptsize,text=manualInk] at (150.0,10) {\MakeUppercase{\manualname}};
+\panelregion{1}{5}{32}{140}{325}
+\panelregion{2}{155}{32}{140}{325}
+% knob 6: Operator 1 Waveform
+\panelknob{167.6621}{63.6621}{22.6758}{22.6758}
+% knob 7: Operator 1 Multiplier
+\panelknob{213.6621}{63.6621}{22.6758}{22.6758}
+% knob 8: Operator 1 Total attenuation
+\panelknob{259.6621}{63.6621}{22.6758}{22.6758}
+% knob 9: Operator 1 Attack rate
+\panelknob{167.6621}{113.6621}{22.6758}{22.6758}
+% knob 10: Operator 1 Decay rate
+\panelknob{213.6621}{113.6621}{22.6758}{22.6758}
+% knob 11: Operator 1 Sustain attenuation
+\panelknob{259.6621}{113.6621}{22.6758}{22.6758}
+% knob 12: Operator 1 Release rate
+\panelknob{167.6621}{163.6621}{22.6758}{22.6758}
+% knob 13: Operator 1 Envelope
+\panelknob{213.6621}{163.6621}{22.6758}{22.6758}
+% knob 14: Operator 1 Key scale level
+\panelknob{259.6621}{163.6621}{22.6758}{22.6758}
+% knob 15: Operator 1 Key scale rate
+\panelknob{167.6621}{213.6621}{22.6758}{22.6758}
+% knob 16: Operator 1 Tremolo
+\panelknob{213.6621}{213.6621}{22.6758}{22.6758}
+% knob 17: Operator 1 Vibrato
+\panelknob{259.6621}{213.6621}{22.6758}{22.6758}
+% input 6: Operator 1 Waveform
+\panelinput{167.1500}{273.1500}{23.7000}{23.7000}
+% input 7: Operator 1 Multiplier
+\panelinput{213.1500}{273.1500}{23.7000}{23.7000}
+% input 8: Operator 1 Total attenuation
+\panelinput{259.1500}{273.1500}{23.7000}{23.7000}
+% input 9: Operator 1 Attack rate
+\panelinput{162.1500}{321.1500}{23.7000}{23.7000}
+% input 10: Operator 1 Decay rate
+\panelinput{196.1500}{321.1500}{23.7000}{23.7000}
+% input 11: Operator 1 Sustain attenuation
+\panelinput{230.1500}{321.1500}{23.7000}{23.7000}
+% input 12: Operator 1 Release rate
+\panelinput{264.1500}{321.1500}{23.7000}{23.7000}
+% knob 0: YMF262 tune
+\panelknob{17.6621}{63.6621}{22.6758}{22.6758}
+% input 0: V/oct
+\panelinput{17.1500}{195.1500}{23.7000}{23.7000}
+% knob 1: Operator 1 feedback
+\panelknob{63.6621}{63.6621}{22.6758}{22.6758}
+% input 1: Gate
+\panelinput{63.1500}{195.1500}{23.7000}{23.7000}
+% knob 2: Level
+\panelknob{109.6621}{63.6621}{22.6758}{22.6758}
+% input 2: Retrigger
+\panelinput{109.1500}{195.1500}{23.7000}{23.7000}
+% knob 3: Tremolo depth
+\panelknob{17.6621}{113.6621}{22.6758}{22.6758}
+% input 3: Feedback
+\panelinput{17.1500}{245.1500}{23.7000}{23.7000}
+% knob 4: Vibrato depth
+\panelknob{63.6621}{113.6621}{22.6758}{22.6758}
+% input 4: Level
+\panelinput{63.1500}{245.1500}{23.7000}{23.7000}
+% knob 5: Phase modulation amount
+\panelknob{109.6621}{113.6621}{22.6758}{22.6758}
+% input 5: Phase modulation
+\panelinput{109.1500}{245.1500}{23.7000}{23.7000}
+% output 0: YMF262 audio
+\paneloutput{63.1500}{313.1500}{23.7000}{23.7000}
+\panelmarker{1}{75}{-18}
+\panelmarker{2}{225}{-18}
+\end{tikzpicture}
+\endgroup
+\par\smallskip
+\begin{minipage}{.95\textwidth}\small
+\begin{tabularx}{\textwidth}{@{}rX@{}}
+\panelkey{1}{Pitch, modulation, gate and audio}
+\panelkey{2}{Operator controls and modulation inputs}
+\end{tabularx}
+\end{minipage}

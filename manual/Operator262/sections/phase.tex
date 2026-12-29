@@ -1,0 +1,30 @@
+\manualchapter{Phase and feedback}{sec:phase}
+\subsection{Calibrate PM}
+The bipolar PM knob ranges from $-1$ to $+1$ and starts at zero. The
+input clamps at $\pm10$ V. Multiply the incoming voltage by the knob
+setting and divide by five to get the offset in cycles. Non-finite input
+contributes zero. At full positive depth, a steady 1.25 V adds a quarter
+cycle. A steady 5 V adds a full cycle and sounds like zero. A changing
+offset creates sidebands even if its peaks are whole cycles.
+
+The module reads PM every host sample and averages each held voltage
+over its overlap with a native sample interval. The result enters the
+waveform lookup in 1/1024-cycle steps alongside feedback. It leaves
+the frequency register alone. Reducing LEVEL changes the voltage sent
+through cables and leaves the internal feedback history intact.
+
+\subsection{Compare two feedback paths}
+Start with a sustained sine and try FB settings 1 through 7. This path
+uses the two preceding operator samples. Now set FB to zero, return
+AUDIO to PM through a multiple and increase PM from zero. The cable
+path includes reconstruction, Rack's one-sample cable delay and input
+conversion. Level and sample rate can both change this sound.
+
+\subsection{Build a longer chain}
+Patch four operators in series and monitor only the last one. Start with
+PM near 0.1 on each receiver. Native audio passes through a 32-tap
+fractional-delay filter, about 0.32 ms per stage. In a Rack engine test
+at 44.1, 48 and 96 kHz, a 2 V pulse produced a change above 10 mV
+within 0.26 ms for one stage and 1.34 ms for four. These are first
+responses for that patch. The peak arrives later. At high ratios and
+depths, aliasing already present in chip samples remains audible.

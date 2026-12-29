@@ -369,3 +369,113 @@ Operator 4 DT1 0 7 0 1
 Operator 4 DT2 0 3 0 1
 Operator 4 AM enable 0 1 0 1
 null
+YMF262 88 56 4 0
+YMF262 tune -4 4 0 0
+Operator 1 feedback 0 7 0 1
+Level 0 1 1 0
+Tremolo depth 0 1 0 1
+Vibrato depth 0 1 0 1
+YMF262 mode 0 2 0 1
+Two operators 0 1 0 1
+Four operators 0 3 0 1
+Melodic buses 0 15 3 1
+Bass drum 0 1 0 1
+Bass drum tune -4 4 0 0
+Hi-hat and snare tune -4 4 0 0
+Tom and cymbal tune -4 4 0 0
+Bass drum buses 0 15 3 1
+Hi-hat and snare buses 0 15 3 1
+Tom and cymbal buses 0 15 3 1
+Operator 1 Waveform 0 7 0 1
+Operator 1 Multiplier 0 15 1 1
+Operator 1 Total attenuation 0 63 0 1
+Operator 1 Attack rate 0 15 15 1
+Operator 1 Decay rate 0 15 0 1
+Operator 1 Sustain attenuation 0 15 0 1
+Operator 1 Release rate 0 15 15 1
+Operator 1 Envelope 0 1 1 1
+Operator 1 Key scale level 0 3 0 1
+Operator 1 Key scale rate 0 1 0 1
+Operator 1 Tremolo 0 1 0 1
+Operator 1 Vibrato 0 1 0 1
+Operator 2 Waveform 0 7 0 1
+Operator 2 Multiplier 0 15 1 1
+Operator 2 Total attenuation 0 63 0 1
+Operator 2 Attack rate 0 15 15 1
+Operator 2 Decay rate 0 15 0 1
+Operator 2 Sustain attenuation 0 15 0 1
+Operator 2 Release rate 0 15 15 1
+Operator 2 Envelope 0 1 1 1
+Operator 2 Key scale level 0 3 0 1
+Operator 2 Key scale rate 0 1 0 1
+Operator 2 Tremolo 0 1 0 1
+Operator 2 Vibrato 0 1 0 1
+Operator 3 Waveform 0 7 0 1
+Operator 3 Multiplier 0 15 1 1
+Operator 3 Total attenuation 0 63 0 1
+Operator 3 Attack rate 0 15 15 1
+Operator 3 Decay rate 0 15 0 1
+Operator 3 Sustain attenuation 0 15 0 1
+Operator 3 Release rate 0 15 15 1
+Operator 3 Envelope 0 1 1 1
+Operator 3 Key scale level 0 3 0 1
+Operator 3 Key scale rate 0 1 0 1
+Operator 3 Tremolo 0 1 0 1
+Operator 3 Vibrato 0 1 0 1
+Operator 4 Waveform 0 7 0 1
+Operator 4 Multiplier 0 15 1 1
+Operator 4 Total attenuation 0 63 0 1
+Operator 4 Attack rate 0 15 15 1
+Operator 4 Decay rate 0 15 0 1
+Operator 4 Sustain attenuation 0 15 0 1
+Operator 4 Release rate 0 15 15 1
+Operator 4 Envelope 0 1 1 1
+Operator 4 Key scale level 0 3 0 1
+Operator 4 Key scale rate 0 1 0 1
+Operator 4 Tremolo 0 1 0 1
+Operator 4 Vibrato 0 1 0 1
+Operator 5 Waveform 0 7 0 1
+Operator 5 Multiplier 0 15 1 1
+Operator 5 Total attenuation 0 63 0 1
+Operator 5 Attack rate 0 15 15 1
+Operator 5 Decay rate 0 15 0 1
+Operator 5 Sustain attenuation 0 15 0 1
+Operator 5 Release rate 0 15 15 1
+Operator 5 Envelope 0 1 1 1
+Operator 5 Key scale level 0 3 0 1
+Operator 5 Key scale rate 0 1 0 1
+Operator 5 Tremolo 0 1 0 1
+Operator 5 Vibrato 0 1 0 1
+Operator 6 Waveform 0 7 0 1
+Operator 6 Multiplier 0 15 1 1
+Operator 6 Total attenuation 0 63 0 1
+Operator 6 Attack rate 0 15 15 1
+Operator 6 Decay rate 0 15 0 1
+Operator 6 Sustain attenuation 0 15 0 1
+Operator 6 Release rate 0 15 15 1
+Operator 6 Envelope 0 1 1 1
+Operator 6 Key scale level 0 3 0 1
+Operator 6 Key scale rate 0 1 0 1
+Operator 6 Tremolo 0 1 0 1
+Operator 6 Vibrato 0 1 0 1
+null
+YMF262Operator 18 13 1 0
+YMF262 tune -4 4 0 0
+Operator 1 feedback 0 7 0 1
+Level 0 1 1 0
+Tremolo depth 0 1 0 1
+Vibrato depth 0 1 0 1
+Phase modulation amount -1 1 0 0
+Operator 1 Waveform 0 7 0 1
+Operator 1 Multiplier 0 15 1 1
+Operator 1 Total attenuation 0 63 0 1
+Operator 1 Attack rate 0 15 15 1
+Operator 1 Decay rate 0 15 0 1
+Operator 1 Sustain attenuation 0 15 0 1
+Operator 1 Release rate 0 15 15 1
+Operator 1 Envelope 0 1 1 1
+Operator 1 Key scale level 0 3 0 1
+Operator 1 Key scale rate 0 1 0 1
+Operator 1 Tremolo 0 1 0 1
+Operator 1 Vibrato 0 1 0 1
+null

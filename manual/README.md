@@ -1,6 +1,6 @@
 # Potato Chips Manuals
 
-The 15 sound-module manuals share typography and build rules while keeping
+The 17 sound-module manuals share typography and build rules while keeping
 module-specific operating instructions in `manual/<Module>/sections/`.
 `manual.tex` declares the manifest name, explicit version and section order.
 
@@ -63,6 +63,8 @@ rejects unexpected PDFs.
 | Staircase 2A03 | `Staircase2A03` | `Staircase2A03.pdf` |
 | Tone 76489 | `Tone76489` | `Tone76489.pdf` |
 | Trio AY | `TrioAY` | `TrioAY.pdf` |
+| Voice 262 | `Voice262` | `Voice262.pdf` |
+| Operator 262 | `Operator262` | `Operator262.pdf` |
 | Voice 2151 | `Voice2151` | `Voice2151.pdf` |
 | Voice 2612 | `Voice2612` | `Voice2612.pdf` |
 
@@ -84,7 +86,7 @@ git diff --check
 Inspect every rendered page, including covers, contents, tables, figures and
 colophons. Check selectable text, linked contents, outline destinations,
 external links and English language metadata in a PDF reader. Rebuild and
-review all 15 after a shared-style or shared-figure change. Generated PDFs,
+review all 17 after a shared-style or shared-figure change. Generated PDFs,
 auxiliaries and temporary renders are not source files to commit.
 
 ## Writing And Source Checks
@@ -117,6 +119,8 @@ Check these details when revising a module manual.
 | Noise and pulse CV | Several old per-step voltages were incorrect; tables now follow the actual scaling, truncation and reversed chip registers. |
 | Operator 2612 | One operator; VOL is additive, not a multiplicative VCA. Envelope CV uses an 8 V scale. |
 | Voice 2612 | Algorithm/feedback/LFO CV uses 7/8 setting per volt. Only gate, retrigger and pitch forward across operators. Both outputs are identical. |
+| Voice 262 | Melodic gates and the five drum gates are separate. All four buses carry the widest input channel count. |
+| Operator 262 | An open gate sustains. PM and gate events run every frame. |
 | Voice 2151 | Mono gates broadcast. Retriggers only restart a held note. Removed channels reset immediately. |
 | Octal 163 | Active-count depth uses 1.25 V per voice at full depth; changing count changes pitch. One global morph control feeds all eight oscillators per chip instance. |
 | Pocket APU | Wave Level is off/25/50/100%; Morph 0--1 selects the first wave. No implemented noise-sync input, despite the legacy drawing. |
@@ -175,7 +179,7 @@ legacy illustration provenance gaps are recorded in
 build dependency on RackNES or Fourier. PDF metadata links to the scoped
 license guide rather than declaring one blanket license for the document.
 
-Use the 15 PDFs in `manual/.build/` as separate release assets after
+Use the 17 PDFs in `manual/.build/` as separate release assets after
 validation. Building the collection does not publish it.
 
 Use the display name in `plugin.json` for the title. Set `manualAccent` in

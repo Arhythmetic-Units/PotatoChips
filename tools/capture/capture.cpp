@@ -116,7 +116,7 @@ int main(int argc, char** argv) {
             const std::string slug = json_string_value(json_object_get(entry, "slug"));
             const char* manual = json_string_value(json_object_get(entry, "manual"));
             const std::string name = manual ? manual : slug;
-            if (std::string(argv[5]) != "all" && name != argv[5]) continue;
+            if (std::string(argv[5]) != "all" && name != argv[5] && std::string(slug) != argv[5]) continue;
             const int expected_width = json_integer_value(json_object_get(entry, "width"));
             auto model = plugin.getModel(slug);
             if (!model) throw std::runtime_error("Unregistered model " + slug);

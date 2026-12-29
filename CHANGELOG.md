@@ -1,5 +1,12 @@
 # Change Log
 
+## Unreleased
+
+-   Add Voice 262 and Operator 262 for Yamaha YMF262 (OPL3) synthesis.
+    Voice 262 includes two- and four-operator modes, a five-drum rhythm
+    bank and four output buses. Operator 262 accepts audio-rate phase
+    modulation. Both support 16 lanes and include three factory presets.
+
 ## 2.1.1 (2026-12-28)
 
 Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep

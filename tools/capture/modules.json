@@ -88,5 +88,17 @@
     "manual": "Voice2151",
     "width": 900,
     "panel": "YM2151.svg"
+  },
+  {
+    "slug": "YMF262",
+    "manual": "Voice262",
+    "width": 1170,
+    "panel": "YMF262.svg"
+  },
+  {
+    "slug": "YMF262Operator",
+    "manual": "Operator262",
+    "width": 300,
+    "panel": "YMF262Operator.svg"
   }
 ]

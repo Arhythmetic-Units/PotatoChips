@@ -5,7 +5,7 @@ behavior, and a single operator for externally patched phase modulation.
 These are two new modules, not replacements for the existing Yamaha voices.
 
 Created: 2026-10-01
-Status: PLANNED
+Status: IN PROGRESS
 Planning baseline: `8d5264ea`.
 Issue: None assigned.
 
@@ -183,18 +183,18 @@ p95 and maximum. Added delay must be at most 1 ms per Operator and 4 ms for
 four in series, including actual Rack scheduling. These are prototype gates,
 not universal hardware claims or timing assertions on shared CI.
 
-- [ ] Pinned production/reference cores, licenses and C++11 build integration
+- [x] Pinned production/reference cores, licenses and C++11 build integration
       are recorded; existing OPM/OPN regression output stays unchanged.
-- [ ] Both modules pass the native behavior, event, polyphony and PM contracts;
+- [x] Both modules pass the native behavior, event, polyphony and PM contracts;
       all Voice modes and four buses have deterministic fixtures.
-- [ ] Prototype establishes conversion quality, bounded event latency, CPU,
+- [x] Prototype establishes conversion quality, bounded event latency, CPU,
       memory and operator-chain delay within the stated budgets.
-- [ ] Real-module tests cover malformed inputs/state, mode changes, reset,
+- [x] Real-module tests cover malformed inputs/state, mode changes, reset,
       randomize, duplicate, preset reload, rate changes and lane shrink/grow.
-- [ ] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass.
+- [x] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass.
 - [ ] Native Rack verifies 16 lanes, audible melodic/drum/PM examples, both
       themes, live theme changes, null previews and cable access.
-- [ ] Both manuals, original presets, panels, captures, debug patches and
+- [x] Both manuals, original presets, panels, captures, debug patches and
       inventories are complete, with reviewed PDF pages and package notices.
 
 ## Integration And Validation Commands
@@ -240,8 +240,10 @@ for module in YMF262 YMF262Operator; do
     make -C tools/capture capture MODULE="$module"
     python3 tools/capture/export_screenshots.py tools/capture/.build/captures manual --module "$module"
     python3 tools/capture/draw_panels.py tools/capture/.build/captures --module "$module"
-    make -C "manual/$module"
+    # Manual directories follow display names.
 done
+make -C manual/Voice262
+make -C manual/Operator262
 make -C manual
 python3 scripts/validate.py manuals manual/.build
 make -j2 dist RACK_DIR="$(pwd)/../.."
@@ -258,16 +260,60 @@ No full sound-card emulator, MIDI bank importer, OPL4 PCM, separate OPL2
 compatibility engine, arbitrary voice algorithms, hard sync, artificial
 looping envelopes, existing-module changes, or release/version selection.
 
-On 2026-10-01, repository integration and upstream chip sources were reviewed
-for this plan. No DSP prototype, hardware comparison, build or audio check
-has run for these modules. All acceptance criteria remain pending. The user
-authorized committing and pushing these planning documents; that does not
-implement the modules or authorize releases or issue messages.
+## Implementation Evidence, 2026-12-28
 
-Planning-document checks on 2026-10-01: relative links/anchors, shell-block
-syntax, unique spec numbers, planned-status metadata and whitespace passed.
-Implementation commands above are future acceptance work, not results from
-this documentation change.
+[Prototype, ID map and reproduction steps](assets/014/README.md).
+[Callback measurements](assets/014/benchmark.csv). The production import
+extracts the OPL register sections at the existing ymfm pin. No OPM or
+OPN source or regression baseline changed.
+
+-   The 36 slots and prescale 8 give 288 master clocks per native frame.
+    At the register API boundary each transaction takes one frame, covering
+    the pinned YMF262 wrapper's 32 times 8 data-write interval. No separate
+    address port is emulated. A 512-slot queue coalesces controls by address.
+    The 64-entry key FIFO reserves five falls. At saturation new rises or
+    complete retriggers are rejected, while falls survive. Held keys retry.
+-   On the next 16-frame scan, changing mode discards the previous unit
+    and filter history without a crossfade. Restore cold state, write NEW,
+    enable pairing if needed, load depth/rhythm, channels and strips, then
+    apply current keys once. Skip unchanged bytes. Startup takes at most
+    41 control writes (rhythm), then one key write, within 0.85 ms.
+    Accepted keys then take one tick each ahead of controls. A full FIFO
+    including startup drains in at most 105 ticks (2.12 ms). Sustained
+    event overload can postpone replaceable controls.
+-   Melodic channels 0 and 3 mirror the same bus mask. Channel 0 owns
+    feedback, pitch and gate. Rhythm channels 6-8 have separate masks.
+    The operator taps slot 0, adds signed PM and two-sample feedback at
+    evaluation, and scales raw samples by 5/8192. The 32-tap, 256-phase
+    Blackman sinc bank follows the native mix. PM uses interval overlap.
+-   The comparison in assets/014 passed exact upstream equality for
+    116,736 four-bus frames. All 19 dominant bins agreed with Nuked.
+    Its typical amplitude was half ymfm's. The cymbal RMS was 4,101
+    versus 11,552, so independent agreement is qualitative. No hardware
+    reference was used.
+-   Apple M1 Pro, macOS arm64, one Rack worker. Across 162 configurations,
+    2,048 warmup frames and 300 timed blocks each, worst 16-lane Voice
+    median/p95 were 13.923%/15.531%. Four connected Operators reached
+    22.605%/23.281%. Each module uses 387,936 inline bytes plus dynamically
+    constructed core and Rack state. First response in frames at 44.1,
+    48 and 96 kHz was 11/12/17 for one, 26/32/48 for two and 56/64/106
+    for four. The four-stage maximum was 1.34 ms rounded up.
+-   With RACK_DIR exported to the prepared Rack tree, the aggregate
+    build, all 25 DSP/Rack suites, focused ASan/UBSan DSP tests, build
+    contract, dependency checks, manifest parsing and whitespace checks
+    passed. Native Rack rendered both panels at 78 and 20 HP, including
+    live theme switches, context recreation and null previews. Reviewed
+    normal-zoom captures and seven PDF pages per new manual. All 17
+    manuals built and passed validation. The package passed
+    `python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-mac-arm64.vcvplugin`.
+-   The Rack engine exercised all six presets with measurable audio on
+    all 16 lanes. The two captured layouts show at least 10.3 Rack pixels
+    between control edges. Listening and interactive cable placement remain
+    unverified.
+-   On 2026-12-29 UTC, PR #113 at `be35a474` passed the
+    [Linux, Windows and macOS builds, tests and packages](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52451059638)
+    and [coverage and sanitizers](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52451059417).
+    The subsequent merge of #111 only changes specification documents.
 
 [datasheet]: https://www.bitsavers.org/components/yamaha/YMF262_199110.pdf
 [opl]: https://github.com/aaronsgiles/ymfm/blob/81aec25ccbb98f4873a255f7551ac4dadac59b4a/src/ymfm_opl.h

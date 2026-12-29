@@ -34,6 +34,7 @@ int main() { return VALUE + helper(); }
 ''')
         (self.root / 'dep/catch2-v3/catch_amalgamated.cpp').write_text('int harness;\n')
         (self.root / 'dep/ymfm/ymfm_opm.cpp').write_text('int ymfm_fixture;\n')
+        (self.root / "dep/ymfm/ymfm_opl.cpp").write_text("int opl_fixture;\n")
         (self.root / 'src/plugin.cpp').write_text('#include "sdk_value.hpp"\nint main() { return SDK_VALUE; }\n')
         (self.root / 'sdk/include/sdk_value.hpp').write_text('#define SDK_VALUE 0\n')
         (self.root / 'sdk/plugin.mk').write_text('''FLAGS += -I$(RACK_DIR)/include -I$(RACK_DIR)/dep/include -MMD -MP
