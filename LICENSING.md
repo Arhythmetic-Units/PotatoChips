@@ -84,11 +84,11 @@ separately or incorporating it into another product's interface.
 You may use and modify our original factory presets and example patches
 in your own music, including commercial performances and recordings.
 This includes the three original Voice 2151 presets in `presets/YM2151/`
-and our original settings in `patches/misc/` and `patches/plugin.vcv`.
+and our original settings in example patches from earlier releases.
 
 The origins of the game-associated Echo filter settings in
 `presets/SuperEcho/` remain under review. Game names do not establish
-authorship or permission. Files in `patches/debug/` serve as test fixtures.
+authorship or permission.
 This musical-use permission grants no additional rights to redistribute
 standalone files or collections, third-party material or other plugins
 referenced by a patch.

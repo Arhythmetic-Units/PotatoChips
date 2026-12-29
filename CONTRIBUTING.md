@@ -46,8 +46,7 @@ do not require compiling the plugin or installing TeX.
     voltage conversions in `dsp/eurorack.hpp`, and
     triggers in the five `dsp/trigger_*.hpp` headers.
 -   `res/` contains runtime panels, controls, and other assets. `presets/`
-    contains saved module presets; `patches/` includes examples and debug
-    patches for manual checks.
+    contains saved module presets.
 -   `test/dsp/` contains SDK-free suites; `test/rack/` contains headless
     SDK-backed suites. Make rules live in `mk/`, and Catch2 is vendored in
     `dep/catch2-v3/`. Configurations and reports live under `.build/`.
@@ -127,8 +126,8 @@ Individual aliases omit `.cpp`. `TEST_ARGS` passes Catch2 filters/options.
 `CXX`, `CPPFLAGS`, `CXXFLAGS`, and `LDFLAGS` configure standalone builds;
 Rack's own flags are isolated from them even in mixed invocations.
 `make all test-rack` requires the SDK. Its headless suites cover all 15
-registered models, parameter/default/custom-JSON contracts, existing presets
-and project modules in debug patches, representative audio, common chip
+registered models, parameter/default/custom-JSON contracts, Echo presets,
+legacy module settings, representative audio, common chip
 processing, editor/display ownership, Echo FIR/randomization, and Contour
 clock/gate behavior.
 Fixture provenance and tolerances are documented in `test/rack/fixtures/README.md`. These checks do not replace
@@ -194,8 +193,8 @@ actual SDK's `include/` and `dep/include/` plus `src/`. Use C++11 for production
 and C++14 for test files; old hardcoded dependency paths are no longer valid.
 
 For DSP changes, run relevant suites; for Rack integration, also build the
-plugin and check the affected module in Rack when available. Use relevant
-`patches/debug/` fixtures and exercise mono/polyphony, reset, sample-rate
+plugin and check the affected module in Rack when available. Create a small
+patch and exercise mono/polyphony, reset, sample-rate
 changes, and saved patch reloads as appropriate. Existing test coverage
 does not cover every chip or module.
 

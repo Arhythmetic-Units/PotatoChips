@@ -117,9 +117,6 @@ These names and panels describe the checkout; published releases may lag it.
 -   Send a synth voice through Gaussian and Echo; modulate the echo
     filter coefficients to change the repeats' tone.
 
-[Debug patches](patches/debug/) and [older examples](patches/misc/) are
-contributor fixtures. Some were saved in Rack 1 or require additional plugins;
-check their contents and select your own audio/MIDI devices when opening them.
 The first-sound steps above need only Potato Chips and VCV's built-in modules.
 
 ## Support And Development

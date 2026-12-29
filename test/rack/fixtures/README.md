@@ -24,10 +24,12 @@ Metadata must match exactly. Audio permits relative error `1e-5` and absolute
 error `1e-7` for compiler floating-point differences in synthesis and aggregate
 summation; these tolerances are not permission for audible behavior changes.
 The first local run agrees exactly; other architectures require CI verification.
-The restored-patch tests also load all 60 Super Echo presets and registered
-project modules from all 22 debug patches. They preserve Rack's handling of
-reversed parameter ranges. Unregistered historical SCC/TurboGrafx16 and
-external plugins are excluded from this headless restoration test.
+The restoration test loads all 60 Super Echo presets and 44 saved modules
+from [legacy-modules.json](legacy-modules.json). The fixture preserves the
+plugin, model, version, parameters and custom data of every registered
+Potato Chips module in the debug patches at `3e28cab1`. It omits layout,
+cables, external plugins and unregistered SCC and TurboGrafx16 models.
+The test checks Rack's handling of reversed parameter ranges.
 
 `test_chip_module` uses deterministic impulses to isolate sample-clock
 quantization, 1/16-channel cadence and independence, reset, normalling and
