@@ -300,7 +300,7 @@ struct Staircase2A03Widget : ModuleWidget {
     ///
     explicit Staircase2A03Widget(Staircase2A03 *module) {
         setModule(module);
-        static constexpr auto panel = "res/InfiniteStairs.svg";
+        static constexpr auto panel = "res/Staircase2A03.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

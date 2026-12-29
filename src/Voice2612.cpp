@@ -359,7 +359,7 @@ struct Voice2612Widget : ModuleWidget {
     ///
     explicit Voice2612Widget(Voice2612 *module) {
         setModule(module);
-        setPanel(createThemedPanel(plugin_instance, "res/BossFight.svg"));
+        setPanel(createThemedPanel(plugin_instance, "res/Voice2612.svg"));
         // Panel Screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
@@ -370,7 +370,7 @@ struct Voice2612Widget : ModuleWidget {
             [&]() {
                 return this->module ? reinterpret_cast<Voice2612*>(this->module)->displayAlgorithm.load(std::memory_order_relaxed) : 0;
             },
-            asset::plugin(plugin_instance, "res/BossFight_algorithms/"),
+            asset::plugin(plugin_instance, "res/Voice2612_algorithms/"),
             YamahaYM2612::Voice4Op::NUM_ALGORITHMS,
             Vec(10, 20),
             Vec(110, 70)

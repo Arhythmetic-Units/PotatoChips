@@ -45,14 +45,14 @@ def main():
         plugin = output / 'plugin'
         (plugin / 'res').mkdir(parents=True)
         for path in (ROOT / 'res').iterdir():
-            if path.name != 'Blocks.svg':
+            if path.name != 'Facets.svg':
                 (plugin / 'res' / path.name).symlink_to(path)
         result = render(plugin, INVENTORY)
         assert result.returncode, result.stdout
         assert assets() == before
         print('PASS: native missing panel preserves publication PNGs')
-        (plugin / 'res/Blocks.svg').symlink_to(ROOT / 'res/Blocks.svg')
-        (plugin / 'res/Blocks-dark.svg').unlink()
+        (plugin / 'res/Facets.svg').symlink_to(ROOT / 'res/Facets.svg')
+        (plugin / 'res/Facets-dark.svg').unlink()
         result = render(plugin, INVENTORY)
         assert result.returncode, result.stdout
         assert assets() == before

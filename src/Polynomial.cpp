@@ -274,7 +274,7 @@ struct PolynomialWidget : ModuleWidget {
     ///
     explicit PolynomialWidget(Polynomial *module) {
         setModule(module);
-        static constexpr auto panel = "res/PotKeys.svg";
+        static constexpr auto panel = "res/Polynomial.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

@@ -268,7 +268,7 @@ struct GaussianWidget : ModuleWidget {
     ///
     explicit GaussianWidget(Gaussian* module) {
         setModule(module);
-        static constexpr auto panel = "res/SuperVCA.svg";
+        static constexpr auto panel = "res/Gaussian.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

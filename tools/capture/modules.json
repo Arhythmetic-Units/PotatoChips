@@ -3,108 +3,108 @@
     "slug": "Blocks",
     "manual": "Facets",
     "width": 150,
-    "panel": "Blocks.svg"
+    "panel": "Facets.svg"
   },
   {
     "slug": "MiniBoss",
     "manual": "Operator2612",
     "width": 240,
-    "panel": "MiniBoss.svg"
+    "panel": "Operator2612.svg"
   },
   {
     "slug": "106",
     "manual": "Octal163",
     "width": 510,
-    "panel": "NameCorpOctalWaveGenerator.svg"
+    "panel": "Octal163.svg"
   },
   {
     "slug": "2612",
     "manual": "Voice2612",
     "width": 975,
-    "panel": "BossFight.svg"
+    "panel": "Voice2612.svg"
   },
   {
     "slug": "2A03",
     "manual": "Staircase2A03",
     "width": 150,
-    "panel": "InfiniteStairs.svg"
+    "panel": "Staircase2A03.svg"
   },
   {
     "slug": "AY_3_8910",
     "manual": "TrioAY",
     "width": 255,
-    "panel": "Jairasullator.svg"
+    "panel": "TrioAY.svg"
   },
   {
     "slug": "FME7",
     "manual": "PulseFME7",
     "width": 120,
-    "panel": "Pulses.svg"
+    "panel": "PulseFME7.svg"
   },
   {
     "slug": "GBS",
     "manual": "PocketAPU",
     "width": 300,
-    "panel": "PalletTownWavesSystem.svg"
+    "panel": "PocketAPU.svg"
   },
   {
     "slug": "POKEY",
     "manual": "Polynomial",
     "width": 210,
-    "panel": "PotKeys.svg"
+    "panel": "Polynomial.svg"
   },
   {
     "slug": "SuperADSR",
     "manual": "Contour",
     "width": 180,
-    "panel": "SuperADSR.svg"
+    "panel": "Contour.svg"
   },
   {
     "slug": "SuperEcho",
     "manual": "Echo",
     "width": 240,
-    "panel": "SuperEcho.svg"
+    "panel": "Echo.svg"
   },
   {
     "slug": "SuperVCA",
     "manual": "Gaussian",
     "width": 90,
-    "panel": "SuperVCA.svg"
+    "panel": "Gaussian.svg"
   },
   {
     "slug": "SN76489",
     "manual": "Tone76489",
     "width": 150,
-    "panel": "MegaTone.svg"
+    "panel": "Tone76489.svg"
   },
   {
     "slug": "VRC6",
     "manual": "RampVRC6",
     "width": 120,
-    "panel": "StepSaw.svg"
+    "panel": "RampVRC6.svg"
   },
   {
     "slug": "YM2151",
     "manual": "Voice2151",
     "width": 900,
-    "panel": "YM2151.svg"
+    "panel": "Voice2151.svg"
   },
   {
     "slug": "YMF262",
     "manual": "Voice262",
     "width": 1170,
-    "panel": "YMF262.svg"
+    "panel": "Voice262.svg"
   },
   {
     "slug": "YMF262Operator",
     "manual": "Operator262",
     "width": 300,
-    "panel": "YMF262Operator.svg"
+    "panel": "Operator262.svg"
   },
   {
     "slug": "YM2151Operator",
     "manual": "Operator2151",
     "width": 420,
-    "panel": "YM2151Operator.svg"
+    "panel": "Operator2151.svg"
   }
 ]
