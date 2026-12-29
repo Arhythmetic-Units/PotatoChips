@@ -229,7 +229,7 @@ struct RampVRC6Widget : ModuleWidget {
     ///
     explicit RampVRC6Widget(RampVRC6 *module) {
         setModule(module);
-        static constexpr auto panel = "res/StepSaw.svg";
+        static constexpr auto panel = "res/RampVRC6.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

@@ -142,7 +142,7 @@ struct Operator2151Widget : ModuleWidget {
     explicit Operator2151Widget(Operator2151* module) {
         using O = Operator2151;
         setModule(module);
-        setPanel(createThemedPanel(plugin_instance, "res/YM2151Operator.svg"));
+        setPanel(createThemedPanel(plugin_instance, "res/Operator2151.svg"));
         for (float x : {15.f, 390.f})
             for (float y : {0.f, 365.f}) addChild(createWidget<ThemedScrew>(Vec(x, y)));
         const int envelope[] = {O::AR, O::TL, O::DR, O::SL, O::SR, O::RR};

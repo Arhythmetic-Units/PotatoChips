@@ -146,7 +146,7 @@ saved data. Check release-specific claims against those tests.
 
 `PotatoChips-SocialMedia.svg` is the vector master for the Arhythmetic Units
 banner. Its text is outlined and its logo is embedded from
-`../res/ArhythmeticUnits.svg`, so it needs no external fonts or images.
+`ArhythmeticUnits.svg`, so it needs no external fonts or images.
 The matching PNG is 1280 by 640 pixels; the PDF is a single vector page
 with the same 2:1 aspect ratio. Keep all three exports aligned when editing
 the master. These tracked publication assets retain their established names

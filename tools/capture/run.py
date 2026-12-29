@@ -56,9 +56,12 @@ def main():
         for panel in (row['panel'], row['panel'].replace('.svg', '-dark.svg')):
             if not (ROOT / 'res' / panel).is_file():
                 raise ValueError(f'Missing panel: {panel}')
-    for index in range(8):
-        if not (ROOT / 'res/BossFight_algorithms' / f'{index}.svg').is_file():
-            raise ValueError('Missing Boss Fight algorithm frame')
+    for prefix in ('Voice2612_algorithms/', 'Voice2151_algorithms/',
+                   'Voice262_frames/route', 'Operator262_frames/wave'):
+        for index in range(8):
+            frame = ROOT / 'res' / f'{prefix}{index}.svg'
+            if not frame.is_file():
+                raise ValueError(f'Missing display frame: {frame}')
     source_hash = fingerprint()
     with tempfile.TemporaryDirectory(prefix='capture-', dir=build) as temporary:
         output = Path(temporary)

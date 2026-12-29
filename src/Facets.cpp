@@ -257,7 +257,7 @@ struct Facets : rack::Module {
 struct FacetsWidget : rack::ModuleWidget {
     explicit FacetsWidget(Facets *module) {
         setModule(module);
-        static const auto panel = "res/Blocks.svg";
+        static const auto panel = "res/Facets.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

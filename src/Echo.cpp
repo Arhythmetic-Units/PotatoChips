@@ -298,7 +298,7 @@ struct EchoWidget : ModuleWidget {
     ///
     explicit EchoWidget(Echo *module) {
         setModule(module);
-        static constexpr auto panel = "res/SuperEcho.svg";
+        static constexpr auto panel = "res/Echo.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // Panel Screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

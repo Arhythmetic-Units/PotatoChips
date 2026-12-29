@@ -192,7 +192,7 @@ struct Voice2151 : Module {
 struct Voice2151Widget : ModuleWidget {
     explicit Voice2151Widget(Voice2151* module) {
         setModule(module);
-        setPanel(createThemedPanel(plugin_instance, "res/YM2151.svg"));
+        setPanel(createThemedPanel(plugin_instance, "res/Voice2151.svg"));
         for (float x : {15.f, 870.f})
             for (float y : {0.f, 365.f}) addChild(createWidget<ThemedScrew>(Vec(x, y)));
         using V = Voice2151;
@@ -244,7 +244,7 @@ struct Voice2151Widget : ModuleWidget {
                                           ->displayAlgorithm.load(std::memory_order_relaxed)
                                     : 0;
             },
-            asset::plugin(plugin_instance, "res/YM2151_algorithms/"), 8, Vec(10, 22),
+            asset::plugin(plugin_instance, "res/Voice2151_algorithms/"), 8, Vec(10, 22),
             Vec(100, 45)));
         addOutput(
             createOutputCentered<ThemedPJ301MPort>(Vec(133, 350), module, Voice2151::LEFT_OUTPUT));

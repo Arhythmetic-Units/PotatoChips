@@ -23,7 +23,7 @@ subprocess.run([sys.executable, ROOT / 'specs/assets/013/panel.py'], cwd=ROOT, c
 # Original algorithm graphs in natural operator order. Output carriers are explicit.
 links=[[(1,2),(2,3),(3,4)],[(1,3),(2,3),(3,4)],[(2,3),(1,4),(3,4)],[(1,2),(2,4),(3,4)],[(1,2),(3,4)],[(1,2),(1,3),(1,4)],[(1,2)],[]]
 carriers=[[4],[4],[4],[4],[2,4],[2,3,4],[2,3,4],[1,2,3,4]]
-folder=ROOT/'res/YM2151_algorithms';folder.mkdir(exist_ok=True)
+folder=ROOT/'res/Voice2151_algorithms';folder.mkdir(exist_ok=True)
 for alg in range(8):
     pos={1:(12,12),2:(36,12),3:(60,12),4:(84,12)}
     svg=['<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 100 48">']
