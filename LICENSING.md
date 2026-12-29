@@ -93,7 +93,7 @@ separately or incorporating it into another product's interface.
 You may use and modify our original factory presets and example patches
 in your own music, including commercial performances and recordings.
 This includes the three original Voice 2151 presets in `presets/YM2151/`
-and our original settings in `patches/misc/` and `patches/plugin.vcv`.
+and our original settings in example patches from earlier releases.
 
 Echo's `Default.vcvm` matches the project's own filter initialization.
 The other 59 presets in `presets/SuperEcho/` transcribe settings matching
@@ -103,7 +103,6 @@ Keep those credits and review the historical table terms and underlying
 game settings before redistributing the collection in source, plugin
 packages or separate files.
 
-Files in `patches/debug/` serve as test fixtures.
 The musical-use permission grants no additional rights to redistribute
 standalone files or collections, third-party material or other plugins
 referenced by a patch.

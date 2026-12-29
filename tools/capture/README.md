@@ -160,9 +160,7 @@ disconnected. Scope shows Gate in the upper trace and OUT below it, starting
 0.5 ms before key-off. Requested width is 10 ms; its 256 acquisition buckets
 round up to host frames (actual width is recorded). No audio device is used.
 
-`patches/debug/SuperADSR.vcv` is the interactive Rack 2 counterpart: a 50 Hz
-LFO with 5% pulse width, followed by 8vert at 0.5, supplies 1 ms 0/5 V gates.
+To reproduce the test in Rack 2, use a 50 Hz
+LFO with 5% pulse width followed by 8vert at 0.5 to supply 1 ms 0/5 V gates.
 Scope captures both Gate and OUT, triggered at 2.5 V. Sweep SR through 0, 20
 and 31; lengthen the pulse to distinguish held decay from fixed key-off.
-The second lane is intentionally idle until patched. The fixture contains
-no audio/MIDI device configuration.

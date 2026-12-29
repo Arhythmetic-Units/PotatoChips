@@ -1,6 +1,5 @@
 dep/** linguist-vendored=true
 manual/** linguist-documentation=true
-patches/** linguist-detectable=false
 presets/** linguist-detectable=false
 
 # Preserve upstream license/dependency bytes across Windows checkouts.
