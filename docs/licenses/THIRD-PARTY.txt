@@ -119,14 +119,14 @@ Manual assets are source/publication material, not part of the plugin archive.
 
 Arhythmetic Units runtime footer artwork
   Files: res/ArhythmeticUnits.svg and inline ArhythmeticUnits groups in the
-  32 registered-model panel SVG variants (including blanks).
+  34 registered-model panel SVG variants (including blanks).
   Copyright 2025-2026 Arhythmetic Units. License: CC-BY-NC-ND-4.0.
   Copied from RackNES res/ArhythmeticUnits.svg; its outlines originate in
   Fourier src/rack_extensions/panel_artwork.hpp at revision
   12ac3236e332b7d0a01b2d750fa07a0849132341.
   Origin: https://github.com/Kautenja/ArhythmeticUnits-Fourier
-  Adaptation: centered footer placement at Fourier's native logo scale;
-  panels below 12 HP use the unchanged square emblem without the wordmark.
+  Adaptation: centered footer at 90% of Fourier's native wordmark size.
+  Panels below 12 HP use the square emblem alone at native size.
   Existing control geometry, chip art, names, and collaborator credits remain.
   Unused historical manual logos were removed under spec 012. Unreferenced SCC/TurboGrafx16 panels
   were removed on October 1, 2026.
@@ -139,9 +139,8 @@ Production panel captures and reference figures (spec 005)
   host-provided Rack controls. Rack resources are not copied or relicensed.
   Renderer adapted from RackNES tools/capture and Fourier's native inspector,
   GPL-3.0-or-later, copyright 2026 Arhythmetic Units.
-  Runtime footer outlines are unchanged, using Fourier's native scale with
-  the emblem alone below 12 HP; theme-appropriate ink is applied under spec 012. Title contours
-  in Blocks and Name Corp are separated for Rack-compatible hole inference,
+  Runtime footer outlines are unchanged and use theme-appropriate ink.
+  Title contours in Blocks and Name Corp are separated for Rack-compatible hole inference,
   preserving their silhouettes.
   Obsolete Module/Interface SVG/PDF exports were removed after replacement
   review. Used envelope/operator figures and their provenance gaps below
