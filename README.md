@@ -26,8 +26,8 @@ support polyphonic Rack signals and expose chip controls as knobs and CV.
 The Library may still show **KautenjaDSP Potato Chips**. The saved plugin
 identifier remains `KautenjaDSP-PotatoChips`, so the brand change does not
 rename existing patches. Library builds, GitHub releases, and this checkout
-can be at different versions. The current source manifest is `2.1.1`;
-changes under development are recorded in the [changelog](CHANGELOG.md).
+can be at different versions. The current source manifest is `2.1.1`.
+See the [changelog](CHANGELOG.md) for changes and patch compatibility notes.
 
 For a manually downloaded build, follow Rack's
 [plugin installation instructions][installing] and select a `.vcvplugin`
