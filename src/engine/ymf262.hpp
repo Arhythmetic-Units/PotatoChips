@@ -5,6 +5,7 @@
 #define ENGINE_YMF262_HPP_
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <string>
 #include <vector>
@@ -58,6 +59,8 @@ struct Module262 : rack::Module {
         }
     };
     Lane lanes[PORT_MAX_CHANNELS];
+    /// Lane one, including CV. Voice frames group two-op, four-op and kick routing.
+    std::atomic<unsigned> display_frame{0};
     Converter filter;
     Mode mode = single ? SINGLE : TWO;
     int active = 0;
@@ -156,6 +159,10 @@ struct Module262 : rack::Module {
             single   ? 0
             : rhythm ? int(value(BASS_CONNECTION) + .5f)
                      : int(value(mode == FOUR ? PAIR : CONNECTION, lane, ALGO_OR_PM) + .5f);
+        if (!single && lane == 0) {
+            const unsigned base = rhythm ? 6 : mode == FOUR ? 2 : 0;
+            display_frame.store(base + algorithm, std::memory_order_relaxed);
+        }
         voice.write(0xbd, (int(value(AM_DEPTH) + .5f) << 7) | (int(value(VIB_DEPTH) + .5f) << 6) |
                               (rhythm ? 32 : 0));
         for (int i = 0; i < (rhythm ? 3 : 1); ++i) {
@@ -175,6 +182,8 @@ struct Module262 : rack::Module {
             int f[12];
             for (int j = 0; j < 12; ++j)
                 f[j] = int(value(OP + 12 * i + j, lane, j < 7 ? OP_CV + 7 * i + j : -1) + .5f);
+            if (single && lane == 0)
+                display_frame.store(f[WAVE], std::memory_order_relaxed);
             voice.write(0x20 + op,
                         f[MULT] | f[KSR] << 4 | f[SUSTAIN] << 5 | f[VIB] << 6 | f[AM] << 7);
             voice.write(0x40 + op, f[TL] | f[KSL] << 6);

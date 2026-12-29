@@ -315,6 +315,18 @@ OPN source or regression baseline changed.
     and [coverage and sanitizers](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52451059417).
     The subsequent merge of #111 only changes specification documents.
 
+-   On 2026-12-29 the 262 panels adopted white Rogan knobs, binary
+    switches and numbered Voice strips. The routing and waveform displays
+    follow the first lane after CV. All 180 existing controls retained
+    their IDs and centers, with 10.3 Rack pixels minimum clearance.
+    `python3 specs/assets/014/panels.py` reproduced all 20 SVGs.
+    `make -j4 all test-ymf262` and `make -j4 test-rack` passed, including
+    all eight selections per display. Native captures and exports for
+    both modules passed the theme, preview and context checks above.
+    Reviewed both themes and the seven pages of each manual rebuilt with
+    `make -C manual/Voice262` and `make -C manual/Operator262`. Interactive
+    patching and listening remain open.
+
 [datasheet]: https://www.bitsavers.org/components/yamaha/YMF262_199110.pdf
 [opl]: https://github.com/aaronsgiles/ymfm/blob/81aec25ccbb98f4873a255f7551ac4dadac59b4a/src/ymfm_opl.h
 [nuked]: https://github.com/nukeykt/Nuked-OPL3
