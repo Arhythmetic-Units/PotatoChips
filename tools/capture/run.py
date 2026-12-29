@@ -23,7 +23,7 @@ def selected(module=None):
     if len(rows) != len(enabled) or {r['slug'] for r in rows} != enabled:
         raise ValueError('Enabled manifest inventory changed; review modules.json')
     if module:
-        rows = [r for r in rows if (r['manual'] or r['slug']) == module]
+        rows = [r for r in rows if module in (r["manual"], r["slug"])]
         if not rows:
             raise ValueError(f'Unknown capture module: {module}')
     return rows

@@ -131,7 +131,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
     plugin.version = "2.1.1";
     init(&plugin);
     rack::plugin::plugins.push_back(&plugin);
-    CATCH_REQUIRE(plugin.models.size() == 16);
+    CATCH_REQUIRE(plugin.models.size() == 18);
     CATCH_CHECK(plugin.getModel("2612_Blank1") == nullptr);
     CATCH_CHECK(plugin.getModel("Sony_S_SMP_Blank1") == nullptr);
     CATCH_CHECK(plugin.getModel("SuperSampler") == nullptr);
@@ -253,15 +253,17 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
             CATCH_CHECK(module->params[id].getValue() == Catch::Approx(value));
         }
     };
-    for (const auto& path : rack::system::getEntries("presets/SuperEcho")) {
-        CATCH_INFO(path);
-        json_t* saved = json_load_file(path.c_str(), 0, nullptr);
-        CATCH_REQUIRE(saved != nullptr);
-        restore(saved);
-        json_decref(saved);
-        ++presetCount;
+    for (auto folder : {"presets/SuperEcho", "presets/YMF262", "presets/YMF262Operator"}) {
+        for (const auto& path : rack::system::getEntries(folder)) {
+            CATCH_INFO(path);
+            json_t* saved = json_load_file(path.c_str(), 0, nullptr);
+            CATCH_REQUIRE(saved != nullptr);
+            restore(saved);
+            json_decref(saved);
+            ++presetCount;
+        }
     }
-    CATCH_CHECK(presetCount == 60);
+    CATCH_CHECK(presetCount == 66);
     json_t* modules = json_load_file("test/rack/fixtures/legacy-modules.json", 0, nullptr);
     CATCH_REQUIRE(json_is_array(modules));
     CATCH_CHECK(json_array_size(modules) == 44);
@@ -272,6 +274,19 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         restore(saved);
     }
     json_decref(modules);
+    for (auto path : {"patches/debug/YMF262.vcv", "patches/debug/YMF262Operator.vcv"}) {
+        json_t* patch = json_load_file(path, 0, nullptr);
+        CATCH_REQUIRE(patch);
+        unsigned restored = 0;
+        json_array_foreach(json_object_get(patch, "modules"), index, saved) {
+            const char* slug = json_string_value(json_object_get(saved, "plugin"));
+            if (!slug || plugin.slug != slug) continue;
+            restore(saved);
+            ++restored;
+        }
+        CATCH_CHECK(restored == (std::string(path).find("Operator") == std::string::npos ? 1 : 2));
+        json_decref(patch);
+    }
     json_t* patch = json_load_file("patches/debug/YM2151Operator.vcv", 0, nullptr);
     CATCH_REQUIRE(patch);
     unsigned operators = 0;

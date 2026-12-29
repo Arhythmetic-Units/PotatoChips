@@ -44,6 +44,8 @@ extern rack::Model *modelEcho;
 extern rack::Model *modelContour;
 extern rack::Model *modelGaussian;
 extern rack::Model *modelVoice2151;
+extern rack::Model *modelVoice262;
+extern rack::Model *modelOperator262;
 extern rack::Model *modelOperator2151;
 
 

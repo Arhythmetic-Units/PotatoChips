@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+-   Add Voice 262 and Operator 262 for Yamaha YMF262 (OPL3) synthesis.
+    Voice 262 includes two- and four-operator modes, a five-drum rhythm
+    bank and four output buses. Operator 262 accepts audio-rate phase
+    modulation. Both support 16 lanes and include three factory presets.
 -   Add Operator 2151, a polyphonic Yamaha OPM operator with audio-rate phase
     modulation, native feedback, three presets and a patching guide.
 

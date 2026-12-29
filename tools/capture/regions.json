@@ -887,6 +887,127 @@
       ]
     }
   ],
+  "Voice262": [
+    {
+      "label": "Mode, connections, drum tuning, gates and buses",
+      "box": [
+        5,
+        32,
+        260,
+        325
+      ],
+      "marker": [
+        135,
+        -18
+      ]
+    },
+    {
+      "label": "1 / Bass modulator",
+      "box": [
+        275,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        345,
+        -18
+      ]
+    },
+    {
+      "label": "2 / Bass carrier",
+      "box": [
+        425,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        495,
+        -18
+      ]
+    },
+    {
+      "label": "3 / Hi-hat",
+      "box": [
+        575,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        645,
+        -18
+      ]
+    },
+    {
+      "label": "4 / Snare",
+      "box": [
+        725,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        795,
+        -18
+      ]
+    },
+    {
+      "label": "5 / Tom",
+      "box": [
+        875,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        945,
+        -18
+      ]
+    },
+    {
+      "label": "6 / Cymbal",
+      "box": [
+        1025,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        1095,
+        -18
+      ]
+    }
+  ],
+  "Operator262": [
+    {
+      "label": "Pitch, modulation, gate and audio",
+      "box": [
+        5,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        75,
+        -18
+      ]
+    },
+    {
+      "label": "Operator controls and modulation inputs",
+      "box": [
+        155,
+        32,
+        140,
+        325
+      ],
+      "marker": [
+        225,
+        -18
+      ]
+    }
+  ],
   "Operator2151": [
     {
       "label": "Pitch, multiplier, detune, feedback, external PM and output level",

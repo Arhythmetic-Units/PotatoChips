@@ -146,6 +146,16 @@ license is separate from the project's panel composition/artwork terms.
 The module palettes and title compositions were prepared with Codex in 2026;
 AI concept sheets are design references, not runtime assets.
 
+## YMF262 Dependencies
+
+Voice 262 and Operator 262 use the OPL3 register and shared FM code from
+the same [BSD-licensed ymfm revision](dep/ymfm/provenance.json) as Voice
+2151. The comparison script uses a separate checkout of Nuked-OPL3 under
+LGPL-2.1-or-later. Neither its sources nor its binary ship here. The six
+OPL3 presets and two debug patches are original project examples. The
+[panel generator](specs/assets/014/panels.py) uses the licensed lettering
+above and the existing Arhythmetic Units mark.
+
 ## YM2151 Dependencies
 
 Voice 2151 and Operator 2151 link the pinned ymfm OPM core under its

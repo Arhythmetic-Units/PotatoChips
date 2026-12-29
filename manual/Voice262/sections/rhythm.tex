@@ -1,0 +1,38 @@
+\manualchapter{Split a drum kit}{sec:rhythm}
+Load \textbf{Split Kit}. Send separate patterns to KICK, SNARE, TOM, CYM
+and HAT. An unpatched drum gate stays low. The melodic gate, pitch and
+retrigger jacks have no role here. Hold a gate to hear how the selected
+envelope runs. The chip supplies the percussion sound, including shared
+phase and noise.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Label & Native channel & Strips & Sounds \\
+\midrule
+BD & 6 & 1, 2 & Bass modulator, carrier \\
+H+S & 7 & 3, 4 & Hi-hat, snare \\
+T+C & 8 & 5, 6 & Tom, cymbal \\
+\bottomrule
+\end{tabular}
+\end{center}
+The shaded group's left three knobs tune these channels by up to four
+octaves each way. The three jacks below add V/oct. Turn H+S while
+alternating hat and snare. Both pitches change together. The cymbal and
+hat also share phase logic across channels 7 and 8, so changing T+C can
+affect the hat. BD above the shaded area switches between a modulated
+kick and operator 2 alone. FB belongs to operator 1.
+
+\subsection{Route the outputs}
+The shaded group's right three knobs choose drum buses in the same order
+as the tuning knobs. BUS above them applies to the melodic channel or
+pair. Read the tooltip for the enabled letters. Each knob steps through
+16 combinations from mute to ABCD, with bits A=1, B=2, C=4 and D=8.
+The default AB sends the same signal at full level to both jacks.
+Unplugging a cable leaves all routing unchanged.
+
+For a stereo mix, route the kick to AB, hat and snare to C, and tom and
+cymbal to D. Mix A with C on the left and B with D on the right using
+external mixers. Start with each mixer input below half gain. The chip
+sums and clips each bus independently before LEVEL. For a quick melodic
+signal check open the YMF262 debug patch and inspect the Scope.

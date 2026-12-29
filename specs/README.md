@@ -31,8 +31,8 @@ Spec 013 is COMPLETE and archived. Operator 2151 is a compact polyphonic OPM ope
 with external audio-rate PM, native feedback, detune, envelopes and LFO.
 Its [prototype measurements](assets/013/README.md) cover conversion, latency and CPU cost.
 
-Specs 014 and 016 are PLANNED for YMF262 (OPL3) and YM2413 (OPLL).
-Each proposes a voice and a single operator with external PM.
+Spec 014 is IN PROGRESS for Voice 262 and Operator 262 (YMF262).
+Spec 016 is PLANNED for a YM2413 voice and operator with external PM.
 
 Specs 010 (Nuked-OPN2), 015 (YM2414) and 017 (YMF271) were marked
 ABANDONED and archived on 2026-12-29 (UTC).
@@ -54,7 +54,7 @@ ABANDONED and archived on 2026-12-29 (UTC).
 | [011](archive/011-ym2151-synth-voice.md) | New polyphonic Yamaha YM2151 synth voice (#79) | Core/adapter, new module and panel, registration, presets, manual, reference/performance tests | Complete; archived by user decision with validation limitations retained. Implementation published and #79 closed. |
 | [012](archive/012-module-rebranding-and-title-system.md) | Rename all 16 active modules and integrate prepared paired panel artwork | Manifest display names, SVG title sources/exports, design handoff, current documentation, manuals, captures, font provenance | Complete; archived. All names, 32 panels, 14 manuals and reusable artwork sources integrated. |
 | [013](archive/013-ym2151-operator.md) | Compact Operator 2151 with external audio-rate PM | OPM operator adapter, module/panels, presets, manual, reference/chain/performance tests | Complete and archived. All three platform builds, suites and packages passed. |
-| [014](014-ymf262-voice-and-operator.md) | Voice 262 and Operator 262: OPL3 melodic/rhythm modes and modular PM | OPL3 core/adapter, two modules, panels/manuals, native/rhythm/PM tests | Planned; share OPL import with 016, retain native pairing/output buses, prototype against independent reference. |
+| [014](014-ymf262-voice-and-operator.md) | Voice 262 and Operator 262: OPL3 melodic/rhythm modes and modular PM | OPL3 core/adapter, two modules, panels/manuals, native/rhythm/PM tests | In progress. Three-platform CI passed. Listening and interactive cable checks remain open. |
 | [015](archive/015-ym2414-voice-and-operator.md) | Voice 2414 and Operator 2414: OPZ waveforms, ratio/fixed frequency and modular PM | OPZ core/adapter, two modules, panels/manuals, native/frequency/PM tests | Abandoned. |
 | [016](016-ym2413-voice-and-operator.md) | Voice 2413 and Operator 2413: OPLL presets/custom instrument, rhythm and modular PM | OPLL core/bank, two modules, panels/manuals, role/rhythm/PM tests | Planned; share OPL import with 014, verify instrument provenance and native operator-role behavior. |
 | [017](archive/017-ymf271-voice-and-operator.md) | Voice 271 and Operator 271: OPX group modes, FM/PCM and modular PM | OPX core/adapter, sample assets/storage, two modules, panels/manuals, hybrid/PM tests | Abandoned. |
@@ -170,7 +170,7 @@ can lag their code: for example, Fourier's Catch2 README still mentions
 SCons although its active build is Make-based. Verify the implementation
 before transferring an instruction.
 
-The current manifest lists 16 sound modules with manuals. Version 2.1.1
+The current manifest lists 18 sound modules with manuals. Version 2.1.1
 removes both art panels. SuperSampler and SuperSynth were removed on
 2026-10-01; their unused Sony S-DSP processor, BRR sample player, and tests
 were also removed. DSP components used by active modules remain. Earlier

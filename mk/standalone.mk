@@ -55,3 +55,8 @@ $(TEST_BUILD)/nuked-opm.o: dep/Nuked-OPM/opm.c dep/Nuked-OPM/opm.h $(TEST_BUILD)
 
 $(TEST_BUILD)/c-config: FORCE
 	@python3 scripts/build-config.py $@ --compiler $(call shell-quote,$(TEST_CC)) --flags $(call shell-quote,$(TEST_CFLAGS))
+$(TEST_BUILD)/dsp/yamaha_ymf262/test_operator$(TEST_SUFFIX) $(TEST_BUILD)/dsp/yamaha_ymf262/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/opl.o
+$(TEST_BUILD)/opl.o: dep/ymfm/ymfm_opl.cpp $(TEST_BUILD)/config
+	@mkdir -p $(@D)
+	$(TEST_CXX) $(TEST_CPPFLAGS) $(TEST_FLAGS) -MMD -MP -c -o $@ $<
+-include $(TEST_BUILD)/opl.d

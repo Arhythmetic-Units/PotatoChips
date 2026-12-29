@@ -1,0 +1,36 @@
+\manualchapter{Control reference}{sec:controls}
+\textbf{Pitch and timing.} TUNE adds up to four octaves either way.
+At 0 V the nearest chip setting to C4 is about 261.72 Hz. The base
+frequency spans about 0.047 to 6,208 Hz before multiplication. A
+10-bit frequency number and a three-bit block set pitch in steps.
+Rounding stays within half a step in a block (about 1.7 cents or less
+with frequency numbers above 511). Low notes in block zero have
+coarser relative tuning. The chip runs at $14{,}318{,}180/288$ samples
+per second regardless of Rack's sample rate.
+
+\textbf{Gate and RETR.} Gates rise at 2 V and fall at 0.01 V. RETR
+restarts a held note. A simultaneous gate edge takes priority. These
+inputs run every sample. The widest input selects 1--16 independent
+lanes. Mono inputs broadcast and missing polyphonic voices read zero.
+
+\textbf{Operator strips.} WAVE selects sine, half sine, absolute sine,
+gated absolute sine, gated double sine, gated double absolute sine,
+square or exponential. MULT steps through 0.5, 1--9, 10, 10, 12, 12,
+15 and 15. TL adds attenuation from 0 to 63. Larger values reduce
+audio or modulation. FB sets native feedback from 0 to 7.
+
+\textbf{Envelope.} AR, DR and RR set attack, decay and release rates
+from 0 to 15. Higher is faster. Zero stops that stage. SL is sustain
+attenuation from 0 to 15, with a larger final step. HOLD sustains
+after decay. Turn it off for percussion that continues into release
+even while keyed. KSL (0--3) applies pitch-dependent attenuation.
+KSR enables stronger key-dependent rate changes.
+
+\textbf{Modulation.} AM and VIB on a strip enable tremolo and vibrato.
+The matching global knobs choose shallow or deep. Both clocks have
+fixed native speeds. Parameter CV adds a full range per 10 V, clamps
+and rounds stepped controls. Scans occur every 16 Rack frames.
+Register changes take effect in sequence at chip rate.
+
+\textbf{Level.} A full sine carrier peaks near $\pm5$ V. LEVEL scales
+the result from zero to unity. Final voltage is limited to $\pm10$ V.

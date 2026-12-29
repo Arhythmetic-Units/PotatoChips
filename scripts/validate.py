@@ -62,13 +62,13 @@ def package(path):
 def manuals(directory):
     """Check the published filename, PDF title and printed release identity."""
     expected = [m for m in MANIFEST['modules'] if not m.get('disabled') and m.get('manualUrl')]
-    if len(expected) != 16:
+    if len(expected) != 18:
         raise ValueError('Review manual inventory when enabled modules change')
     names = {Path(urlparse(m['manualUrl']).path).name for m in expected}
     if len(names) != len(expected):
         raise ValueError('Each manual needs a distinct release filename')
     if {p.name for p in directory.glob('*.pdf')} != names:
-        raise ValueError('Missing or unexpected manual PDF; require all 16 sound modules, no blanks/disabled entries')
+        raise ValueError('Missing or unexpected manual PDF; require all 18 sound modules, no blanks/disabled entries')
     for module in expected:
         path = directory / Path(urlparse(module['manualUrl']).path).name
         info = subprocess.check_output(['pdfinfo', str(path)], text=True)

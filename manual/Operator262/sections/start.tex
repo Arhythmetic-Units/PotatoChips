@@ -1,0 +1,27 @@
+\manualchapter{Patch two operators}{sec:start}
+Operator 262 takes audio from one Yamaha YMF262 (OPL3) modulator before
+the channel mixer. Its waveform, pitch, feedback, envelope and modulation
+clocks follow the chip. The external PM jack lets the phase of this
+operator follow another signal.
+
+\begin{enumerate}
+\item Load \textbf{Clean Sine}. Patch AUDIO to a mixer at low gain. Leave
+Gate open for a sustained C4. Connect a low gate to release the note.
+\item Add another Operator 262 and load \textbf{Phase Receiver} on it.
+Move the mixer cable to this second operator. Patch the first operator's
+AUDIO to the second operator's PM input.
+\item Set MULT on the first operator to 2. Turn the receiver's PM slowly
+through zero. At the center the modulation disappears. Negative amounts
+reverse the direction of the phase offset.
+\item Send a common V/OCT signal to both modules. Gate just the first
+operator to move between a bright attack and a clean sustained tone.
+Gate both to articulate both envelopes together.
+\end{enumerate}
+
+\subsection{Try an envelope as a tone control}
+Load \textbf{Glass Drop} on the first operator and send it a repeating
+gate. The first operator's amplitude now controls the depth of phase
+modulation over time. Turn up its TL to reduce the brightness or increase
+its release rate to shorten the tail. The YMF262Operator debug patch
+shows the modulator and receiver on a Scope. Patch the receiver to your
+own mixer for monitoring.
