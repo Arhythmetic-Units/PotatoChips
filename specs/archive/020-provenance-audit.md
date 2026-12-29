@@ -54,7 +54,7 @@ and [licensing guide](../../LICENSING.md). Build on the
 
 Do not relicense material, remove historical notices, contact third parties,
 replace code or assets, change patch compatibility, or publish a release.
-Plan any remediation separately. The [optional engine](../010-nuked-opn2-engines.md)
+Plan any remediation separately. The [optional engine](010-nuked-opn2-engines.md)
 does not settle the provenance of the existing implementation.
 
 ## Acceptance Criteria
