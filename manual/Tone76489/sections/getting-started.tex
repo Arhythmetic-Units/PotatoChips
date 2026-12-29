@@ -1,6 +1,11 @@
-\manualchapter{Start with tone and noise}{sec:start}
-Formerly Mega Tone. Existing patches and presets remain compatible.
+\manualcheck
+  {Turn the three tone levels down and monitor NOISE with its AMP at 7.}
+  {Set PERIOD to 0 and sweep the third tone's pitch. Switch PERIOD to 1 and
+   repeat the sweep.}
+  {Only setting 0 follows Tone 3. If the noise still sounds fixed, unplug
+   the PERIOD input and check the knob again.}
 
+\manualchapter{Start with tone and noise}{sec:start}
 Tone 76489 emulates the Texas Instruments SN76489: three square-wave tone
 channels and one noise generator. The noise can use a fixed clock or follow
 the third tone's period.
@@ -15,3 +20,5 @@ the final Noise output. Patch a short envelope directly to Noise Level.
 \item Leave Noise Period at 0 and sweep Tone 3's frequency. The noise follows
 that tone's period even when Tone 3's own Level is zero.
 \end{enumerate}
+
+Formerly Mega Tone. Existing patches and presets remain compatible.
