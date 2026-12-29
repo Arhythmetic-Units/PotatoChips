@@ -359,14 +359,6 @@ struct Octal163Widget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        // the fill colors for the wave-table editor lines
-        static constexpr NVGcolor colors[Octal163::NUM_WAVEFORMS] = {
-            {{{1.f, 0.f, 0.f, 1.f}}},  // red
-            {{{0.f, 1.f, 0.f, 1.f}}},  // green
-            {{{0.f, 0.f, 1.f, 1.f}}},  // blue
-            {{{1.f, 1.f, 0.f, 1.f}}},  // yellow
-            {{{1.f, 1.f, 1.f, 1.f}}}   // white
-        };
         /// the default wave-table for each page of the wave-table editor
         static constexpr uint8_t* wavetables[Octal163::NUM_WAVEFORMS] = {
             SINE,
@@ -386,12 +378,8 @@ struct Octal163Widget : ModuleWidget {
                 Octal163::SAMPLES_PER_WAVETABLE,  // wave-table length
                 Octal163::BIT_DEPTH,              // waveform bit depth
                 Vec(10, 26 + 68 * waveform),     // position
-                Vec(135, 60),                    // size
-                colors[waveform],                // line fill color
-                {{{0, 0, 0, 1}}},
-                {{{0, 0, 0, 1}}}
+                Vec(135, 60)                     // size
             );
-            // add the table editor to the module
             addChild(table_editor);
         }
         // oscillator select
