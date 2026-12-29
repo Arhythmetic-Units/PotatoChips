@@ -1,4 +1,4 @@
-"""Validate the whole native batch, then losslessly crop dark panels.
+"""Validate the whole native batch, then losslessly crop both panel themes.
 
 Copyright 2026 Arhythmetic Units. SPDX-License-Identifier: GPL-3.0-or-later
 """
@@ -57,10 +57,11 @@ def prepare(capture_dir, module=None):
                                          (10, 20, 10 + row['width'], 400)))
                 if max(ImageStat.Stat(panel).stddev) < 5:
                     raise ValueError(f'Blank render: {name}-{view}')
-                if view == "Dark" and row['manual']:
+                if view in ("Dark", "Light") and row['manual']:
                     data = io.BytesIO()
                     panel.save(data, format='PNG')
-                    images.append((row['manual'], data.getvalue()))
+                    filename = 'Panel.png' if view == 'Dark' else 'Panel-Light.png'
+                    images.append((row['manual'], filename, data.getvalue()))
         for prefix in ('', 'Preview-'):
             with Image.open(capture_dir / f'{name}-{prefix}Light.ppm') as light, \
                     Image.open(capture_dir / f'{name}-{prefix}Dark.ppm') as dark:
@@ -78,7 +79,8 @@ def prepare(capture_dir, module=None):
 def export(capture_dir, manual_dir, module=None):
     images = prepare(capture_dir, module)
     # Preflight all destinations; retain original bytes for rollback on I/O error.
-    destinations = [(manual_dir / name / 'img/Panel.png', data) for name, data in images]
+    destinations = [(manual_dir / name / 'img' / filename, data)
+                    for name, filename, data in images]
     for path, _ in destinations:
         if not path.parent.is_dir():
             raise ValueError(f'Missing manual image directory: {path.parent}')

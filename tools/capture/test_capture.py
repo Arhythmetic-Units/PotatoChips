@@ -12,6 +12,9 @@ from export_screenshots import export
 from run import selected
 
 
+PANELS = {'Dark': 'Panel.png', 'Light': 'Panel-Light.png'}
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix='potato-capture-test-') as directory:
         root = Path(directory)
@@ -22,10 +25,11 @@ def main():
             if row['manual']:
                 path = manuals / row['manual'] / 'img'
                 path.mkdir(parents=True)
-                (path / 'Panel.png').write_bytes(b'existing publication asset')
+                for filename in PANELS.values():
+                    (path / filename).write_bytes(b'existing publication asset')
 
         def snapshot():
-            return {p: p.read_bytes() for p in manuals.rglob('Panel.png')}
+            return {p: p.read_bytes() for p in manuals.rglob('Panel*.png')}
 
         def must_fail(action):
             before = snapshot()
@@ -86,19 +90,21 @@ def main():
         before = snapshot()
         export(captures, manuals, 'Polynomial')
         changed = [p for p, content in before.items() if p.read_bytes() != content]
-        assert changed == [manuals / 'Polynomial/img/Panel.png']
+        assert set(changed) == {manuals / 'Polynomial/img' / f for f in PANELS.values()}
         print('PASS: single-module export changes only Polynomial')
         batch_path.write_text(batch_text)
         export(captures, manuals)
         for row in selected():
             if row['manual']:
-                with Image.open(manuals / row['manual'] / 'img/Panel.png') as image:
-                    ratio = json.loads((captures / f'{row["manual"]}.json').read_text())['pixel_ratio']
-                    assert image.size == (row['width'] * ratio, 380 * ratio)
-                    with Image.open(captures / f'{row["manual"]}-Dark.ppm') as dark:
-                        crop = dark.crop(tuple(v * ratio for v in (10, 20, row['width'] + 10, 400)))
+                name = row['manual']
+                ratio = json.loads((captures / f'{name}.json').read_text())['pixel_ratio']
+                for theme, filename in PANELS.items():
+                    with Image.open(manuals / name / 'img' / filename) as image, \
+                            Image.open(captures / f'{name}-{theme}.ppm') as source:
+                        assert image.size == (row['width'] * ratio, 380 * ratio)
+                        crop = source.crop(tuple(v * ratio for v in (10, 20, row['width'] + 10, 400)))
                         assert not ImageChops.difference(image, crop).getbbox()
-        print('PASS: all publication images use the exact dark-theme crop')
+        print('PASS: both panel themes use exact native crops')
         print('PASS: complete real batch crops at native pixel density')
 
 
