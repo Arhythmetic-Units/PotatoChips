@@ -76,12 +76,25 @@
     \vspace{6pt}{\small Potato Chips\quad / \quad VCV Rack 2\par}
   \endgroup
   \clearpage\nopagecolor\hypersetup{pageanchor=true}
-  \pagenumbering{roman}\pdfbookmark[1]{Contents}{contents}\markboth{Contents}{}
-  \tableofcontents
+  \pagenumbering{roman}}
+\newcommand{\manualcheck}[3]{%
+  \pdfbookmark[1]{Contents}{contents}\markboth{Contents}{}
+  \hypertarget{manual.contents}{}\tableofcontents
+  \vspace{2\baselineskip}
+  {\color{manualAccent}\rule{\linewidth}{1pt}\par}
+  {\large\bfseries\color{manualAccent}Quick patch check\par}
+  Start with a fresh module and keep your monitoring level low.\par
+  \smallskip
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X@{}}
+    Connect & #1\\[4pt]
+    Try & #2\\[4pt]
+    Check & #3
+  \end{tabularx}\par
   \vfill
-  {\small\color{manualMuted}Select a title or page number to jump to a chapter.
-  Use the numbered panel map to find controls on \manualname.}\par
-  \clearpage\pagenumbering{arabic}}
+  {\small\color{manualMuted}Select a chapter above to jump to it.
+  Use the Contents link at the top of each page to return.}\par
+  \clearpage\pagenumbering{arabic}
+  \fancyhead[C]{\footnotesize\hyperlink{manual.contents}{Contents}}}
 \newcommand{\manualpanel}{%
   \manualchapter{Panel map}{sec:panel}
   \begin{center}

@@ -1,6 +1,12 @@
-\manualchapter{Start with four parallel operators}{sec:start}
-Formerly Boss Fight. Existing patches and presets remain compatible.
+\manualcheck
+  {Send pitch and gate to operator 1. Monitor OUT1 at low volume and leave
+   the other operators' gate and pitch inputs empty.}
+  {Set Algorithm to 7. Lower Total Level on operators 3 and 4. Set operator
+   2's Multiplier to 2 to add an octave above operator 1.}
+  {If the octave disappears, raise operator 2's Total Level. Both operators
+   reach the output directly in this algorithm.}
 
+\manualchapter{Start with four parallel operators}{sec:start}
 Voice 2612 combines four independently tuned Yamaha YM2612-style operators
 using eight algorithms. Each operator has its own envelope. Carriers reach
 the audio output; modulators change another operator's waveform.
@@ -30,3 +36,5 @@ indices 0--7. The final drawing is the default parallel arrangement.
 \caption{Practical starting points, not exclusive instrument assignments.}
 \label{tab:fm-algorithm-instruments}
 \end{table}
+
+Formerly Boss Fight. Existing patches and presets remain compatible.

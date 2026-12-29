@@ -46,7 +46,7 @@ can change envelope timing. AM requires nonzero AMD and AMS as well as an
 operator's AM switch. PM requires both PMD and PMS. Setting depths alone
 therefore need not change the sound.
 
-GATE rises at 2\,V and falls at or below 0.01\,V. RETRIG uses the same
+GATE rises at 2\,V and falls at or below 0.01\,V. The TRIG input retriggers a held note and uses the same
 hysteresis. With gate held high, one retrigger edge schedules key-off then
 key-on. A held trigger does not repeat. Simultaneous gate rise and retrigger
 key on once; gate fall wins over retrigger; retrigger alone cannot start a note.

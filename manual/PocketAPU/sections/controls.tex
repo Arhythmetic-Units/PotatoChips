@@ -26,8 +26,9 @@ columns. Pitch and FM normal through the three pitched voices; pulse-duty
 CV normals from Pulse 1 to Pulse 2, then into the wave-morph CV. Insert a
 cable to override a normalled source. Wave Morph has no separate depth knob.
 
-The LFSR switch changes the noise sequence. Its CV switches at 2\,V high and
-0.01\,V low relative to the panel state. The legacy drawing shows an unused noise SYNC socket; no such input is
-provided by the current widget.
-changing the LFSR sequence is not a sync trigger. Pitch/FM run each sample;
-the other controls update every 16 host samples.
+Use the LFSR switch in the noise column to choose a noise sequence.
+A high gate at the LFSR input reverses the switch setting at 2\,V and
+restores it at or below 0.01\,V. To shape a noise hit, patch an envelope
+to AMP. The noise channel has no SYNC input.
+
+Pitch and FM update every sample. The other controls update every 16 samples.

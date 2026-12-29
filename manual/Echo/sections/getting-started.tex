@@ -1,6 +1,11 @@
-\manualchapter{Start here}{sec:start}
-Formerly Super Echo. Existing patches and presets remain compatible.
+\manualcheck
+  {Send a short click to IN-L and monitor OUT-L at low volume.}
+  {Set Delay to 15 (240\,ms on the dial), MIX-L to 64 and Feedback to zero.
+   Listen for one echo. Raise Feedback to 40 for a trail.}
+  {If you only hear the click, turn off Bypass and set the first filter
+   slider to 127 with the other seven at zero.}
 
+\manualchapter{Start here}{sec:start}
 Echo adds a filtered echo to a stereo signal. Use short settings for
 comb filtering and longer settings for distinct repeats. Each polyphonic
 channel has its own stereo buffer; the eight FIR coefficients are shared by
@@ -20,3 +25,5 @@ for level 15 is 160 ms, plus the filter's few samples of latency.
 wet repeats on that side. This is polarity inversion, not stereo panning.
 \end{enumerate}
 Mix and Feedback both default to zero, so an initialized module sounds dry.
+
+Formerly Super Echo. Existing patches and presets remain compatible.

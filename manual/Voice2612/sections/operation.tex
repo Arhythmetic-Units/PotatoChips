@@ -7,10 +7,10 @@ Faster decays on modulators create a bright attack that settles into a simpler
 tone. In a chain, changing TL changes modulation depth as well as loudness.
 
 \subsection{Operator CV routing}
-GATE, RTRG and V/OCT normal forward from operator 1 to 4; inserting a cable
+GATE, TRIG and V/OCT normal forward from operator 1 to 4; inserting a cable
 replaces that signal from that point onward. Envelope, MUL, AMS and FMS
 sockets are independent, despite older guides saying all inputs normal forward.
-MUL and FMS use the same additive $mV/8$ rule as the sliders, with maxima
+MUL and FMS use the same additive $mV/8$ rule as the envelope knobs, with maxima
 15 and 7. AMS's processing currently allows index 4 even though its knob
 ends at 3; keep AMS CV within the documented 0--3 range.
 
@@ -20,15 +20,15 @@ requires nonzero sensitivity on an audible operator. For separate notes on
 individual operators, patch each pitch and gate rather than relying on the chain.
 
 \subsection{Gates, polyphony and saved patches}
-GATE opens at 2\,V and closes at or below 0.01\,V. RTRG uses the same
+GATE opens at 2\,V and closes at or below 0.01\,V. TRIG uses the same
 thresholds. Both are read every host sample: even a one-sample pulse is
-recognized after a sampled low interval. A held-high RTRG causes one event.
+recognized after a sampled low interval. A held-high TRIG causes one event.
 Envelope parameter CV still updates every 16 samples; pitch updates every sample.
 
-A rising RTRG restarts attack from the current chip attenuation. With GATE
+A rising TRIG restarts attack from the current chip attenuation. With GATE
 held high, the key-off/key-on pair completes before the next audio sample.
 Simultaneous gate and retrigger rises start once. With GATE low (including a
-simultaneous gate fall), RTRG opens the key for one sample, then releases it.
+simultaneous gate fall), TRIG opens the key for one sample, then releases it.
 Hold GATE high for continuing loops. Earlier builds sampled these inputs
 every 16 samples; short pulses could be missed and retriggers could insert
 16 samples of release. Existing patches may therefore have different note timing.

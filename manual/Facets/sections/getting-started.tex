@@ -1,6 +1,11 @@
-\manualchapter{Start with a four-voice bank}{sec:start}
-Formerly Blocks. Existing patches and presets remain compatible.
+\manualcheck
+  {Monitor WAVE1. Select Sine for the first voice in the context menu.}
+  {Switch to NES Triangle at the same pitch. Listen for the extra harmonics.
+   Switch back to Sine to compare.}
+  {If you hear several pitches, check the output number. WAVE4 includes
+   earlier voices when their jacks are empty.}
 
+\manualchapter{Start with a four-voice bank}{sec:start}
 Facets provides four digital oscillators based on the Mutable Instruments
 Edges algorithms. Each voice selects a tonal or noise waveform and can have
 its own pitch and stepped 8-bit level.
@@ -19,3 +24,5 @@ and listen at output 4 with outputs 1--3 empty to hear the sum.
 For a simple bass, use NES Triangle at a low octave, reduce its level and
 shape it with the Level input. Sample+Hold and LFSR shapes make rhythmic or
 pitched noise as their clock rate changes.
+
+Formerly Blocks. Existing patches and presets remain compatible.
