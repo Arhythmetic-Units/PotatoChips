@@ -22,7 +22,7 @@ def main():
 
     def assets():
         return {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in ROOT.glob('manual/*/img/Panel.png')}
+                for p in ROOT.glob('manual/*/img/Panel*.png')}
 
     before = assets()
     with tempfile.TemporaryDirectory(prefix='potato-native-failure-') as directory:
