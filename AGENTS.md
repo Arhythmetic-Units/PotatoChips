@@ -30,6 +30,10 @@ the relevant sections before changing code or build/publication behavior.
 
 -   Inspect `git status --short` and relevant diffs before editing. Preserve
     existing user work, including changes in files needed for the task.
+-   Direct pushes to `main` are blocked. Before starting a new change, fetch
+    `origin/main` and create a focused branch from it. Use a separate Git
+    worktree if the current checkout has unrelated work. Continue follow-up
+    changes on the same PR branch.
 -   Implement one coherent requested change at a time. Read nearby code
     and tests before choosing an implementation. Avoid unrelated formatting,
     dependency upgrades, or new development infrastructure.
@@ -46,9 +50,11 @@ the relevant sections before changing code or build/publication behavior.
     it, and document the reason. Do not edit generated build products.
 -   Keep source, manifest metadata, resources, presets, patches, and manuals
     aligned when behavior or module interfaces change.
--   Commit only when requested or included in the task. Push, publish, and
-    release only when requested. Keep credentials and private local paths
-    out of tracked files.
+-   After validation, commit the requested changes, push the task branch to
+    `origin`, and open or update a GitHub pull request targeting `main` so CI
+    runs. Verify that checks started. Merge, publish, or release only when
+    explicitly requested. Keep credentials and private local paths out of
+    tracked files.
 
 ## Planning And Completion
 
@@ -69,5 +75,5 @@ dropped work `Status: ABANDONED` before archiving. Do not create duplicate
 completion diaries or attempt counters.
 
 Finish with a concise summary of the changes, validation actually run, and
-unresolved failures or skipped checks. Include the commit and push result
-when those actions were requested.
+unresolved failures or skipped checks. Include the commit, push result,
+pull request link, and current CI status.
