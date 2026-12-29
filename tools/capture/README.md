@@ -12,6 +12,13 @@ Use a prepared Rack 2 checkout/SDK with matching headers, `libRack`, and
 active graphical desktop. The default SDK path is four levels above this
 directory. Override `RACK_DIR=/path/to/Rack-SDK` for another location.
 
+Panel and scope captures disable focus on creation and display before Rack
+opens its window. On macOS they also disable GLFW's Dock icon and menu bar.
+On macOS the standalone renderers suppress the Cocoa `orderFront:` request
+on GLFW's window subclass before Rack creates the OpenGL context. If the
+SDK lacks the expected subclass or inherited method, capture stops before
+creating the window. Linux still hides the window after Rack creates it.
+
 From the repository root:
 
 ```shell
