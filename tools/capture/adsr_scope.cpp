@@ -41,11 +41,10 @@ int main(int argc, char** argv) {
     auto initialize = reinterpret_cast<void (*)(Plugin*)>(dlsym(handle, "init"));
     if (!initialize) return 2;
     initialize(&fundamental);
-    if (!glfwInit()) return 2;
+    if (!initCaptureGraphics()) return 2;
     int result = 0;
     try {
-        context.window = new window::Window;
-        glfwHideWindow(context.window->win);
+        createCaptureWindow(context);
         context.scene = new app::Scene;
         std::ofstream report(std::string(argv[4]) + "/measurements.csv");
         report << "host_hz,sr_slider,keyoff_voltage,first_zero_samples,first_zero_ms,scope_ms_screen\n";
