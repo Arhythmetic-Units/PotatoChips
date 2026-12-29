@@ -210,7 +210,7 @@ struct ContourWidget : ModuleWidget {
     ///
     explicit ContourWidget(Contour *module) {
         setModule(module);
-        static constexpr auto panel = "res/SuperADSR.svg";
+        static constexpr auto panel = "res/Contour.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

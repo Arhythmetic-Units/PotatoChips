@@ -104,9 +104,9 @@ for suffix, background, ink, accent, rule in [
         ('', '#E6E9EE', '#11141C', '#006458', '#536072'),
         ('-dark', '#090A0D', '#FAFAFC', '#70E9BE', '#9199A7')]:
     # Reuse the standard 90% wordmark from the rebranded panel set.
-    panel = Path(f'res/SuperADSR{suffix}.svg').read_text()
+    panel = Path(f'res/Contour{suffix}.svg').read_text()
     footer = panel[panel.index('<g id="ArhythmeticUnits"'):].split('</g>\n</g>\n</g>')[0]
-    for model, width, draw in [('YM2151', 900, voice), ('YM2151Operator', 420, operator)]:
+    for model, width, draw in [('Voice2151', 900, voice), ('Operator2151', 420, operator)]:
         svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="380" '
                f'viewBox="0 0 {width} 380">',
                f'<rect width="{width}" height="380" fill="{background}"/>']

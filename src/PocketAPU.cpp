@@ -435,7 +435,7 @@ struct PocketAPUWidget : ModuleWidget {
     ///
     explicit PocketAPUWidget(PocketAPU *module) {
         setModule(module);
-        static constexpr auto panel = "res/PalletTownWavesSystem.svg";
+        static constexpr auto panel = "res/PocketAPU.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

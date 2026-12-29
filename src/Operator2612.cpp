@@ -372,7 +372,7 @@ struct Operator2612Widget : ModuleWidget {
     ///
     explicit Operator2612Widget(Operator2612 *module) {
         setModule(module);
-        setPanel(createThemedPanel(plugin_instance, "res/MiniBoss.svg"));
+        setPanel(createThemedPanel(plugin_instance, "res/Operator2612.svg"));
         // Panel Screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));

@@ -121,7 +121,7 @@ CATCH_TEST_CASE("Wavetable samples support concurrent engine and editor access")
 CATCH_TEST_CASE("Indexed displays own their frames and reject missing or invalid frames") {
     unsigned index = 0;
     for (unsigned i = 0; i < 100; ++i) {
-        IndexedFrameDisplay display([&] { return index; }, "res/BossFight_algorithms/", 8, {0, 0}, {100, 100});
+        IndexedFrameDisplay display([&] { return index; }, "res/Voice2612_algorithms/", 8, {0, 0}, {100, 100});
         index = 0;
         CATCH_REQUIRE(display.currentFrame() != nullptr);
         index = 7;
@@ -133,8 +133,8 @@ CATCH_TEST_CASE("Indexed displays own their frames and reject missing or invalid
     }
     IndexedFrameDisplay missing({}, "res/not-a-frame/", 1, {0, 0}, {100, 100});
     CATCH_CHECK(missing.currentFrame() == nullptr);
-    IndexedFrameDisplay empty({}, "res/BossFight_algorithms/", 0, {0, 0}, {100, 100});
+    IndexedFrameDisplay empty({}, "res/Voice2612_algorithms/", 0, {0, 0}, {100, 100});
     CATCH_CHECK(empty.currentFrame() == nullptr);
-    IndexedFrameDisplay preview({}, "res/BossFight_algorithms/", 1, {0, 0}, {100, 100});
+    IndexedFrameDisplay preview({}, "res/Voice2612_algorithms/", 1, {0, 0}, {100, 100});
     CATCH_CHECK(preview.currentFrame() != nullptr);
 }

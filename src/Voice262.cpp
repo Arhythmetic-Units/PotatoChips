@@ -6,8 +6,8 @@
 struct Voice262 : YamahaYMF262::Module262<false> {};
 
 struct Voice262Widget : YamahaYMF262::Panel262<Voice262> {
-    explicit Voice262Widget(Voice262* owner) : Panel262(owner, "res/YMF262.svg", 270, 6) {
-        display("res/YMF262_frames/route", Vec(181, 133), Vec(80, 42));
+    explicit Voice262Widget(Voice262* owner) : Panel262(owner, "res/Voice262.svg", 270, 6) {
+        display("res/Voice262_frames/route", Vec(181, 133), Vec(80, 42));
         for (int i = 0; i < 6; ++i) {
             if (i == Voice262::AM_DEPTH || i == Voice262::VIB_DEPTH)
                 toggle(i, 25 + 44 * i, 69);

@@ -352,7 +352,7 @@ struct Octal163Widget : ModuleWidget {
     ///
     explicit Octal163Widget(Octal163 *module) {
         setModule(module);
-        static constexpr auto panel = "res/NameCorpOctalWaveGenerator.svg";
+        static constexpr auto panel = "res/Octal163.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

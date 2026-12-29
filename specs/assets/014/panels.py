@@ -23,7 +23,7 @@ def lettering(x, y, text, size, color):
 
 def draw(single, dark):
     width, left, count = (300, 150, 1) if single else (1170, 270, 6)
-    slug = 'YMF262Operator' if single else 'YMF262'
+    model = 'Operator262' if single else 'Voice262'
     suffix = '-dark' if dark else ''
     bg, card, ink, accent = (('#090A0D', '#15171C', '#F2F2F5', '#70E9BE')
                              if dark else ('#E6E9EE', '#D5DBE2', '#11141C', '#006458'))
@@ -94,9 +94,9 @@ def draw(single, dark):
         caption(x+75, 249, 'CV', 65)
         row(x+29, 285, 46, 'WAVE MULT TL', 17)
         row(x+24, 333, 34, 'AR DR SL RR', 17)
-    logo = Path(f'res/YM2151{suffix}.svg').read_text().split('<g id="ArhythmeticUnits"')[1].split('</g>\n</g>\n</g>')[0]
+    logo = Path(f'res/Voice2151{suffix}.svg').read_text().split('<g id="ArhythmeticUnits"')[1].split('</g>\n</g>\n</g>')[0]
     svg.append('<g id="ArhythmeticUnits"' + logo.rstrip().replace('395.7951', str(width/2-54.2049)) + '\n</g>\n</g>\n</g>')
-    Path(f'res/{slug}{suffix}.svg').write_text('\n'.join(svg) + '\n</svg>\n')
+    Path(f'res/{model}{suffix}.svg').write_text('\n'.join(svg) + '\n</svg>\n')
 
 
 for single in (True, False):
@@ -105,7 +105,8 @@ for single in (True, False):
 
 
 def frame(name, width, height, content):
-    folder = Path('res/YMF262_frames')
+    model = 'Voice262' if name.startswith('route') else 'Operator262'
+    folder = Path(f'res/{model}_frames')
     folder.mkdir(exist_ok=True)
     (folder / f'{name}.svg').write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">\n'

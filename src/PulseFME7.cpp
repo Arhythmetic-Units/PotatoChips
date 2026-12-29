@@ -192,7 +192,7 @@ struct PulseFME7Widget : ModuleWidget {
     ///
     explicit PulseFME7Widget(PulseFME7 *module) {
         setModule(module);
-        static constexpr auto panel = "res/Pulses.svg";
+        static constexpr auto panel = "res/PulseFME7.svg";
         setPanel(createThemedPanel(plugin_instance, panel));
         // panel screws
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, 0)));

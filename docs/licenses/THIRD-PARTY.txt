@@ -193,7 +193,7 @@ revision is unknown. Full GPL text: ../../LICENSE.
 
 Project panels, illustrations, logos, and manual figures
 ------------------------------------------------------
-Files: res/*.svg; res/BossFight_algorithms/*.svg;
+Files: res/*.svg; res/*_algorithms/*.svg; res/*_frames/*.svg;
        manual/*/img/*; manual/PotatoChips-SocialMedia.svg, .png, and .pdf.
 The project's historical LICENSE.md declares its visual designs and
 KautenjaDSP logo/icon copyright 2020-2024 Christian Kauten under
@@ -204,8 +204,8 @@ All of res/ is currently packaged.
 Manual assets are source/publication material, not part of the plugin archive.
 
 Arhythmetic Units runtime footer artwork
-  Files: res/ArhythmeticUnits.svg and inline ArhythmeticUnits groups in the
-  30 registered-model panel SVG variants.
+  Files: manual/ArhythmeticUnits.svg and inline ArhythmeticUnits groups in the
+  36 registered-model panel SVG variants.
   Copyright 2025-2026 Arhythmetic Units. License: CC-BY-NC-ND-4.0.
   Copied from RackNES res/ArhythmeticUnits.svg; its outlines originate in
   Fourier src/rack_extensions/panel_artwork.hpp at revision
@@ -246,20 +246,20 @@ Arhythmetic Units Potato Chips social banner
   Original vector composition created with Codex for Arhythmetic Units on
   2026-10-01, replacing the historical KautenjaDSP banner at the same paths.
   Artwork terms: CC-BY-NC-ND-4.0, following the project visual-asset scope.
-  The logo embeds unchanged outlines from res/ArhythmeticUnits.svg, uniformly
+  The logo embeds unchanged outlines from manual/ArhythmeticUnits.svg, uniformly
   scaled and colored; its attribution and upstream origin are recorded above.
   The potato crisp, chip package, rainbow pins, and trail are new vector art.
   Lettering uses outlined Arial Rounded MT Bold, Arial, and Arial Bold;
   no font files are distributed. SVG is the master; PNG and PDF are exports.
 
 Voice 2612 algorithm display
-  Files: res/BossFight_algorithms/0.svg through 7.svg, inclusive.
+  Files: res/Voice2612_algorithms/0.svg through 7.svg, inclusive.
   All eight original res/2612algorithms files in a36d8867 match res/alg/
   at the TercerBrazo revision above byte for byte. Diego Dorado added
   them in 55cc0d5 (2019-10-21). The Inkscape files lack an explicit
   artist or artwork grant. Christian Kauten replaced all eight exports
   in 126284be, changed color in dfea55da and added feedback in afe6aac6.
-  9f5a0952 corrected 3.svg. b152aa91 moved the set to its current path.
+  9f5a0952 corrected 3.svg. b152aa91 moved the set to res/BossFight_algorithms/.
   The Sketch 58 exports retain an identifier (path4944-9) found in the
   original 0.svg. Neither editor metadata nor that identifier establishes
   independent authorship or the extent of reuse. Confirm the artist and
