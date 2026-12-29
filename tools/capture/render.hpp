@@ -8,6 +8,55 @@
 #include <stdexcept>
 #include <vector>
 
+#ifdef __APPLE__
+#include <objc/runtime.h>
+
+/// Suppress the Cocoa show request without changing NSWindow or Rack itself.
+static void ignoreOrderFront(id, SEL, id) {}
+
+static void keepCaptureWindowHidden() {
+    // Rack creates a hidden window but calls glfwShowWindow before returning.
+    // GLFW sends orderFront: to its own NSWindow subclass. Override only that
+    // inherited method in this standalone renderer, before creating a window.
+    Class window = objc_lookUpClass("GLFWWindow");
+    SEL show = sel_registerName("orderFront:");
+    Method inherited = window ? class_getInstanceMethod(window, show) : nullptr;
+    if (!inherited || !class_addMethod(window, show,
+            reinterpret_cast<IMP>(ignoreOrderFront), method_getTypeEncoding(inherited)))
+        throw std::runtime_error("Cannot suppress GLFW window display with this Rack SDK");
+}
+#endif
+
+/// Keep both renderers in the background during Rack's window setup.
+static bool initCaptureGraphics() {
+#ifdef __APPLE__
+    // Keep the command-line process out of the Dock and menu bar.
+    glfwInitHint(GLFW_COCOA_MENUBAR, GLFW_FALSE);
+#endif
+    if (!glfwInit()) return false;
+    glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+    glfwWindowHint(GLFW_FOCUSED, GLFW_FALSE);
+    glfwWindowHint(GLFW_FOCUS_ON_SHOW, GLFW_FALSE);
+    return true;
+}
+
+/// Verify that Rack left the capture context hidden and unfocused.
+static void createCaptureWindow(Context& context) {
+#ifdef __APPLE__
+    keepCaptureWindowHidden();
+#endif
+    context.window = new window::Window;
+    GLFWwindow* window = context.window->win;
+    const bool focused = glfwGetWindowAttrib(window, GLFW_FOCUSED);
+#ifndef __APPLE__
+    glfwHideWindow(window);
+#endif
+    if (glfwGetWindowAttrib(window, GLFW_VISIBLE))
+        throw std::runtime_error("Capture window became visible");
+    if (focused || glfwGetWindowAttrib(window, GLFW_FOCUS_ON_SHOW))
+        throw std::runtime_error("Capture window must stay in the background");
+}
+
 /// Check component caches and SVG resources, including late child controls.
 static bool ready(Widget* widget, bool nested = false) {
     if (auto svg = dynamic_cast<SvgWidget*>(widget))
