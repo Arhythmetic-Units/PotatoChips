@@ -359,13 +359,13 @@ struct Octal163Widget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        // the fill colors for the wave-table editor lines
-        static constexpr NVGcolor colors[Octal163::NUM_WAVEFORMS] = {
-            {{{1.f, 0.f, 0.f, 1.f}}},  // red
-            {{{0.f, 1.f, 0.f, 1.f}}},  // green
-            {{{0.f, 0.f, 1.f, 1.f}}},  // blue
-            {{{1.f, 1.f, 0.f, 1.f}}},  // yellow
-            {{{1.f, 1.f, 1.f, 1.f}}}   // white
+        // Keep the five traces legible against the same display in both themes.
+        const NVGcolor colors[Octal163::NUM_WAVEFORMS] = {
+            nvgRGB(255, 134, 152),
+            nvgRGB(102, 239, 201),
+            nvgRGB(112, 195, 255),
+            nvgRGB(255, 213, 107),
+            nvgRGB(209, 170, 255)
         };
         /// the default wave-table for each page of the wave-table editor
         static constexpr uint8_t* wavetables[Octal163::NUM_WAVEFORMS] = {
@@ -388,10 +388,11 @@ struct Octal163Widget : ModuleWidget {
                 Vec(10, 26 + 68 * waveform),     // position
                 Vec(135, 60),                    // size
                 colors[waveform],                // line fill color
-                {{{0, 0, 0, 1}}},
-                {{{0, 0, 0, 1}}}
+                nvgRGB(23, 29, 40),             // display
+                nvgRGB(114, 130, 150)           // frame
             );
-            // add the table editor to the module
+            table_editor->trace_width = 1.75f;
+            table_editor->trace_inset = 2.f;
             addChild(table_editor);
         }
         // oscillator select

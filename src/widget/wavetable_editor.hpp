@@ -66,6 +66,10 @@ struct WaveTableEditor : rack::TransparentWidget {
     unsigned length;
     unsigned bit_depth;
     NVGcolor fill, background, border;
+    /// Trace thickness in Rack pixels.
+    float trace_width = 1.f;
+    /// Visual padding for full-scale traces, independent of the edit area.
+    float trace_inset = 0.f;
     rack::Vec dragPosition;
     bool cursorLocked = false;
     std::unique_ptr<WaveTableAction> action;
@@ -174,13 +178,16 @@ struct WaveTableEditor : rack::TransparentWidget {
             if (length && bit_depth) {
                 nvgSave(args.vg);
                 nvgScissor(args.vg, 0, 0, box.size.x, box.size.y);
+                const float offset = std::min(trace_inset, box.size.x / (2.f * length));
                 nvgBeginPath(args.vg);
                 for (unsigned i = 0; i < length; ++i) {
-                    float x = box.size.x * i / length;
-                    float y = box.size.y * (static_cast<float>(bit_depth) - samples[i]) / bit_depth;
+                    const float x = box.size.x * i / length + offset;
+                    const float level = (static_cast<float>(bit_depth) - samples[i]) / bit_depth;
+                    const float y = trace_inset + (box.size.y - 2.f * trace_inset) * level;
                     if (i == 0) nvgMoveTo(args.vg, x, y);
                     else nvgLineTo(args.vg, x, y);
                 }
+                nvgStrokeWidth(args.vg, trace_width);
                 nvgStrokeColor(args.vg, fill);
                 nvgStroke(args.vg);
                 nvgClosePath(args.vg);
