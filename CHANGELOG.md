@@ -1,20 +1,26 @@
 # Change Log
 
-## Unreleased
+## 2.1.1 (2026-12-29)
 
+Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep
+their identifiers. Check Contour timing when reopening a patch, especially
+at higher sample rates. At 48 kHz, attack, decay and sustain now last 1.5
+times as long as before.
+
+### New Yamaha Modules
+
+-   Add Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
+    eight algorithms, independent LFO/noise, native detune and stereo routing.
+-   Add paired native panels, three original presets, a debug patch, manual,
+    pinned ymfm production core and an independent Nuked-OPM test reference.
+-   The historical YM2151 roadmap item below is implemented in current source;
+    it does not indicate that version 1.13.0 shipped.
 -   Add Voice 262 and Operator 262 for Yamaha YMF262 (OPL3) synthesis.
     Voice 262 includes two- and four-operator modes, a five-drum rhythm
     bank and four output buses. Operator 262 accepts audio-rate phase
     modulation. Both support 16 lanes and include three factory presets.
 -   Add Operator 2151, a polyphonic Yamaha OPM operator with audio-rate phase
     modulation, native feedback, three presets and a patching guide.
-
-## 2.1.1 (2026-12-28)
-
-Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep
-their identifiers. Check Contour timing when reopening a patch, especially
-at higher sample rates. At 48 kHz, attack, decay and sustain now last 1.5
-times as long as before.
 
 ### Fixes
 
@@ -34,16 +40,10 @@ times as long as before.
 -   Add a repeatable timing benchmark for all 15 audio modules and regression
     checks for patch loading, sync, bypass, meters and polyphonic transitions.
 
-### New Modules and Other Changes Since 2.0.1
+### Other Changes Since 2.0.1
 
 -   Remove the Contour 2612 and Silicon S-SMP art panels. Rack may report
     them as missing in older patches. Neither panel processed audio or CV.
--   Added Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
-    eight algorithms, independent LFO/noise, native detune and stereo routing.
--   Added paired native panels, three original presets, a debug patch, manual,
-    pinned ymfm production core and an independent Nuked-OPM test reference.
--   The historical YM2151 roadmap item below is implemented in current source;
-    it does not indicate that version 1.13.0 shipped.
 
 -   Read Voice 2612 and Operator 2612 gate/retrigger edges every host sample.
     Restart held notes without a 16-sample release gap, preserving chip
@@ -74,7 +74,7 @@ times as long as before.
     unchanged; see the README naming map.
 -   Follow Rack's native dark-panel preference, including screws, ports and
     browser previews. Require Rack 2.4.0 or newer.
--   Refresh all 15 manuals with linked contents, dark production covers and
+-   Refresh all 18 manuals with linked contents, dark production covers and
     numbered panel guides. Correct sync, bypass and wavetable instructions.
 
 -   Improve module-browser and Library metadata with chip/console search
