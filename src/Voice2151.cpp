@@ -195,29 +195,47 @@ struct Voice2151Widget : ModuleWidget {
         setPanel(createThemedPanel(plugin_instance, "res/YM2151.svg"));
         for (float x : {15.f, 870.f})
             for (float y : {0.f, 365.f}) addChild(createWidget<ThemedScrew>(Vec(x, y)));
-        for (int id = 0; id < Voice2151::OPERATOR; ++id) {
-            float x = 32 + (id % 3) * 55;
-            float y = 65 + (id / 3) * 46;
-            addParam(createParamCentered<RoundSmallBlackKnob>(Vec(x, y), module, id));
+        using V = Voice2151;
+        addParam(createParamCentered<Rogan1PWhite>(Vec(148, 48), module, V::TUNE));
+        const int shared[] = {
+            V::ALGORITHM, V::FEEDBACK, V::LEVEL,
+            V::LFO, V::AMD, V::PMD,
+            V::WAVE, V::AMS, V::PMS,
+            V::NOISE, V::NOISE_RATE, V::ROUTE
+        };
+        for (int i = 0; i < 12; ++i) {
+            const Vec pos(32 + 58 * (i % 3), 100 + 52 * (i / 3));
+            if (shared[i] == V::NOISE)
+                addParam(createParamCentered<CKSS>(pos, module, shared[i]));
+            else if (shared[i] == V::ROUTE)
+                addParam(createParamCentered<CKSSThree>(pos, module, shared[i]));
+            else
+                addParam(createParamCentered<Rogan1PWhite>(pos, module, shared[i]));
         }
-        for (int id = 0; id < Voice2151::OPERATOR_INPUT; ++id) {
-            float x = 24 + (id % 5) * 33;
-            float y = 300 + (id / 5) * 42;
-            addInput(createInputCentered<ThemedPJ301MPort>(Vec(x, y), module, id));
+        for (int id = 0; id < V::OPERATOR_INPUT; ++id) {
+            const Vec pos(17 + 29 * (id % 6), 308 + 42 * (id / 6));
+            addInput(createInputCentered<ThemedPJ301MPort>(pos, module, id));
         }
         for (int op = 0; op < 4; ++op) {
-            float left = 180 + op * 180;
-            for (int field = 0; field < Voice2151::OP_PARAMS; ++field) {
-                float x = left + 32 + (field % 3) * 55;
-                float y = 65 + (field / 3) * 55;
-                addParam(createParamCentered<RoundSmallBlackKnob>(
-                    Vec(x, y), module, Voice2151::OPERATOR + op * Voice2151::OP_PARAMS + field));
+            const float left = 180 + op * 180;
+            const int base = V::OPERATOR + op * V::OP_PARAMS;
+            const int rates[] = {V::AR, V::D1, V::SR, V::RR};
+            const int tuning[] = {V::MUL, V::DT1, V::DT2, V::KS};
+            for (int row = 0; row < 4; ++row) {
+                const float y = 57 + 66 * row;
+                addParam(createParamCentered<Rogan2PWhite>(
+                    Vec(left + 36, y), module, base + rates[row]));
+                addParam(createParamCentered<Rogan2PWhite>(
+                    Vec(left + 144, y), module, base + tuning[row]));
             }
-            for (int field = 0; field < 7; ++field) {
-                float x = left + 24 + (field % 4) * 43;
-                float y = 300 + (field / 4) * 42;
+            addParam(createParamCentered<Rogan2PWhite>(Vec(left + 90, 90), module, base + V::TL));
+            addParam(createParamCentered<Rogan2PWhite>(Vec(left + 90, 156), module, base + V::SL));
+            addParam(createParamCentered<CKSS>(Vec(left + 90, 222), module, base + V::AM));
+            const int inputs[] = {V::AR, V::D1, V::SR, V::RR, V::TL, V::SL, V::MUL};
+            for (int i = 0; i < 7; ++i) {
+                const Vec pos(left + (i < 4 ? 24 : 46) + 44 * (i % 4), 308 + 42 * (i / 4));
                 addInput(createInputCentered<ThemedPJ301MPort>(
-                    Vec(x, y), module, Voice2151::OPERATOR_INPUT + op * 7 + field));
+                    pos, module, V::OPERATOR_INPUT + op * 7 + inputs[i]));
             }
         }
         addChild(new IndexedFrameDisplay(
@@ -226,12 +244,12 @@ struct Voice2151Widget : ModuleWidget {
                                           ->displayAlgorithm.load(std::memory_order_relaxed)
                                     : 0;
             },
-            asset::plugin(plugin_instance, "res/YM2151_algorithms/"), 8, Vec(65, 234),
-            Vec(100, 40)));
+            asset::plugin(plugin_instance, "res/YM2151_algorithms/"), 8, Vec(10, 22),
+            Vec(100, 45)));
         addOutput(
-            createOutputCentered<ThemedPJ301MPort>(Vec(839, 262), module, Voice2151::LEFT_OUTPUT));
+            createOutputCentered<ThemedPJ301MPort>(Vec(133, 350), module, Voice2151::LEFT_OUTPUT));
         addOutput(
-            createOutputCentered<ThemedPJ301MPort>(Vec(875, 262), module, Voice2151::RIGHT_OUTPUT));
+            createOutputCentered<ThemedPJ301MPort>(Vec(162, 350), module, Voice2151::RIGHT_OUTPUT));
     }
 };
 Model* modelVoice2151 = createModel<Voice2151, Voice2151Widget>("YM2151");
