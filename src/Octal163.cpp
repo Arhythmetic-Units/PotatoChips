@@ -359,14 +359,6 @@ struct Octal163Widget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        // Keep the five traces legible against the same display in both themes.
-        const NVGcolor colors[Octal163::NUM_WAVEFORMS] = {
-            nvgRGB(255, 134, 152),
-            nvgRGB(102, 239, 201),
-            nvgRGB(112, 195, 255),
-            nvgRGB(255, 213, 107),
-            nvgRGB(209, 170, 255)
-        };
         /// the default wave-table for each page of the wave-table editor
         static constexpr uint8_t* wavetables[Octal163::NUM_WAVEFORMS] = {
             SINE,
@@ -386,13 +378,8 @@ struct Octal163Widget : ModuleWidget {
                 Octal163::SAMPLES_PER_WAVETABLE,  // wave-table length
                 Octal163::BIT_DEPTH,              // waveform bit depth
                 Vec(10, 26 + 68 * waveform),     // position
-                Vec(135, 60),                    // size
-                colors[waveform],                // line fill color
-                nvgRGB(23, 29, 40),             // display
-                nvgRGB(114, 130, 150)           // frame
+                Vec(135, 60)                     // size
             );
-            table_editor->trace_width = 1.75f;
-            table_editor->trace_inset = 2.f;
             addChild(table_editor);
         }
         // oscillator select
