@@ -46,6 +46,7 @@ extern rack::Model *modelGaussian;
 extern rack::Model *modelVoice2151;
 extern rack::Model *modelVoice262;
 extern rack::Model *modelOperator262;
+extern rack::Model *modelOperator2151;
 
 
 #endif  // PLUGIN_HPP

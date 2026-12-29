@@ -403,8 +403,8 @@ instantiated. See dep/ymfm/provenance.json for both sets of checksums.
 External test only: https://github.com/nukeykt/Nuked-OPL3
 267ec689abd2792469698a85bec1ebb4d57254ce (LGPL-2.1-or-later).
 
-Yamaha OPM engines (spec 011)
-----------------------------
+Yamaha OPM engines (specs 011 and 013)
+--------------------------------------
 Production: dep/ymfm/ymfm_opm.cpp, ymfm_opm.h, ymfm_fm.ipp, ymfm_fm.h, ymfm.h.
 Origin: https://github.com/aaronsgiles/ymfm
 Revision: 81aec25ccbb98f4873a255f7551ac4dadac59b4a.

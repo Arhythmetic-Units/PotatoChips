@@ -1,0 +1,27 @@
+\manualchapter{Patch examples}{sec:patch}
+Open \texttt{patches/debug/YM2151Operator.vcv} from the source repository.
+It uses Potato Chips and VCV Fundamental's Scope, 8vert and Merge.
+Monitor the last operator in one row at a time. The patch leaves your
+audio device selection to you.
+
+\begin{enumerate}
+\item \textbf{Two operators.} In the top row, compare the right operator's
+OUT with PM at zero and at 0.12. Listen to the left OUT separately to
+hear the sine that is driving it.
+\item \textbf{Four operators.} The middle row chains four operators with
+multipliers 4, 3, 2 and 1. Turn down one intermediate PM control at a time
+to trace each contribution. For parallel modulation, mix two independent
+outputs and patch the sum into the final PM jack. Keep the sum within
+the input range.
+\item \textbf{Mixed polyphony.} The bottom row uses 8vert to hold the
+Operator 2612 gate high and to set four pitches through Merge. Its mono
+audio feeds the PM of all four Operator 2151 lanes. Use a polyphonic
+mixer to hear the chord. You can also send Operator 2151 into the 2612 FM
+jack. Start with the receiving amount near zero because the scales differ.
+\end{enumerate}
+
+The widest input sets the number of independent output lanes, from 1 to
+16. A mono cable reaches every lane. A shorter poly cable contributes
+zero on missing lanes. Removing lanes clears their history. For 16 voices,
+set Merge to 16 channels and patch more pitches, or connect a 16-channel
+pitch and gate source. OUT keeps the lanes separate.

@@ -38,7 +38,7 @@ capture, validates the entire requested batch and updates `img/Panel.png` from t
 For an explicit light export, pass `--theme Light` to `export_screenshots.py`.
 `drawings` exports production control bounds through shared TikZ primitives,
 using the reviewed groups in `regions.json`. Select a manual directory name
-with `MODULE`. The [inventory](modules.json) maps all 15 slugs to panel
+with `MODULE`. The [inventory](modules.json) maps all 18 slugs to panel
 files, widths and manual directories. Review any changes to this inventory.
 No sibling checkout is a build dependency.
 
@@ -69,8 +69,11 @@ construction, making full and selected-module captures use the same fixture.
 There are no parameter overrides, synthetic gates, ROMs or sample files.
 Untriggered envelopes and idle effects intentionally remain idle. The
 publication fixture validates visuals. A separate post-capture probe
-compares 16-channel audio on the 2A03, 106, GBS and SuperEcho models against
-untouched twins during repeated theme changes; no device is opened.
+compares 16-channel audio on the 2A03, 106, GBS, SuperEcho and YM2151Operator models against
+untouched twins during repeated theme changes. No device is opened.
+Operator 2151 also loads a factory preset, duplicates the widget, connects
+a 16-channel PM cable, changes themes, disconnects and resets in an
+isolated Rack scene.
 
 Octal 163 and Pocket APU show their five factory waveforms. Voice 2612
 shows the production default algorithm. Contour's former RR labels now read SR (007).
@@ -116,7 +119,7 @@ Do not expect pixel-identical output across different OS/font/graphics builds.
 macOS is verified; Linux's build path is provided but unverified. Windows
 native capture is unsupported. These limits do not affect normal PDF builds.
 
-All 15 live and preview panels use paired native artwork. The renderer
+All 18 live and preview panels use paired native artwork. The renderer
 asserts the selected panel, port and screw SVG pointers, unchanged control
 geometry, module JSON and patch history across each light/dark/light toggle.
 It also verifies immediate construction with dark preference selected.

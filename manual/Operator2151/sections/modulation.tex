@@ -1,0 +1,29 @@
+\manualchapter{Modulation and gates}{sec:modulation}
+\textbf{External PM.} At full positive amount, $+5$\,V advances phase by
+one cycle and $-5$\,V delays it by one. A constant whole cycle sounds the
+same as zero once the converter settles. A changing offset creates new
+frequencies. Negative amount reverses the offset. The input clips at
+$\pm10$\,V before scaling. Zero amount or unplugging clears the PM input
+history. Internal feedback can continue to ring.
+
+\textbf{Internal feedback.} FB uses the last two operator samples before
+Level, at the native 3,579,545/64\,Hz clock. A cable from OUT back to PM
+includes Level, Rack's one-sample cable delay and the converters. Conversion
+takes about 0.46, 0.44 or 0.33\,ms at 44.1, 48 or 96\,kHz. High frequencies
+roll off near 17.64, 19.2 or 20\,kHz respectively. Start with a small amount.
+
+\begin{longtable}{@{}p{.15\textwidth}p{.22\textwidth}p{.54\textwidth}@{}}
+\toprule LFO & Range / default & What changes \\\midrule\endhead
+RATE & 0--255 / 0 & Higher values cycle faster.\\
+WAVE & 0--3 / saw & Saw, square, triangle or noise modulation.\\
+AMD / PMD & 0--127 / 0 & Independent amplitude and pitch depths. PMD works independently of the external PM jack.\\
+AM & Off / on, off & Enable amplitude modulation.\\
+AMS / PMS & 0--3 / 0--7 & Amplitude and pitch sensitivities both default to zero. Raise each along with its depth.\\
+\bottomrule
+\end{longtable}
+
+\textbf{Gate and Retrig.} Both rise at 2\,V and rearm at 0.01\,V. Gate
+low releases. Unplug Gate to sustain. Retrig sends key-off then key-on
+only while held or sustaining. A simultaneous gate edge takes priority.
+Native key events can click. Reset clears phase, envelope, LFO and
+feedback history before the next gate check.

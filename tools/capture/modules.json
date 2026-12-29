@@ -100,5 +100,11 @@
     "manual": "Operator262",
     "width": 300,
     "panel": "YMF262Operator.svg"
+  },
+  {
+    "slug": "YM2151Operator",
+    "manual": "Operator2151",
+    "width": 420,
+    "panel": "YM2151Operator.svg"
   }
 ]

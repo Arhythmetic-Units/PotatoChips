@@ -18,7 +18,8 @@ source reorganization itself to define expected audio. Both original and
 corrected captures were repeatable locally. The SuperSampler and SuperSynth
 metadata blocks were removed on 2026-10-01 with the retired Rack modules; all other
 fixture values are unchanged except the eight SuperEcho FIR snap flags,
-changed from 0 to 1 by spec 006. Audio baselines are untouched.
+changed from 0 to 1 by spec 006. Spec 013 appends the Operator 2151 metadata.
+Audio baselines are untouched.
 
 Metadata must match exactly. Audio permits relative error `1e-5` and absolute
 error `1e-7` for compiler floating-point differences in synthesis and aggregate
@@ -31,7 +32,8 @@ from [legacy-modules.json](legacy-modules.json). The fixture preserves the
 plugin, model, version, parameters and custom data of every registered
 Potato Chips module in the debug patches at `3e28cab1`. It omits layout,
 cables, external plugins and unregistered SCC and TurboGrafx16 models.
-The test checks Rack's handling of reversed parameter ranges.
+The test checks Rack's handling of reversed parameter ranges and restores
+all eight Potato Chips modules in the Operator 2151 example patch.
 
 `test_chip_module` uses deterministic impulses to isolate sample-clock
 quantization, 1/16-channel cadence and independence, reset, normalling and

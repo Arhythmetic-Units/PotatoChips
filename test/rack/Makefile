@@ -26,3 +26,8 @@ ymf262 ymf262-operator:
 	$(MAKE) -C ../.. test-ymf262 RACK_DIR="$(RACK_DIR)"
 benchmark-ymf262:
 	$(MAKE) -C ../.. benchmark-ymf262 RACK_DIR="$(RACK_DIR)"
+.PHONY: ym2151-operator benchmark-ym2151-operator
+ym2151-operator:
+	$(MAKE) -C ../.. test-ym2151-operator RACK_DIR="$(RACK_DIR)"
+benchmark-ym2151-operator:
+	$(MAKE) -C ../.. benchmark-ym2151-operator RACK_DIR="$(RACK_DIR)"

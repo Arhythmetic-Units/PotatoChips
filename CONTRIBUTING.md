@@ -125,8 +125,8 @@ python3 scripts/validate.py dependencies
 Individual aliases omit `.cpp`. `TEST_ARGS` passes Catch2 filters/options.
 `CXX`, `CPPFLAGS`, `CXXFLAGS`, and `LDFLAGS` configure standalone builds;
 Rack's own flags are isolated from them even in mixed invocations.
-`make all test-rack` requires the SDK. Its headless suites cover all 17
-registered models, parameter/default/custom-JSON contracts, Echo and OPL3 presets,
+`make all test-rack` requires the SDK. Its headless suites cover all 18
+registered models, parameter/default/custom-JSON contracts, Echo, Operator 2151 and OPL3 presets,
 legacy module settings, representative audio, common chip
 processing, editor/display ownership, Echo FIR/randomization, and Contour
 clock/gate behavior.
@@ -134,7 +134,7 @@ Fixture provenance and tolerances are documented in `test/rack/fixtures/README.m
 graphical or audible Rack checks.
 
 Run `make benchmark-modules` from the repository root with the same Rack
-SDK to measure all 17 audio modules. Each combination of 1, 4 and 16 channels
+SDK to measure all 18 audio modules. Each combination of 1, 4 and 16 channels
 at 44.1, 48 and 96 kHz warms up for 32 blocks and times 200 blocks of 64
 frames. The harness connects every output, drives the first input with
 0.01 V per channel index, holds named gates at 5 V and feeds named audio
@@ -222,7 +222,7 @@ new content. Keep earlier grants and historical notices intact.
 Edit `manual/<Module>/sections/*.tex`; keep identity, explicit manifest
 version and section order in each `manual.tex`. Shared typography and build
 rules live in `manual/latex/`. See [the manual guide](manual/README.md) for
-prerequisites, the 17-file inventory, source audit and rendered-page review.
+prerequisites, the 18-file inventory, source audit and rendered-page review.
 
 ```shell
 make -C manual
@@ -269,13 +269,13 @@ VCV Library. Work through these checks for an explicitly requested release:
     not verify their contents. Automate this with
     `python3 scripts/validate.py package <archive.vcvplugin>`; it also checks
     every resource/preset and rejects packaged test/dependency code.
-5.  Build and inspect all 17 manuals. The collection writes to
+5.  Build and inspect all 18 manuals. The collection writes to
     `manual/.build/`; preserve the PDF names used by `plugin.json` and README:
     `Facets.pdf`, `Staircase2A03.pdf`, `RampVRC6.pdf`, `PulseFME7.pdf`,
     `TrioAY.pdf`, `Polynomial.pdf`, `Tone76489.pdf`, `Voice2612.pdf`,
     `Operator2612.pdf`, `Octal163.pdf`,
     `PocketAPU.pdf`, `Contour.pdf`, `Echo.pdf`,
-    `Gaussian.pdf`, `Voice2151.pdf`, `Voice262.pdf`, and `Operator262.pdf`. PDF assets are published separately
+    `Gaussian.pdf`, `Voice2151.pdf`, `Operator2151.pdf`, `Voice262.pdf`, and `Operator262.pdf`. PDF assets are published separately
     from plugin packages.
 6.  Publish only when authorized. Confirm uploaded release assets and links;
     a checkout, tag, GitHub release, and PDF upload are different outputs.

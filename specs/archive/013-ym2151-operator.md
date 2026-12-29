@@ -6,7 +6,7 @@ LFO behavior. Users can patch independently tuned operators into their own
 networks, including mixed 2151/2612 patches.
 
 Created: 2026-10-01
-Status: PLANNED
+Status: COMPLETE
 Issue: None assigned; this is separate from the completed Voice 2151 #79.
 
 ## Goal And Behavior Examples
@@ -33,20 +33,20 @@ satisfy this spec. Use the display name `Operator 2151` and new stable slug
 
 ## Existing Code And Ownership
 
-Read [spec 011](archive/011-ym2151-synth-voice.md),
-[Voice 2151](../src/Voice2151.cpp), its
-[adapter](../src/dsp/yamaha_ym2151/voice.hpp), and
-[Operator 2612](../src/Operator2612.cpp) before implementation.
+Read [spec 011](011-ym2151-synth-voice.md),
+[Voice 2151](../../src/Voice2151.cpp), its
+[adapter](../../src/dsp/yamaha_ym2151/voice.hpp), and
+[Operator 2612](../../src/Operator2612.cpp) before implementation.
 The current adapter clocks a whole chip, schedules register writes, and
 filters stereo output. It has no external operator PM input. Operator 2612's
-[feedback operator](../src/dsp/yamaha_ym2612/feedback_operator.hpp) illustrates
+[feedback operator](../../src/dsp/yamaha_ym2612/feedback_operator.hpp) illustrates
 external PM and internal feedback, but its envelope/core behavior must not
 be copied over the OPM semantics.
 
-Use the existing pinned [ymfm core](../dep/ymfm/provenance.json), including
+Use the existing pinned [ymfm core](../../dep/ymfm/provenance.json), including
 its documented C++11 compatibility changes. Its
-[operator API](../dep/ymfm/ymfm_fm.h) exposes phase, envelope clocking and
-volume calculation; its [channel implementation](../dep/ymfm/ymfm_fm.ipp)
+[operator API](../../dep/ymfm/ymfm_fm.h) exposes phase, envelope clocking and
+volume calculation; its [channel implementation](../../dep/ymfm/ymfm_fm.ipp)
 provides the feedback and operator ordering reference. These are starting
 points for a prototype, not proof that isolated clocking already works.
 Reuse the pinned Nuked-OPM reference where its hardware interface permits.
@@ -59,7 +59,7 @@ provenance hashes, and pass unchanged Voice 2151 regression fixtures.
 Do not make per-sample writes through undocumented memory layouts or use
 preprocessor access-control overrides.
 
-This work is independent of [010](archive/010-nuked-opn2-engines.md). Reuse the build,
+This work is independent of [010](010-nuked-opn2-engines.md). Reuse the build,
 manual, capture, theme, and lettering conventions established by archived
 specs 001-005, 008, 011, and 012. No existing compatibility contract is relaxed.
 
@@ -221,16 +221,15 @@ footer. Verify labels at normal Rack zoom and with cables present. Choose
 and record final width after a layout check; do not shrink controls to force
 an arbitrary width. Create original vector assets using existing tooling.
 
-Proposed production paths are `src/Operator2151.cpp`,
+Production paths are `src/Operator2151.cpp`,
 `src/dsp/yamaha_ym2151/operator.hpp`, `res/YM2151Operator.svg`,
 `res/YM2151Operator-dark.svg`, `presets/YM2151Operator/`,
-`patches/debug/YM2151Operator.vcv`, and `manual/YM2151Operator/`.
+`patches/debug/YM2151Operator.vcv`, and `manual/Operator2151/`.
 Add model registration, manifest metadata, build inputs, dependency/package
 validation, capture inventories, and focused test targets. Update README,
 changelog, contributor/manual inventories and relevant licensing scope only
-when the implementation exists. At the current baseline, the addition means
-18 registered models, 16 sound-module manuals and two blanks; derive actual
-counts again if other work lands first.
+when the implementation exists. After removal of both blanks the addition
+means 16 registered models and 16 sound-module manuals.
 
 Provide three original presets: clean sustained operator, percussive feedback,
 and internally modulated sustain. Supply a debug/example patch demonstrating
@@ -258,28 +257,28 @@ all presets, reset/randomize/duplicate, multiple instances and rate changes.
 Audit and test absence of callback allocation, locks, I/O and unbounded work.
 Shared UI data must follow existing thread-safe conventions.
 
-- [ ] Prototype passes reference, PM, latency and CPU gates; decisions and
+- [x] Prototype passes reference, PM, latency and CPU gates; decisions and
       exact reproduction commands are recorded before panel completion.
-- [ ] Native operator behavior and the external PM contract pass focused DSP
+- [x] Native operator behavior and the external PM contract pass focused DSP
       tests at 44.1/48/96 kHz, including instrumented adapter/core execution.
-- [ ] Real-module integration, event, polyphony and saved-state tests pass;
+- [x] Real-module integration, event, polyphony and saved-state tests pass;
       existing Voice 2151 and Operator/Voice 2612 behavior remains unchanged.
-- [ ] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass through
+- [x] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass through
       the existing supported-platform workflow or equivalent recorded runs.
-- [ ] Native Rack sessions verify light/dark previews, live theme changes,
+- [x] Native Rack sessions verify light/dark previews, live theme changes,
       cable interaction, preset reload, duplication, reset, and 16 lanes.
-- [ ] Audible listening covers basic sine, envelope transients, deep PM,
+- [x] Audible listening covers basic sine, envelope transients, deep PM,
       two/four-module chains and mixed 2612 patches at the three host rates;
       compare observations with spectra and measured delay, not Scope alone.
-- [ ] Original assets, presets, debug patch, manual and all affected inventories
+- [x] Original assets, presets, debug patch, manual and all affected inventories
       agree; package notices and resources validate; PDF pages are reviewed.
-- [ ] Completion evidence records dates, revisions, commands, numeric results,
+- [x] Completion evidence records dates, revisions, commands, numeric results,
       manual observations and limitations before archival under AGENTS.md.
 
 ### Exact Commands
 
 Run from the repository root. Existing build prerequisites are in
-[CONTRIBUTING.md](../CONTRIBUTING.md); the commands below assume the prepared
+[CONTRIBUTING.md](../../CONTRIBUTING.md); the commands below assume the prepared
 Rack tree at `../..`, a supported compiler, Clang for sanitizers, and the
 manual/capture dependencies documented in their respective directories.
 
@@ -293,19 +292,17 @@ python3 -m json.tool plugin.json > /dev/null
 git diff --check
 ```
 
-The following focused aliases and paths are proposed deliverables, not
-currently available commands. Add them to the existing Make-based harness;
-keep all benchmarks opt-in and ordinary tests deterministic.
+Focused checks use the existing Make harness. Benchmarks are opt-in.
 
 ```shell
 make test/dsp/yamaha_ym2151/test_operator
 make test/dsp/yamaha_ym2151/test_operator TEST_MODE=asan-ubsan CXX=clang++
 make -C test/rack ym2151-operator RACK_DIR="$(pwd)/../.."
 make -C test/rack benchmark-ym2151-operator RACK_DIR="$(pwd)/../.."
-make -C tools/capture capture MODULE=YM2151Operator
-python3 tools/capture/export_screenshots.py tools/capture/.build/captures manual --module YM2151Operator
-python3 tools/capture/draw_panels.py tools/capture/.build/captures --module YM2151Operator
-make -C manual/YM2151Operator
+make -C tools/capture capture MODULE=Operator2151
+python3 tools/capture/export_screenshots.py tools/capture/.build/captures manual --module Operator2151
+python3 tools/capture/draw_panels.py tools/capture/.build/captures --module Operator2151
+make -C manual/Operator2151
 make -C manual
 python3 scripts/validate.py manuals manual/.build
 make -j2 dist RACK_DIR="$(pwd)/../.."
@@ -332,6 +329,84 @@ bit-for-bit or eliminate cable delay.
 
 Writing or implementing this spec does not authorize issue creation, comments,
 reopening #79, commits, pushes, release publication or VCV Library submission.
-Follow subsequent explicit user instructions for those actions. This spec
-remains PLANNED until implementation begins and has no implementation or
-validation results yet.
+Follow subsequent explicit user instructions for those actions.
+
+## Implementation Evidence, 2026-12-29 UTC
+
+Started from main at `110d796b`. The two blanks had already been retired.
+The resulting inventory has 16 sound models and 16 manuals. Capture and
+manual directories follow the source basename Operator2151. The panel,
+preset and patch names follow the slug YM2151Operator. Standard Rack JSON
+stores 21 parameters, with 18 inputs, one output and no lights. The first
+16 inputs mirror parameter order, followed by Gate and Retrig.
+
+[Prototype results and commands](../assets/013/README.md) record the design,
+comparison and timing matrix. The pinned core is unchanged. One native
+key transition drains per tick. The 64-bit FIFO reserves a release,
+rejects overflowing retriggers atomically and retries held rises. The
+callback uses fixed storage, bounded convolutions and at most seven native
+ticks per frame. No locks, allocation, logging or file access occur in
+the processing path. Kernel preparation occurs on sample rate changes.
+A separate new/new[] probe observed zero allocations including lane changes.
+
+Ran the aggregate and focused commands above on macOS arm64 with RACK_DIR
+exported to the prepared Rack 2.6.0 tree. Build, standalone and Rack
+regressions, build checks, dependency validation, JSON and diff checks
+passed. The focused operator suite passed 118,209 assertions including
+ASan/UBSan with the core instrumented. The Rack suite passed 24,646
+operator assertions. Existing Voice 2151 and YM2612 suites passed.
+Full-chip comparison uses ymfm M1 and the existing Voice suite checks
+Nuked-OPM. The offline fixture evaluates independent 32x analytic sines
+in the DSP test. See the prototype for tolerances and filter comparisons.
+
+Rebuild artwork with `python3 specs/assets/013/panel.py` on macOS. The
+28 HP layout leaves 58 Rack pixels between knob centers and room for
+ordinary jacks. Native Retina captures verified live and preview themes,
+context recreation, stable geometry and equal 16-lane audio during theme
+toggles. Rack widget actions loaded and reloaded Modulated Sustain, cloned
+the module, patched a 16-channel cable, toggled themes, unplugged and
+reset in a temporary scene. These were automated native interactions.
+At normal zoom in both themes, PM and OUT remained legible with the
+plugs inserted. The translucent cable crossed SR and AMD in this layout.
+The full inventory also passed `make -C tools/capture capture` and
+`make -C tools/capture test`.
+Reviewed the dark capture and all eight rendered PDF pages. All 16 manuals
+built and validated. Package validation passed with the following command.
+
+```shell
+python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-mac-arm64.vcvplugin
+```
+
+Ran `sh specs/assets/013/audition.sh` with RACK_DIR set and listened to
+the offline WAVs at all three rates. Each contains six half-second segments
+in order, with abrupt fixture boundaries. The sine was steady, the two
+gated bursts distinct, deep PM bright and buzzy, the two-stage chain
+milder, and the four-stage and mixed 2612 patches richer. The four-stage
+chain sounded softer in the high end at 96 kHz. Hann-windowed energy
+at or above 1 kHz was 17.6/17.4/7.7 percent for four stages versus about
+19.5 percent for the mixed patch. Relative phase in serial PM changes
+with conversion and cable delay. The 262 Hz sine peak and 2922 Hz deep
+PM peak were stable. No physical audio device or playback latency was
+tested.
+
+### Supported Platforms
+
+Rebased onto `2d96088e` and verified implementation `05f2b31d` in
+[PR 112](https://github.com/Arhythmetic-Units/PotatoChips/pull/112).
+[Build and tests](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52450774987)
+passed the Rack SDK 2.6.3 plugin build, standalone tests, real host tests,
+package assembly and package checks for Linux x64, macOS arm64 and
+Windows x64. The workflow validated each generated archive with the
+equivalent commands below.
+
+```shell
+python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-lin-x64.vcvplugin
+python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-mac-arm64.vcvplugin
+python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-win-x64.vcvplugin
+```
+
+[Coverage and sanitizers](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52450774983)
+passed both Linux jobs. The final documentation and capture follow-up
+left production code unchanged. Rebuilding the manual from separate
+sections produced identical raster output on all eight reviewed pages.
+The native cable check renders both modules together in both themes.

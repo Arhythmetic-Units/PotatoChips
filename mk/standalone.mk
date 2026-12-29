@@ -41,7 +41,7 @@ $(TEST_BUILD)/config: FORCE
 -include $(DSP_OBJECTS:.o=.d) $(DSP_CATCH:.o=.d)
 
 # Only the OPM suite links the production core; production remains C++11.
-$(TEST_BUILD)/dsp/yamaha_ym2151/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/ymfm.o
+$(TEST_BUILD)/dsp/yamaha_ym2151/test_operator$(TEST_SUFFIX) $(TEST_BUILD)/dsp/yamaha_ym2151/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/ymfm.o
 $(TEST_BUILD)/ymfm.o: dep/ymfm/ymfm_opm.cpp $(TEST_BUILD)/config
 	@mkdir -p $(@D)
 	$(TEST_CXX) $(TEST_CPPFLAGS) $(TEST_FLAGS) -MMD -MP -c -o $@ $<

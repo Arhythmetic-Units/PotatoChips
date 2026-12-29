@@ -92,7 +92,8 @@ separately or incorporating it into another product's interface.
 
 You may use and modify our original factory presets and example patches
 in your own music, including commercial performances and recordings.
-This includes the three original Voice 2151 presets in `presets/YM2151/`
+This includes the original presets in `presets/YM2151/` and
+`presets/YM2151Operator/`, the Operator 2151 debug patch,
 and our original settings in example patches from earlier releases.
 
 Echo's `Default.vcvm` matches the project's own filter initialization.
@@ -157,7 +158,7 @@ above and the existing Arhythmetic Units mark.
 
 ## YM2151 Dependencies
 
-Voice 2151 links the pinned ymfm OPM core under its
+Voice 2151 and Operator 2151 link the pinned ymfm OPM core under its
 [BSD 3-Clause license](docs/licenses/BSD-3-Clause-ymfm.txt). The independently
 pinned Nuked-OPM core is a test reference only, under
 [LGPL-2.1-or-later](docs/licenses/LGPL-2.1-Nuked-OPM.txt). Exact revisions,

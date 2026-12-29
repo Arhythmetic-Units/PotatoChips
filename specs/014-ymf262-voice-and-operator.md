@@ -35,7 +35,7 @@ against register behavior rather than transferring OPM/OPN algorithms.
 Locally, [Voice 2151](../src/Voice2151.cpp) and its
 [adapter](../src/dsp/yamaha_ym2151/voice.hpp) establish native clocking and
 per-lane integration; [Operator 2612](../src/Operator2612.cpp) establishes the
-existing modular use case. [013](013-ym2151-operator.md) defines the proposed
+existing modular use case. [013](archive/013-ym2151-operator.md) defines the proposed
 external PM convention and chain measurements. This spec owns both OPL3
 modules, their DSP, presentation, tests and documentation.
 
@@ -93,7 +93,7 @@ be implemented as pitch CV, a generic sine oscillator, or silent extra
 operators whose envelopes change the result.
 
 Use the external PM voltage, polarity, finite-input, phase-wrap, gate and
-chain contract in [013](013-ym2151-operator.md#external-pm): at amount +1,
+chain contract in [013](archive/013-ym2151-operator.md#external-pm): at amount +1,
 +5 V is +1 cycle, amount is -1 to +1/default 0, input clamps to +/-10 V,
 and non-finite input contributes zero. Evaluate every host sample, convert
 to native evaluation time, and combine with native feedback without sending

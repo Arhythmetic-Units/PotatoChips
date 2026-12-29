@@ -240,6 +240,19 @@
         "Oscillator",
         "Polyphonic"
       ]
+    },
+    {
+      "slug": "YM2151Operator",
+      "name": "Operator 2151",
+      "description": "Single Yamaha YM2151 OPM operator with audio-rate phase modulation, native feedback, envelope and LFO.",
+      "keywords": "Yamaha YM2151 OPM FM PM phase modulation operator arcade",
+      "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2151.pdf",
+      "tags": [
+        "Digital",
+        "Oscillator",
+        "Polyphonic",
+        "Synth voice"
+      ]
     }
   ]
 }

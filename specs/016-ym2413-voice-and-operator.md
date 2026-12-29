@@ -34,7 +34,7 @@ Pin all implementation/reference revisions before generating fixtures.
 
 Read [Voice 2151](../src/Voice2151.cpp), the existing
 [Operator 2612](../src/Operator2612.cpp), and
-[013](013-ym2151-operator.md). Reuse integration and modular conventions,
+[013](archive/013-ym2151-operator.md). Reuse integration and modular conventions,
 not their chip-specific envelopes, multiplier tables or feedback timing.
 This spec owns both OPLL modules and their tests/assets. Coordinate the
 shared OPL-family import with [014](014-ymf262-voice-and-operator.md) so it
@@ -112,7 +112,7 @@ operator's native output rather than passing it through a second audible
 operator. Preserve OPLL envelope depress/retrigger timing and quantization.
 Zero-feedback Modulator and Carrier need not have identical envelope behavior.
 
-Use [013's PM convention](013-ym2151-operator.md#external-pm): amount
+Use [013's PM convention](archive/013-ym2151-operator.md#external-pm): amount
 -1 to +1/default 0, +5 V gives +1 phase cycle at amount +1, external voltage
 clamps to +/-10 V and non-finite samples contribute zero. Evaluate each host
 frame and convert to native evaluation time; combine with native feedback

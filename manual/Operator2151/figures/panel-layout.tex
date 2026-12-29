@@ -1,0 +1,106 @@
+% Production widget geometry; regenerate with tools/capture/draw_panels.py.
+% See LICENSING.md for visual-asset terms.
+\begingroup
+\pgfmathsetlengthmacro{\panelunit}{min(\textwidth/490,.60*\textheight/420)}
+\begin{tikzpicture}[x=\panelunit,y=-\panelunit]
+\draw[fill=white,draw=manualMuted,line width=.6pt] (0,0) rectangle (420,380);
+\node[font=\sffamily\bfseries\scriptsize,text=manualInk] at (210.0,10) {\MakeUppercase{\manualname}};
+\panelregion{1}{5}{31}{410}{101}
+\panelregion{2}{5}{141}{410}{101}
+\panelregion{3}{5}{251}{410}{51}
+\panelregion{4}{5}{303}{410}{50}
+% knob 0: Tune
+\panelknob{24.6621}{54.6621}{22.6758}{22.6758}
+% input 0: Pitch (1 V/oct)
+\panelinput{24.1500}{98.1500}{23.7000}{23.7000}
+% knob 2: Multiplier (0 = half speed)
+\panelknob{82.6621}{54.6621}{22.6758}{22.6758}
+% input 2: Multiplier (0 = half speed)
+\panelinput{82.1500}{98.1500}{23.7000}{23.7000}
+% knob 3: Fine detune
+\panelknob{140.6621}{54.6621}{22.6758}{22.6758}
+% input 3: Fine detune
+\panelinput{140.1500}{98.1500}{23.7000}{23.7000}
+% knob 4: Coarse detune
+\panelknob{198.6621}{54.6621}{22.6758}{22.6758}
+% input 4: Coarse detune
+\panelinput{198.1500}{98.1500}{23.7000}{23.7000}
+% knob 5: Internal feedback
+\panelknob{256.6621}{54.6621}{22.6758}{22.6758}
+% input 5: Internal feedback
+\panelinput{256.1500}{98.1500}{23.7000}{23.7000}
+% knob 1: PM phase modulation amount
+\panelknob{314.6621}{54.6621}{22.6758}{22.6758}
+% input 1: PM phase modulation (5 V/cycle)
+\panelinput{314.1500}{98.1500}{23.7000}{23.7000}
+% knob 15: Output level
+\panelknob{372.6621}{54.6621}{22.6758}{22.6758}
+% input 15: Output level
+\panelinput{372.1500}{98.1500}{23.7000}{23.7000}
+% knob 6: Attack rate
+\panelknob{24.6621}{164.6621}{22.6758}{22.6758}
+% input 6: Attack rate
+\panelinput{24.1500}{208.1500}{23.7000}{23.7000}
+% knob 7: Total level attenuation (higher is quieter)
+\panelknob{82.6621}{164.6621}{22.6758}{22.6758}
+% input 7: Total level attenuation (higher is quieter)
+\panelinput{82.1500}{208.1500}{23.7000}{23.7000}
+% knob 8: Decay rate
+\panelknob{140.6621}{164.6621}{22.6758}{22.6758}
+% input 8: Decay rate
+\panelinput{140.1500}{208.1500}{23.7000}{23.7000}
+% knob 9: Sustain level attenuation (higher is quieter)
+\panelknob{198.6621}{164.6621}{22.6758}{22.6758}
+% input 9: Sustain level attenuation (higher is quieter)
+\panelinput{198.1500}{208.1500}{23.7000}{23.7000}
+% knob 10: Sustain rate
+\panelknob{256.6621}{164.6621}{22.6758}{22.6758}
+% input 10: Sustain rate
+\panelinput{256.1500}{208.1500}{23.7000}{23.7000}
+% knob 11: Release rate
+\panelknob{314.6621}{164.6621}{22.6758}{22.6758}
+% input 11: Release rate
+\panelinput{314.1500}{208.1500}{23.7000}{23.7000}
+% knob 16: Key rate scaling
+\panelknob{372.6621}{164.6621}{22.6758}{22.6758}
+% knob 12: LFO rate
+\panelknob{24.6621}{274.6621}{22.6758}{22.6758}
+% input 12: LFO rate
+\panelinput{24.1500}{318.1500}{23.7000}{23.7000}
+% knob 13: LFO AM depth
+\panelknob{82.6621}{274.6621}{22.6758}{22.6758}
+% input 13: LFO AM depth
+\panelinput{82.1500}{318.1500}{23.7000}{23.7000}
+% knob 14: LFO PM depth
+\panelknob{140.6621}{274.6621}{22.6758}{22.6758}
+% input 14: LFO PM depth
+\panelinput{140.1500}{318.1500}{23.7000}{23.7000}
+% knob 17: LFO waveform
+\panelknob{198.6621}{274.6621}{22.6758}{22.6758}
+% knob 20: AM enable
+\panelknob{256.6621}{274.6621}{22.6758}{22.6758}
+% knob 18: AM sensitivity
+\panelknob{314.6621}{274.6621}{22.6758}{22.6758}
+% knob 19: PM sensitivity
+\panelknob{372.6621}{274.6621}{22.6758}{22.6758}
+% input 16: Gate
+\panelinput{227.1500}{318.1500}{23.7000}{23.7000}
+% input 17: Retrigger
+\panelinput{285.1500}{318.1500}{23.7000}{23.7000}
+% output 0: Audio
+\paneloutput{372.1500}{318.1500}{23.7000}{23.7000}
+\panelmarker{1}{-17}{80}
+\panelmarker{2}{-17}{190}
+\panelmarker{3}{-17}{276}
+\panelmarker{4}{-17}{330}
+\end{tikzpicture}
+\endgroup
+\par\smallskip
+\begin{minipage}{.95\textwidth}\small
+\begin{tabularx}{\textwidth}{@{}rX@{}}
+\panelkey{1}{Pitch, multiplier, detune, feedback, external PM and output level}
+\panelkey{2}{Envelope rates, attenuation and key scaling}
+\panelkey{3}{LFO rate, depth, waveform, AM enable and sensitivities}
+\panelkey{4}{LFO CV, Gate, Retrigger and audio output}
+\end{tabularx}
+\end{minipage}

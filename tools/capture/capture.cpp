@@ -5,6 +5,7 @@
 
 #include "../../src/plugin.hpp"
 #include "render.hpp"
+#include <patch.hpp>
 #include <fstream>
 #include <iostream>
 #include <memory>
@@ -78,6 +79,7 @@ static void geometry(Widget* widget, Vec offset, json_t* controls) {
 }
 
 #include "inspect_super_echo.hpp"
+#include "inspect_operator2151.hpp"
 
 /// Construct, process and remove real modules without starting the engine thread.
 int main(int argc, char** argv) {
@@ -128,7 +130,7 @@ int main(int argc, char** argv) {
                 auto module = preview ? nullptr : model->createModule();
                 std::unique_ptr<Module> reference;
                 if (!preview && (slug == "2A03" || slug == "106"
-                    || slug == "GBS" || slug == "SuperEcho")) {
+                    || slug == "GBS" || slug == "SuperEcho" || slug == "YM2151Operator")) {
                     random::local().seed(0x504f5441544fULL, 0x4348495053ULL);
                     reference.reset(model->createModule());
                 }
@@ -239,6 +241,15 @@ int main(int argc, char** argv) {
                     json_object_set_new(report, "polyphonic_audio_equal_after_toggles", json_true());
                     context.engine->removeModule(reference.get());
                 }
+                if (!preview && slug == "YM2151Operator") {
+                    // The temporary capture user directory owns all patch storage.
+                    settings::safeMode = true;
+                    settings::threadCount = 1;
+                    context.patch = new patch::Manager;
+                    inspectOperator2151(widget.release(), argv[2],
+                                        std::string(argv[3]) + "/Operator2151-Cable");
+                    json_object_set_new(report, "operator_interactions_verified", json_true());
+                }
                 if (slug == "SuperEcho") {
                     inspectEcho(widget.get(), std::string(argv[3]) + "/SuperEcho-Probe");
                     json_object_set_new(report, "echo_interactions_verified", json_true());
@@ -256,6 +267,8 @@ int main(int argc, char** argv) {
         std::cerr << error.what() << '\n';
         result = 3;
     }
+    delete context.patch;
+    context.patch = nullptr;
     delete context.scene;
     context.scene = nullptr;
     delete context.window;

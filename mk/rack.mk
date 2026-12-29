@@ -63,3 +63,9 @@ test-ymf262: $(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX)
 benchmark-ymf262: $(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< '[benchmark]'
 $(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX): .build/plugin/dep/ymfm/ymfm_opl.cpp.o
+.PHONY: test-ym2151-operator benchmark-ym2151-operator
+test-ym2151-operator: $(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX)
+	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< $(TEST_ARGS)
+benchmark-ym2151-operator: $(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX)
+	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< '[benchmark]'
+$(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX): .build/plugin/dep/ymfm/ymfm_opm.cpp.o

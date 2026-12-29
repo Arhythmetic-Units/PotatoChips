@@ -1,0 +1,26 @@
+\manualchapter{Control reference}{sec:controls}
+Each CV jack adds to the knob directly above it. For these jacks,
+$+10$\,V adds the full range and negative voltage subtracts. Values clamp
+before rounding to the nearest integer, with halves rounding up. Level
+stays continuous. V/OCT and PM have separate scales. The operator reads
+controls every 16 samples and reads PM amount, PM, Gate and Retrig every
+sample.
+
+\begin{longtable}{@{}p{.15\textwidth}p{.22\textwidth}p{.54\textwidth}@{}}
+\toprule Knob & Range / default & What changes \\\midrule\endhead
+TUNE & $-4$ to $+4$ oct / 0 & V/OCT adds one octave per volt. Zero volts is C4.
+Pitch rounds to 1/64 semitone from C\#0 through one step below C\#8 before detune and multiplication.\\
+MUL & 0--15 / 1 & 0 gives half speed. Other values multiply pitch by 1 through 15.\\
+DT1 & 0--7 / 0 & Key-dependent fine steps in order 0, $+1,+2,+3$, 0, $-1,-2,-3$.\\
+DT2 & 0--3 / 0 & Coarse detune of 0, 600, 781 or 950 cents.\\
+FB & 0--7 / 0 & Native feedback. High values can sound noisy.\\
+PM & $-1$ to $+1$ / 0 & Signed external phase modulation. See the next page.\\
+LEVEL & 0--1 / 1 & Gain after feedback. OUT is nominally $\pm5$\,V at full level and limited to $\pm10$\,V.\\
+AR & 0--31 / 31 & Higher rates attack faster. Zero cannot start from silence.\\
+TL & 0--127 / 0 & Total attenuation in 0.75\,dB steps. Higher is quieter.\\
+DR / SR & 0--31 / 0 & Decay toward SL, then further decay. Zero holds that stage.\\
+SL & 0--15 / 0 & Sustain attenuation. Higher is quieter.\\
+RR & 0--15 / 15 & Release rate. Zero gives the slowest release.\\
+KS & 0--3 / 0 & Higher settings speed up envelopes on high notes.\\
+\bottomrule
+\end{longtable}

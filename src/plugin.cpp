@@ -41,4 +41,5 @@ void init(Plugin* instance) {
     instance->addModel(modelVoice2151);
     instance->addModel(modelVoice262);
     instance->addModel(modelOperator262);
+    instance->addModel(modelOperator2151);
 }

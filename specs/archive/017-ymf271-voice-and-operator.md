@@ -45,7 +45,7 @@ available OPX backend simply because the project already uses ymfm for OPM.
 This spec owns both OPX modules, sample handling, prototype research,
 reference fixtures and all presentation/integration work. Read
 [Voice 2151](../../src/Voice2151.cpp),
-[013](../013-ym2151-operator.md),
+[013](013-ym2151-operator.md),
 [CONTRIBUTING.md](../../CONTRIBUTING.md#correctness-and-real-time-behavior), and
 [LICENSING.md](../../LICENSING.md) before implementing.
 
@@ -131,7 +131,7 @@ PCM oscillator selection once the research gate establishes their semantics.
 One polyphonic Audio output taps the slot before group output routing and
 post-gain. Native envelope/LFO/phase evaluation order remains intact.
 
-Provide external PM using [013's convention](../013-ym2151-operator.md#external-pm):
+Provide external PM using [013's convention](013-ym2151-operator.md#external-pm):
 amount -1 to +1/default 0, +5 V = +1 phase cycle at amount +1, input clamped
 to +/-10 V, non-finite input treated as zero, and evaluation every host frame
 with conversion to native time. Define signed wrapping and scaling before
