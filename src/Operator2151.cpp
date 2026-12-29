@@ -145,21 +145,30 @@ struct Operator2151Widget : ModuleWidget {
         setPanel(createThemedPanel(plugin_instance, "res/YM2151Operator.svg"));
         for (float x : {15.f, 390.f})
             for (float y : {0.f, 365.f}) addChild(createWidget<ThemedScrew>(Vec(x, y)));
+        const int envelope[] = {O::AR, O::TL, O::DR, O::SL, O::SR, O::RR};
+        for (int i = 0; i < 6; ++i) {
+            const float x = 36 + 58 * i;
+            addParam(createParamCentered<VCVSlider>(Vec(x, 73), module, envelope[i]));
+            addInput(createInputCentered<ThemedPJ301MPort>(Vec(x, 136), module, envelope[i]));
+        }
+        addParam(createParamCentered<Rogan2PWhite>(Vec(384, 73), module, O::KS));
         const int ids[] = {
             O::TUNE, O::MUL, O::DT1, O::DT2, O::FEEDBACK, O::PM, O::LEVEL,
-            O::AR, O::TL, O::DR, O::SL, O::SR, O::RR, O::KS,
             O::LFO, O::AMD, O::PMD, O::WAVE, O::AM, O::AMS, O::PMS
         };
-        for (int i = 0; i < O::NUM_PARAMS; ++i) {
-            const float x = 36 + 58 * (i % 7);
-            const float y = 66 + 110 * (i / 7);
-            addParam(createParamCentered<RoundSmallBlackKnob>(Vec(x, y), module, ids[i]));
+        for (int i = 0; i < 14; ++i) {
+            const Vec pos(36 + 58 * (i % 7), 193 + 100 * (i / 7));
+            if (ids[i] == O::AM)
+                addParam(createParamCentered<CKSS>(pos, module, ids[i]));
+            else
+                addParam(createParamCentered<Rogan2PWhite>(pos, module, ids[i]));
             if (ids[i] <= O::LEVEL)
-                addInput(createInputCentered<ThemedPJ301MPort>(Vec(x, y + 44), module, ids[i]));
+                addInput(createInputCentered<ThemedPJ301MPort>(
+                    pos.plus(Vec(0, 49)), module, ids[i]));
         }
-        addInput(createInputCentered<ThemedPJ301MPort>(Vec(239, 330), module, O::GATE_INPUT));
-        addInput(createInputCentered<ThemedPJ301MPort>(Vec(297, 330), module, O::RETRIG_INPUT));
-        addOutput(createOutputCentered<ThemedPJ301MPort>(Vec(384, 330), module, O::AUDIO));
+        addInput(createInputCentered<ThemedPJ301MPort>(Vec(239, 342), module, O::GATE_INPUT));
+        addInput(createInputCentered<ThemedPJ301MPort>(Vec(297, 342), module, O::RETRIG_INPUT));
+        addOutput(createOutputCentered<ThemedPJ301MPort>(Vec(384, 342), module, O::AUDIO));
     }
 };
 Model* modelOperator2151 = createModel<Operator2151, Operator2151Widget>("YM2151Operator");

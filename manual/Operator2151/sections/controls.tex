@@ -1,5 +1,5 @@
 \manualchapter{Control reference}{sec:controls}
-Each CV jack adds to the knob directly above it. For these jacks,
+Each CV jack adds to the slider or knob directly above it. For these jacks,
 $+10$\,V adds the full range and negative voltage subtracts. Values clamp
 before rounding to the nearest integer, with halves rounding up. Level
 stays continuous. V/OCT and PM have separate scales. The operator reads
@@ -7,7 +7,7 @@ controls every 16 samples and reads PM amount, PM, Gate and Retrig every
 sample.
 
 \begin{longtable}{@{}p{.15\textwidth}p{.22\textwidth}p{.54\textwidth}@{}}
-\toprule Knob & Range / default & What changes \\\midrule\endhead
+\toprule Control & Range / default & What changes \\\midrule\endhead
 TUNE & $-4$ to $+4$ oct / 0 & V/OCT adds one octave per volt. Zero volts is C4.
 Pitch rounds to 1/64 semitone from C\#0 through one step below C\#8 before detune and multiplication.\\
 MUL & 0--15 / 1 & 0 gives half speed. Other values multiply pitch by 1 through 15.\\

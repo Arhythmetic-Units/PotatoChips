@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 labels=['VOICE 2151','YAMAHA OPM','VOICE','OPERATOR 1','OPERATOR 2','OPERATOR 3','OPERATOR 4',
@@ -16,26 +17,9 @@ letters=json.loads((HERE/'lettering-outlines.json').read_text())['modules']
 def text(s,x,y,size,color):
     o=letters[s]['title']; scale=size/100
     return f'<path fill="{color}" transform="translate({x-o["width"]*scale/2:.3f},{y-o["height"]*scale:.3f}) scale({scale})" d="{o["d"]}"/>'
-for dark in [False,True]:
-    bg,ink,accent,group=('#111e28','#e8eef0','#63ddcd','#203640') if dark else ('#eee9df','#172e38','#08766d','#d9e4df')
-    svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">',f'<rect width="900" height="380" fill="{bg}"/>']
-    for col in range(5):
-        left=col*180
-        svg.append(f'<rect x="{left+5}" y="32" width="170" height="325" rx="5" fill="{group}"/>')
-        svg.append(text('VOICE' if col==0 else f'OPERATOR {col}',left+90,43,11,accent))
-    svg += [text('VOICE 2151',450,23,23,ink),text('YAMAHA OPM',95,22,10,accent),text('ARHYTHMETIC UNITS',450,374,10,ink)]
-    for i,s in enumerate(['TUNE','ALG','FB','LEVEL','LFO','AMD','PMD','AMS','PMS','WAVE','NOISE','RATE','ROUTE']):
-        svg.append(text(s,32+i%3*55,89+i//3*46,9,ink))
-    for i,s in enumerate(['V/OCT','GATE','TRIG','ALG','FB','LFO','AMD','PMD','RATE','LEVEL']):
-        svg.append(text(s,24+i%5*33,283+i//5*42,7.5,ink))
-    for op in range(4):
-        left=180+op*180
-        for i,s in enumerate(['AR','D1','SR','SL','RR','VOL','MUL','KS','DT1','DT2','AM']):
-            svg.append(text(s,left+32+i%3*55,89+i//3*55,10,ink))
-        for i,s in enumerate(['AR','D1','SR','SL','RR','VOL','MUL']):
-            svg.append(text(s,left+24+i%4*43,283+i//4*42,9,ink))
-    svg += [text('L',839,247,9,ink),text('R',875,247,9,ink),'</svg>']
-    (ROOT/'res'/('YM2151-dark.svg' if dark else 'YM2151.svg')).write_text('\n'.join(svg)+'\n')
+# Voice and Operator share lettering, colors and footer placement.
+subprocess.run([sys.executable, ROOT / 'specs/assets/013/panel.py'], cwd=ROOT, check=True)
+
 # Original algorithm graphs in natural operator order. Output carriers are explicit.
 links=[[(1,2),(2,3),(3,4)],[(1,3),(2,3),(3,4)],[(2,3),(1,4),(3,4)],[(1,2),(2,4),(3,4)],[(1,2),(3,4)],[(1,2),(1,3),(1,4)],[(1,2)],[]]
 carriers=[[4],[4],[4],[4],[2,4],[2,3,4],[2,3,4],[1,2,3,4]]
