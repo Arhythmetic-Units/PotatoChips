@@ -1,12 +1,13 @@
 {
   "slug": "KautenjaDSP-PotatoChips",
+  "version": "2.1.1",
+  "minRackVersion": "2.4.0",
+  "license": "GPL-3.0-or-later",
   "name": "Potato Chips",
   "brand": "ArhythmeticUnits",
-  "version": "2.1.1",
-  "license": "GPL-3.0-or-later",
-  "description": "Polyphonic chiptune oscillators, FM synth voices, editable wavetables, envelopes, and effects inspired by classic sound chips.",
+  "description": "Polyphonic chiptune oscillators, FM synth voices, editable wavetables, envelopes, and effects inspired by classic sound chips",
   "author": "Christian Kauten",
-  "authorEmail": "KautenjaDSP@gmail.com",
+  "authorEmail": "arhythmetic.units@gmail.com",
   "authorUrl": "https://github.com/Kautenja",
   "pluginUrl": "https://github.com/Arhythmetic-Units/PotatoChips",
   "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/tree/main#modules",
@@ -214,6 +215,5 @@
         "Synth voice"
       ]
     }
-  ],
-  "minRackVersion": "2.4.0"
+  ]
 }
