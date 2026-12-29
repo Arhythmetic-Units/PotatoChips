@@ -73,7 +73,7 @@ native panel captures with [005](005-production-panel-captures-and-figures.md),
 and global themes with [008](008-native-light-and-dark-themes.md).
 
 This spec explicitly adds a new chip/module beyond the modernization plan.
-It does not depend on [010](../010-nuked-opn2-engines.md)'s selectable YM2612
+It does not depend on [010](010-nuked-opn2-engines.md)'s selectable YM2612
 engines, nor own [009](009-ym2612-ssg-retriggering.md)'s trigger fix. Reuse
 proven harnesses and event conventions where useful without coupling the
 cores or changing Boss Fight/Mini Boss behavior.
@@ -357,7 +357,7 @@ The historical 19-entry planning count is superseded.
 
 The complete ranges, defaults, units, quantization, +8 V full-range additive
 CV scale and normalled behavior are in the new
-[control reference](../../manual/YM2151/sections/controls.tex). Frozen IDs:
+[control reference](../../manual/Voice2151/sections/controls.tex). Frozen IDs:
 
 | IDs | Meaning |
 | --- | --- |

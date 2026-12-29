@@ -59,7 +59,7 @@ provenance hashes, and pass unchanged Voice 2151 regression fixtures.
 Do not make per-sample writes through undocumented memory layouts or use
 preprocessor access-control overrides.
 
-This work is independent of [010](../010-nuked-opn2-engines.md). Reuse the build,
+This work is independent of [010](010-nuked-opn2-engines.md). Reuse the build,
 manual, capture, theme, and lettering conventions established by archived
 specs 001-005, 008, 011, and 012. No existing compatibility contract is relaxed.
 

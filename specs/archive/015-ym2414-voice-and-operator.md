@@ -5,9 +5,12 @@ chip's waveform, frequency and envelope behavior while exposing external
 phase modulation only in the modular operator.
 
 Created: 2026-10-01
-Status: PLANNED
+Status: ABANDONED
 Planning baseline: `8d5264ea`.
 Issue: None assigned.
+
+Archived on 2026-12-29 (UTC) by maintainer decision. The proposal below
+is retained for historical reference.
 
 ## Goal And Behavior Examples
 
@@ -37,10 +40,10 @@ as a guess. Fixed-frequency code exists despite stale introductory comments
 saying otherwise. Inspect executable paths and verify them experimentally;
 listing YM2414 as supported is not proof of a complete faithful backend.
 
-Read [Voice 2151](../src/Voice2151.cpp), its
-[adapter](../src/dsp/yamaha_ym2151/voice.hpp),
-[013](archive/013-ym2151-operator.md), and the
-[existing ymfm provenance](../dep/ymfm/provenance.json). This spec owns both
+Read [Voice 2151](../../src/Voice2151.cpp), its
+[adapter](../../src/dsp/yamaha_ym2151/voice.hpp),
+[013](013-ym2151-operator.md), and the
+[existing ymfm provenance](../../dep/ymfm/provenance.json). This spec owns both
 OPZ modules and their artifacts. Reuse the existing clock/queue/testing
 patterns where appropriate; OPM register layout and pitch mapping are not
 proof of OPZ behavior.
@@ -98,7 +101,7 @@ native envelope/key scaling and verified OPZ LFO controls. The sole Audio
 output is mono per polyphonic lane. This is an extraction of the chip's
 operator math and clocks, not a generic FM oscillator with an OPZ label.
 
-Use [013's external PM contract](archive/013-ym2151-operator.md#external-pm):
+Use [013's external PM contract](013-ym2151-operator.md#external-pm):
 amount -1 to +1/default 0; at +1, +5 V is +1 phase cycle; input clamps to
 +/-10 V and non-finite input contributes zero. Evaluate every host frame,
 convert onto the native timeline, wrap with defined signed arithmetic, and
@@ -226,7 +229,7 @@ provide synchronized UI/engine handoffs. Add registrations, manifest entries,
 README/changelog and model/test/manual/capture/package inventories together
 when implemented; preserve existing slugs and formats.
 
-Run from the repository root with [CONTRIBUTING.md](../CONTRIBUTING.md)'s
+Run from the repository root with [CONTRIBUTING.md](../../CONTRIBUTING.md)'s
 prerequisites, Rack at `../..`, Clang for instrumentation, and the documented
 manual/capture tools. Existing aggregate commands:
 
@@ -271,13 +274,10 @@ adaptation; external PM is a separate extension with measured cable delay.
 
 Research and repository review occurred on 2026-10-01. No OPZ prototype,
 reference render, build, performance measurement or listening test has run.
-This remains PLANNED. The current user request authorizes committing and
-pushing the spec, not implementing modules, messaging issues or releasing.
 
 Planning-document checks on 2026-10-01: relative links/anchors, shell-block
 syntax, unique spec numbers, planned-status metadata and whitespace passed.
-Implementation commands above are future acceptance work, not results from
-this documentation change.
+The proposed implementation checks were never run.
 
 [tx81z]: https://usa.yamaha.com/files/download/other_assets/9/316769/TX81ZE.pdf
 [opz-header]: https://github.com/aaronsgiles/ymfm/blob/main/src/ymfm_opz.h
