@@ -103,11 +103,9 @@ For example, voice columns and polyphonic cable channels are different;
 mono CV repeats only where the implementation uses Rack's poly accessors.
 `normalChain()` by itself does not repeat mono CV.
 
-Existing `patches/debug/<Module>.vcv` files and Echo presets provide
-compatibility examples. The Rack contract test restores project modules
-from those files and checks their parameters, but does not load every
-third-party module or establish that a complete musical patch sounds right.
-Run the appropriate native patch and listen before claiming that check.
+The Rack contract test restores [legacy module settings](../test/rack/fixtures/legacy-modules.json)
+and [Echo presets](../presets/SuperEcho/) and checks their parameters.
+To verify a musical example, build the patch in Rack and listen to it.
 
 Check these details when revising a module manual.
 

@@ -229,7 +229,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         } else CATCH_CHECK(actualLine == expectedLine);
     }
     CATCH_CHECK_FALSE(static_cast<bool>(std::getline(actual, actualLine)));
-    unsigned presetCount = 0, patchModuleCount = 0;
+    unsigned presetCount = 0;
     auto restore = [&](json_t* saved) {
         auto model = rack::plugin::modelFromJson(saved);
         CATCH_REQUIRE(model != nullptr);
@@ -262,25 +262,16 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         ++presetCount;
     }
     CATCH_CHECK(presetCount == 60);
-    for (const auto& path : rack::system::getEntries("patches/debug")) {
-        if (rack::system::getExtension(path) != ".vcv") continue;
-        CATCH_INFO(path);
-        json_t* patch = json_load_file(path.c_str(), 0, nullptr);
-        CATCH_REQUIRE(patch != nullptr);
-        size_t i;
-        json_t* saved;
-        json_array_foreach(json_object_get(patch, "modules"), i, saved) {
-            const char* slug = json_string_value(json_object_get(saved, "plugin"));
-            const char* model = json_string_value(json_object_get(saved, "model"));
-            if (!slug || !model || plugin.slug != slug) continue;
-            // Historical SCC/TurboGrafx16 examples refer to unregistered models.
-            if (!plugin.getModel(model)) continue;
-            restore(saved);
-            ++patchModuleCount;
-        }
-        json_decref(patch);
+    json_t* modules = json_load_file("test/rack/fixtures/legacy-modules.json", 0, nullptr);
+    CATCH_REQUIRE(json_is_array(modules));
+    CATCH_CHECK(json_array_size(modules) == 44);
+    size_t index;
+    json_t* saved;
+    json_array_foreach(modules, index, saved) {
+        CATCH_INFO(index);
+        restore(saved);
     }
-    CATCH_CHECK(patchModuleCount > 40);
+    json_decref(modules);
     rack::plugin::plugins.clear();
     rack::contextSet(nullptr);
 }
