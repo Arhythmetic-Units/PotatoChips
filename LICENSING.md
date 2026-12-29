@@ -16,14 +16,16 @@ The artwork terms below impose no additional conditions on that code.
 Imported material also carries the provenance and terms recorded in
 [THIRD-PARTY.txt](docs/licenses/THIRD-PARTY.txt).
 
-Voice 2612 and Operator 2612 include code from Shay Green's 2006
-Game_Music_Emu add-on. The imported files match that archive exactly.
-Its [historical MAME notice](docs/licenses/MAME-HISTORICAL.txt) restricts
-commercial use and sale and requires source and notices for modified
-redistributions. Those conditions conflict with the local GPL declaration.
-Later GPL releases share code and tables, but the audit found no grant
-covering every retained contribution. Obtain a rights review before
-relying on GPL terms to distribute source or binaries.
+Voice 2612 and Operator 2612 use an adaptation of the OPN synthesis code
+in [MAME 0.172](https://github.com/mamedev/mame/blob/f67cb62dbcd3f6158e3c9187b1bd8719c8c5a955/src/devices/sound/fm.cpp).
+Jarek Burczynski and Tatsuyuki Satoh are credited in the upstream file.
+Its GPL-2.0-or-later terms allow the project to use version 3.
+
+Earlier revisions used Shay Green's 2006 Game_Music_Emu add-on. Its
+[historical notice](docs/licenses/MAME-HISTORICAL.txt) restricts sale
+and commercial use. The [MAME license](https://www.mamedev.org/legal.html)
+does not apply retroactively. Review the conflicting terms before
+redistributing those earlier sources or binaries.
 
 The separate TercerBrazo CV2612 integration has a GPL-3.0-or-later
 declaration in its upstream manifest. The [component inventory][inventory]
@@ -78,7 +80,7 @@ graphics; Rack supplies the RGB light and widget implementation.
 You may create, perform, distribute and sell your original music and
 recordings made with Potato Chips. This permission concerns your musical
 output. Redistribution of the plugin and its components remains subject
-to their respective terms, including the unresolved YM2612 issue above.
+to their respective terms, including third-party asset terms.
 
 Christian Kauten and Arhythmetic Units also permit you to show their
 Potato Chips artwork as it appears in use in screenshots, videos,

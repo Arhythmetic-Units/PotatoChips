@@ -71,12 +71,9 @@ void frequency(YamahaYM2612::FeedbackOperator& v, Operator2612& m) { v.set_frequ
 void frequency(YamahaYM2612::Voice4Op& v, Voice2612& m) {
     for (int op = 0; op < 4; ++op) v.set_frequency(op, Math::Eurorack::voct2freq(m.params[Voice2612::PARAM_FREQ + op].getValue()));
 }
-void rebind(YamahaYM2612::FeedbackOperator&) {}
-void rebind(YamahaYM2612::Voice4Op& v) { v.set_algorithm(7); }
-/// Clone a warmed-up voice for an oracle receiving explicit chip key writes.
-/// Rebind Voice4Op's internal routing pointers after copying. Source remains alive.
+/// A copied lane owns its feedback, routing memory and tuning state.
 template<class Voice> std::unique_ptr<Voice> reference(const Voice& source) {
-    std::unique_ptr<Voice> v(new Voice(source)); rebind(*v); return v;
+    return std::unique_ptr<Voice>(new Voice(source));
 }
 template<class Voice> void compare(const Voice& a, const Voice& b) {
     for (int op = 0; op < count(a); ++op) {

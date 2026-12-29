@@ -24,7 +24,7 @@ struct TestAccess {
     static const OperatorContext& context(const FeedbackOperator& op) { return op.state; }
     static const OperatorContext& context(const Voice4Op& voice) { return voice.state; }
     static const Operator& op(const Voice4Op& voice, int index) {
-        return voice.operators[OPERATOR_INDEXES[index]];
+        return voice.operators[index];
     }
 };
 }

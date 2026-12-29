@@ -67,8 +67,41 @@ processor and standalone BRR sample player, their sample-format helpers,
 and their tests were removed on October 1, 2026 after removal of the
 SuperSynth and SuperSampler Rack modules.
 
-MAME-derived Yamaha YM2612
--------------------------
+Yamaha YM2612 DSP in the current source (spec 021)
+-------------------------------------------------
+Rebuilt 2026-12-29 from MAME 0.172, tag mame0172, src/devices/sound/fm.cpp
+(OPN implementation 1.4.2). Copyright Jarek Burczynski and Tatsuyuki Satoh.
+https://github.com/mamedev/mame/blob/f67cb62dbcd3f6158e3c9187b1bd8719c8c5a955/src/devices/sound/fm.cpp
+SHA-256 bd3d79a3029b93e1954dcf70777d93fdc4984425d79c9f0ae49be6d31bb0857d
+Upstream file notice: GPL-2.0+ (version 2 or later). The project uses
+the version 3 option and distributes the adaptation under GPL-3.0-or-later.
+See ../../LICENSE and https://www.mamedev.org/legal.html
+The adaptation targets the OPN synthesis path. No MAME executable,
+register bus, drivers or ROMs are included.
+
+Source and compiled plugin mapping under src/dsp/yamaha_ym2612/:
+  tables.hpp: eg_inc, dt_tab, opn_fktable, lfo_samples_per_step,
+  lfo_ams_depth_shift and lfo_pm_output from the above file, flattened
+  and converted to decimal. init_tables adapted to shared logarithmic
+  levels, half-step sine and mirrored PM tables with float rounding.
+  operator.hpp: init_timetables, frequency conversion, advance_lfo,
+  eg_rate_select/shift (computed by range), advance_eg_channel, op_calc,
+  op_calc1, refresh_fc_eg_slot and update_phase_lfo_slot. Includes
+  frequency overflow handling credited to Nemesis in fm.cpp.
+  voice4op.hpp: setup_connection and chan_calc expressed as eight direct
+  routes with a delayed sample. Used by src/Voice2612.cpp.
+  feedback_operator.hpp: single-slot Rack adapter for src/Operator2612.cpp.
+  Both use operator.hpp and tables.hpp, including shared two-sample
+  feedback logic. Rack adaptations preserve 768 kHz clock scaling,
+  independently keyed pitches, phase-preserving retriggers, loop mode,
+  delayed level updates and external PM for the single-slot module.
+  Existing implementation and tests informed compatibility requirements.
+  The old engine is absent from the current build. Historical credits
+  and the notice below remain for earlier code. This engineering record
+  makes no retroactive license claim or legal certification.
+
+Historical YM2612 implementation through 57a01ed6 (spec 020)
+-----------------------------------------------------------
 Files: src/dsp/yamaha_ym2612/{operator,feedback_operator,voice4op,tables}.hpp
 Authors credited locally: Christian Kauten (2020), Shay Green (2006),
 Jarek Burczynski (2001), Tatsuyuki Satoh (1998), Nicola Salmoria and the
@@ -87,7 +120,7 @@ Local f119a91d renamed the implementation to ym2612.cpp and changed the
 header to GPL-3.0-or-later with a 0.5.2 reference. No accompanying grant
 was identified. The original bytes establish the add-on version.
 
-Retained implementation and consumers
+Historical implementation and consumers at the audit revision
   The yamaha_ym2612 source was reworked in a36d8867 and split in 547204cf,
   6db9f6c6 and 1af379df. Both Rack modules compile operator.hpp (phase,
   envelope and attenuation) and tables.hpp. The attack update still uses
@@ -121,9 +154,10 @@ source condition for modifications, and notice and disclaimer requirements.
 Those restrictions conflict with the local GPL declaration. Matching code
 and data show common ancestry. Neither later record establishes coverage
 of every retained contribution, including changes specific to Green's
-version. Before relying on GPL terms for source or binary distribution,
-obtain a rights review and documented grants for the remaining portions
-or independently replace them. Keep the historical notice.
+version. Before redistributing the older implementation under GPL terms,
+obtain a rights review and documented grants for uncovered portions.
+Keep the historical notice. The MAME 0.172 license does not apply
+retroactively to earlier MAME versions.
 
 TercerBrazo CV2612 integration
 -----------------------------

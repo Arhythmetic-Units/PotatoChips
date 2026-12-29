@@ -60,6 +60,7 @@ inventory change. OPX includes an explicit research gate for PCM/FM behavior.
 | [018](archive/018-module-source-naming.md) | Align module files and C++ names with display names | Rack modules, registration, tests, capture tools and C++ guide | Complete and archived. All 17 slugs preserved. |
 | [019](archive/019-audio-and-patch-state.md) | Echo timing, controls, patch validation and module benchmarks | `src/`, `test/rack/`, `mk/rack.mk` | Complete and archived for 2.1.1. |
 | [020](archive/020-provenance-audit.md) | Audit YM2612 code, imported figures and Echo presets | `docs/licenses/`, `LICENSING.md`, source and asset history | Complete and archived. Emulator, figure and preset rights gaps documented. |
+| [021](archive/021-ym2612-mame.md) | Rebuild the 2612 engines from GPL MAME 0.172 | `src/dsp/yamaha_ym2612/`, tests and notices | Complete and archived. Sample and Rack voltage comparisons passed. |
 
 The archived specs establish the inventory, executable baseline, source
 organization, manual system, and capture tooling for subsequent work.
