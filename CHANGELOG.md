@@ -1,6 +1,13 @@
 # Change Log
 
-## 2.1.1 (Unreleased)
+## 2.1.1 (2026-12-28)
+
+Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep
+their identifiers. Check Contour timing when reopening a patch, especially
+at higher sample rates. At 48 kHz, attack, decay and sustain now last 1.5
+times as long as before.
+
+### Fixes
 
 -   Pocket APU now restores all 32 four-bit samples on reset without reading
     past the 16-byte startup wavetable.
@@ -18,7 +25,7 @@
 -   Add a repeatable timing benchmark for all 15 audio modules and regression
     checks for patch loading, sync, bypass, meters and polyphonic transitions.
 
-### New modules and changes since 2.0.1
+### New Modules and Other Changes Since 2.0.1
 
 -   Added Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
     eight algorithms, independent LFO/noise, native detune and stereo routing.
@@ -58,8 +65,9 @@
 
 -   Improve module-browser and Library metadata with chip/console search
     keywords, specific module descriptions, accurate function tags, and
-    spaced Arhythmetic Units branding. Point the changelog and manual index
-    at the maintained branch; preserve module names, slugs, and PDF links.
+    the same `ArhythmeticUnits` brand as Fourier and RackNES. Point the
+    changelog and manual index at the maintained branch. Preserve module
+    names, slugs, and PDF links.
 
 -   Remove unused math functions and constants while retaining unused methods
     on the remaining DSP classes.
@@ -117,11 +125,11 @@
 
 -   Replace SCons/Travis with SDK-free Make tests, a Rack-backed harness,
     pinned Catch2/SDK dependencies, and three-platform GitHub Actions.
--   Add separate coverage/sanitizer runs, incremental-build regression checks,
-    package validation, and publication completeness/version gates.
+-   Add separate coverage and sanitizer runs, incremental build checks,
+    package validation, release tag checks and manual version checks.
 
--   Present Potato Chips as part of Arhythmetic Units while preserving plugin
-    and module identifiers, version, and disabled-module flags.
+-   Present Potato Chips as part of Arhythmetic Units while preserving the
+    plugin identifier and all active module identifiers.
 -   Separate source/artwork licensing, inventory imported components and
     provenance gaps, and include complete notices in plugin packages.
 -   Add installation/first-patch guidance, contributor/support documentation,
@@ -468,7 +476,7 @@ in [specs/](specs/README.md); this list makes no new feature commitment.
 
 ### 1.13.0 (TBD)
 
--   Yamaha YM2151 (historical plan; implemented as Voice 2151 under Unreleased).
+-   Yamaha YM2151 (historical plan, implemented as Voice 2151 in 2.1.1).
 
 ### 1.14.0 (TBD)
 
