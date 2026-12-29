@@ -191,7 +191,7 @@ not universal hardware claims or timing assertions on shared CI.
       memory and operator-chain delay within the stated budgets.
 - [x] Real-module tests cover malformed inputs/state, mode changes, reset,
       randomize, duplicate, preset reload, rate changes and lane shrink/grow.
-- [ ] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass.
+- [x] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass.
 - [ ] Native Rack verifies 16 lanes, audible melodic/drum/PM examples, both
       themes, live theme changes, null previews and cable access.
 - [x] Both manuals, original presets, panels, captures, debug patches and
@@ -307,8 +307,13 @@ OPN source or regression baseline changed.
     manuals built and passed validation. The package passed
     `python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-mac-arm64.vcvplugin`.
 -   The Rack engine exercised all six presets with measurable audio on
-    all 16 lanes. Physical listening and interactive cable placement remain
-    unverified. Linux and Windows package results depend on PR CI.
+    all 16 lanes. The two captured layouts show at least 10.3 Rack pixels
+    between control edges. Listening and interactive cable placement remain
+    unverified.
+-   On 2026-12-29 UTC, PR #113 at `be35a474` passed the
+    [Linux, Windows and macOS builds, tests and packages](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52451059638)
+    and [coverage and sanitizers](https://github.com/Arhythmetic-Units/PotatoChips/actions/runs/52451059417).
+    The subsequent merge of #111 only changes specification documents.
 
 [datasheet]: https://www.bitsavers.org/components/yamaha/YMF262_199110.pdf
 [opl]: https://github.com/aaronsgiles/ymfm/blob/81aec25ccbb98f4873a255f7551ac4dadac59b4a/src/ymfm_opl.h

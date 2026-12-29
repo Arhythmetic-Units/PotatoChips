@@ -1,9 +1,12 @@
 # Selectable Nuked-OPN2 Engines
 
 Created: 2026-10-01
-Status: PLANNED
+Status: ABANDONED
 Issue: [#83](https://github.com/Arhythmetic-Units/PotatoChips/issues/83)
 Planning baseline: `f7d07f36` (product source unchanged from `33fb1554`).
+
+Archived on 2026-12-29 (UTC) by maintainer decision. The proposal below
+is retained for historical reference.
 
 Add optional Nuked-OPN2 YM2612 and YM3438 engines to Operator 2612 and Voice
 2612. Preserve the current engine as the default, expose the audible
@@ -22,22 +25,22 @@ on October 1, 2026.
 
 Relevant local evidence:
 
--   [Operator2612.cpp](../src/Operator2612.cpp) renders a `FeedbackOperator` per
+-   [Operator2612.cpp](../../src/Operator2612.cpp) renders a `FeedbackOperator` per
     polyphonic voice, including external audio-rate phase modulation.
-    [Voice2612.cpp](../src/Voice2612.cpp) renders a `Voice4Op` with independent
+    [Voice2612.cpp](../../src/Voice2612.cpp) renders a `Voice4Op` with independent
     operator pitches, gates, envelope controls, and modulation sensitivities.
     Both support 16 voices and save `prevent_clicks` for the soft-reset menu.
--   [FeedbackOperator](../src/dsp/yamaha_ym2612/feedback_operator.hpp),
-    [Voice4Op](../src/dsp/yamaha_ym2612/voice4op.hpp), and
-    [Operator](../src/dsp/yamaha_ym2612/operator.hpp) adapt MAME-derived code.
+-   [FeedbackOperator](../../src/dsp/yamaha_ym2612/feedback_operator.hpp),
+    [Voice4Op](../../src/dsp/yamaha_ym2612/voice4op.hpp), and
+    [Operator](../../src/dsp/yamaha_ym2612/operator.hpp) adapt MAME-derived code.
     The modules scale the operator output and clamp to signed 14-bit audio;
     that clamp is not a model of the YM2612 output DAC's ladder behavior.
 -   The current looping-envelope switch is a simplified behavior, not a
-    selector for all hardware SSG modes. [009](archive/009-ym2612-ssg-retriggering.md)
+    selector for all hardware SSG modes. [009](009-ym2612-ssg-retriggering.md)
     separately owns its retrigger defect. Changing engines does not resolve
     #82 or excuse a regression in the existing engine.
--   [Makefile](../Makefile) discovers top-level module/DSP C++ sources;
-    [standalone Make rules](../mk/standalone.mk) discover the existing DSP test
+-   [Makefile](../../Makefile) discovers top-level module/DSP C++ sources;
+    [standalone Make rules](../../mk/standalone.mk) discover the existing DSP test
     directories. Neither
     currently integrates the upstream C core. The shared `CLOCK_RATE` and
     existing operator tuning must not be assumed to be a hardware master
@@ -67,15 +70,15 @@ the reusable adapter independent of Rack. Vendor the reviewed core under
 patches. Preserve its LGPL-2.1-or-later notices and existing MAME attribution;
 include required dependency texts in source and distributed plugin packages.
 Coordinate the dependency inventory with
-[001](archive/001-licensing-and-project-documentation.md).
+[001](001-licensing-and-project-documentation.md).
 
-Reuse [002](archive/002-build-tests-and-ci.md)'s build/test infrastructure when
+Reuse [002](002-build-tests-and-ci.md)'s build/test infrastructure when
 available; otherwise extend the existing harness narrowly, including C
 compilation/linking and SDK-test isolation. Keep builds reproducible without
 fetching a moving upstream branch. Coordinate source moves with
-[003](archive/003-source-organization-and-rack-integration.md), operating guidance
-with [004](archive/004-manual-content-and-publication-style.md), and any needed
-captures with [005](archive/005-production-panel-captures-and-figures.md).
+[003](003-source-organization-and-rack-integration.md), operating guidance
+with [004](004-manual-content-and-publication-style.md), and any needed
+captures with [005](005-production-panel-captures-and-figures.md).
 
 ## Requirements
 
@@ -260,7 +263,7 @@ the spec commit is not the implementation reference.
 After the comment succeeds, close #83 with reason `completed`, read back
 its state, and record the comment URL and evidence below. Failed remote
 actions remain outstanding. Only then mark `COMPLETE` and archive according
-to [AGENTS.md](../AGENTS.md#planning-and-completion).
+to [AGENTS.md](../../AGENTS.md#planning-and-completion).
 
 Prepare a factual comment body file before using the authenticated CLI:
 
@@ -273,12 +276,8 @@ gh issue view 83 --repo Arhythmetic-Units/PotatoChips --json state,stateReason,c
 ## Completion Evidence
 
 Planning: issue and five comments, local module/DSP/build/manual paths, and
-pinned upstream API/source reviewed on 2026-10-01. Adapter feasibility,
-implementation, executable/native validation, and issue resolution pending.
-
-| Issue | Implementation Commit | Verification | Resolution Comment | Final State |
-| --- | --- | --- | --- | --- |
-| #83 | Pending | Source review only; prototype/audio/performance checks pending | Pending | Open at planning time |
+pinned upstream API/source reviewed on 2026-10-01. The proposal was
+abandoned before prototyping. Issue #83 was left unchanged.
 
 [upstream-header]: https://github.com/nukeykt/Nuked-OPN2/blob/335747d78cb0abbc3b55b004e62dad9763140115/ym3438.h
 [upstream-source]: https://github.com/nukeykt/Nuked-OPN2/blob/335747d78cb0abbc3b55b004e62dad9763140115/ym3438.c

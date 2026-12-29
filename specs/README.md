@@ -20,8 +20,8 @@ releases and rearms reliably, labels sustain rate SR, and closes #98.
 Spec 009 is COMPLETE and archived by the user's 2026-10-01 decision. The
 verified YM2612 event-path fix preserves the existing SSG behavior; the
 unconfirmed original one-shot report and open #82 remain documented limitations.
-Spec 010 remains PLANNED for optional Nuked-OPN2 engines. Spec 011 is COMPLETE
-and archived by the user's 2026-10-01 decision: Voice 2151 is implemented,
+
+Spec 011 is COMPLETE and archived. Voice 2151 is implemented,
 locally verified and published on the development branch; #79 is closed.
 Cross-platform and listening limitations remain recorded. Specifications and
 source completion are not release promises; see each record for scope,
@@ -32,9 +32,10 @@ with external audio-rate PM, native feedback, detune, envelopes and LFO.
 Its prototype must establish modulation quality, chain latency and CPU cost.
 
 Spec 014 is IN PROGRESS for Voice 262 and Operator 262 (YMF262).
-Specs 015-017 are PLANNED for YM2414 (OPZ), YM2413 (OPLL) and YMF271
-(OPX). Each covers a voice and a single operator with external PM.
-OPX includes an explicit research gate for PCM/FM behavior.
+Spec 016 is PLANNED for a YM2413 voice and operator with external PM.
+
+Specs 010 (Nuked-OPN2), 015 (YM2414) and 017 (YMF271) were marked
+ABANDONED and archived on 2026-12-29 (UTC).
 
 ## Work Areas And Ownership
 
@@ -49,14 +50,14 @@ OPX includes an explicit research gate for PCM/FM behavior.
 | [007](archive/007-super-adsr-release.md) | Resolve Super ADSR release behavior and sustain-rate labeling (#98) | `src/SuperADSR.cpp`, Sony S-DSP ADSR, focused regressions, panel, debug patch, Super ADSR manual | Complete; archived. Core/module regressions, native Scope, panel/manual and #98 verified. |
 | [008](archive/008-native-light-and-dark-themes.md) | Native Rack light/dark preference across all 16 enabled models (#95) | Runtime panel pairs, widget helpers/controls, theme regressions, minimum-Rack metadata and usage docs | Complete; archived. Native preference and #95 verified on Rack 2.4/2.6. |
 | [009](archive/009-ym2612-ssg-retriggering.md) | Reliable polyphonic looping-envelope retriggers in Mini Boss and Boss Fight (#82) | Module gate/retrigger paths, shared YM2612 operator/voice DSP, focused tests and event fixtures, manuals | Complete; archived by user decision with verification evidence and original-report limitations retained. |
-| [010](010-nuked-opn2-engines.md) | Optional Nuked-OPN2 YM2612/YM3438 engines in Operator 2612 and Voice 2612 (#83) | Vendored core, DSP adapter, module menus/state, focused audio/control/performance tests, manuals | Prototype control mapping and cost first; coordinate dependency/build work with 001/002 and preserve 009's loop contract. |
+| [010](archive/010-nuked-opn2-engines.md) | Optional Nuked-OPN2 YM2612/YM3438 engines in Operator 2612 and Voice 2612 (#83) | Vendored core, DSP adapter, module menus/state, focused audio/control/performance tests, manuals | Abandoned. |
 | [011](archive/011-ym2151-synth-voice.md) | New polyphonic Yamaha YM2151 synth voice (#79) | Core/adapter, new module and panel, registration, presets, manual, reference/performance tests | Complete; archived by user decision with validation limitations retained. Implementation published and #79 closed. |
 | [012](archive/012-module-rebranding-and-title-system.md) | Rename all 16 active modules and integrate prepared paired panel artwork | Manifest display names, SVG title sources/exports, design handoff, current documentation, manuals, captures, font provenance | Complete; archived. All names, 32 panels, 14 manuals and reusable artwork sources integrated. |
 | [013](013-ym2151-operator.md) | Compact Operator 2151 with external audio-rate PM | OPM operator adapter, module/panels, presets, manual, reference/chain/performance tests | Planned; reuse 011's pinned core and 012's presentation, preserve existing voices, prototype PM and latency first. |
-| [014](014-ymf262-voice-and-operator.md) | Voice 262 and Operator 262: OPL3 melodic/rhythm modes and modular PM | OPL3 core/adapter, two modules, panels/manuals, native/rhythm/PM tests | In progress. Implementation and macOS validation recorded in 014. |
-| [015](015-ym2414-voice-and-operator.md) | Voice 2414 and Operator 2414: OPZ waveforms, ratio/fixed frequency and modular PM | OPZ core/adapter, two modules, panels/manuals, native/frequency/PM tests | Planned; resolve extended chip controls and multiplexed writes, preserve the existing OPM core contract. |
+| [014](014-ymf262-voice-and-operator.md) | Voice 262 and Operator 262: OPL3 melodic/rhythm modes and modular PM | OPL3 core/adapter, two modules, panels/manuals, native/rhythm/PM tests | In progress. Three-platform CI passed. Listening and interactive cable checks remain open. |
+| [015](archive/015-ym2414-voice-and-operator.md) | Voice 2414 and Operator 2414: OPZ waveforms, ratio/fixed frequency and modular PM | OPZ core/adapter, two modules, panels/manuals, native/frequency/PM tests | Abandoned. |
 | [016](016-ym2413-voice-and-operator.md) | Voice 2413 and Operator 2413: OPLL presets/custom instrument, rhythm and modular PM | OPLL core/bank, two modules, panels/manuals, role/rhythm/PM tests | Planned; share OPL import with 014, verify instrument provenance and native operator-role behavior. |
-| [017](017-ymf271-voice-and-operator.md) | Voice 271 and Operator 271: OPX group modes, FM/PCM and modular PM | OPX core/adapter, sample assets/storage, two modules, panels/manuals, hybrid/PM tests | Planned; research waveform/PFM/loop gaps and prove C++11, fidelity, sample lifecycle and performance before UI work. |
+| [017](archive/017-ymf271-voice-and-operator.md) | Voice 271 and Operator 271: OPX group modes, FM/PCM and modular PM | OPX core/adapter, sample assets/storage, two modules, panels/manuals, hybrid/PM tests | Abandoned. |
 | [018](archive/018-module-source-naming.md) | Align module files and C++ names with display names | Rack modules, registration, tests, capture tools and C++ guide | Complete and archived. All 17 slugs preserved. |
 | [019](archive/019-audio-and-patch-state.md) | Echo timing, controls, patch validation and module benchmarks | `src/`, `test/rack/`, `mk/rack.mk` | Complete and archived for 2.1.1. |
 | [020](archive/020-provenance-audit.md) | Audit YM2612 code, imported figures and Echo presets | `docs/licenses/`, `LICENSING.md`, source and asset history | Complete and archived. Emulator, figure and preset rights gaps documented. |
@@ -88,11 +89,8 @@ by user decision. The original accepted-event one-shot symptom remains
 unconfirmed, and [#82](https://github.com/Arhythmetic-Units/PotatoChips/issues/82) remains
 open; archiving the spec does not claim issue closure.
 
-010 owns [#83](https://github.com/Arhythmetic-Units/PotatoChips/issues/83): selectable
-Nuked-OPN2 engines with the existing engine retained as the default. It
-includes control-mapping and performance validation, useful issue updates,
-and closure with accessible implementation commit references after verified
-resolution. Writing the spec does not resolve the issue.
+Archiving 010 leaves [#83](https://github.com/Arhythmetic-Units/PotatoChips/issues/83)
+unchanged.
 
 011 owns [#79](https://github.com/Arhythmetic-Units/PotatoChips/issues/79): a new
 YM2151 four-operator polyphonic synth voice with chip-specific modulation,
@@ -106,13 +104,12 @@ core selection while independently validating external PM, isolated operator
 clocking, and multi-module latency/performance. It does not reopen #79 or
 change the existing Operator 2612 contract.
 
-014-017 each own two new module identities and all chip-specific acceptance
+014 and 016 each own two new module identities and all chip-specific acceptance
 and completion evidence. Reuse 013's external PM calibration while verifying
 each core's native timing and feedback independently. 014 and 016 coordinate
-one OPL-family dependency import; 015 extends OPZ only after checking the
-pinned core; 017 selects its own OPX implementation after its research gate.
-All four extend the established build, theme, manual and capture inventories
-when implemented. Do not count planned modules as shipped or overwrite the
+one OPL-family dependency import. Both extend the build, theme, manual and
+capture inventories when implemented.
+Do not count planned modules as shipped or overwrite the
 existing 2151/2612 audio and patch contracts.
 
 Shared files have explicit owners: 001 owns public metadata and contributor
@@ -139,11 +136,6 @@ can start before those broad changes and does not introduce patch state.
 009 owns the YM2612 trigger/envelope corrections and regression evidence;
 003 preserves their behavior and 004 incorporates the verified operating
 guidance. It does not add the Mini Boss hard-sync feature declined in #94.
-
-010 owns engine selection and its adapter, not 009's existing-engine defect.
-Preserve the legacy rendering baseline and reuse 009's event/loop evidence
-for the new modes. Coordinate changes to the shared module/DSP files rather
-than treating engine replacement as proof that #82 is resolved.
 
 011 owns the new YM2151 module and its artifacts. Extend 005's capture and
 008's theme inventories when it is registered, along with 001/002/004's
@@ -189,9 +181,8 @@ JSON, and preset compatibility.
 
 This plan includes the siblings' Arhythmetic Units presentation and native
 Rack theme conventions, while retaining Potato Chips' stable module identifiers.
-Beyond 010's optional YM2612/YM3438 engines, 011's YM2151 voice, 013's
-YM2151 operator and 014-017's four Yamaha voice/operator pairs, it does not
-schedule other new chips, enable removed modules, import NES mapper/ROM
+Beyond 013's YM2151 operator and the voice/operator pairs in 014 and 016,
+it does not schedule other new chips, enable removed modules, import NES mapper/ROM
 work, create an FFT research/benchmark program or whitepaper, or select a
 release version.
 Historical `TBD` changelog entries are not automatically accepted feature
