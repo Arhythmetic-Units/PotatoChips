@@ -822,12 +822,12 @@
   ],
   "Voice2151": [
     {
-      "label": "Shared pitch, modulation, routing and performance inputs",
+      "label": "Shared pitch, modulation, performance inputs and stereo outputs",
       "box": [
-        5,
-        32,
-        170,
-        325
+        3,
+        20,
+        174,
+        345
       ],
       "marker": [
         90,
@@ -837,10 +837,10 @@
     {
       "label": "Operator 1: envelope, level, multiplier, detune and CV",
       "box": [
-        185,
-        32,
-        170,
-        325
+        183,
+        20,
+        174,
+        345
       ],
       "marker": [
         270,
@@ -850,10 +850,10 @@
     {
       "label": "Operator 2: envelope, level, multiplier, detune and CV",
       "box": [
-        365,
-        32,
-        170,
-        325
+        363,
+        20,
+        174,
+        345
       ],
       "marker": [
         450,
@@ -863,10 +863,10 @@
     {
       "label": "Operator 3: envelope, level, multiplier, detune and CV",
       "box": [
-        545,
-        32,
-        170,
-        325
+        543,
+        20,
+        174,
+        345
       ],
       "marker": [
         630,
@@ -876,10 +876,10 @@
     {
       "label": "Operator 4: envelope, level, multiplier, detune and CV",
       "box": [
-        725,
-        32,
-        170,
-        325
+        723,
+        20,
+        174,
+        345
       ],
       "marker": [
         810,
@@ -1010,55 +1010,55 @@
   ],
   "Operator2151": [
     {
-      "label": "Pitch, multiplier, detune, feedback, external PM and output level",
-      "box": [
-        5,
-        31,
-        410,
-        101
-      ],
-      "marker": [
-        -17,
-        80
-      ]
-    },
-    {
       "label": "Envelope rates, attenuation and key scaling",
       "box": [
         5,
-        141,
+        19,
         410,
-        101
+        132
       ],
       "marker": [
         -17,
-        190
+        85
+      ]
+    },
+    {
+      "label": "Pitch, multiplier, detune, feedback, external PM and output level",
+      "box": [
+        5,
+        158,
+        410,
+        97
+      ],
+      "marker": [
+        -17,
+        206
       ]
     },
     {
       "label": "LFO rate, depth, waveform, AM enable and sensitivities",
       "box": [
         5,
-        251,
+        262,
         410,
         51
       ],
       "marker": [
         -17,
-        276
+        287
       ]
     },
     {
       "label": "LFO CV, Gate, Retrigger and audio output",
       "box": [
         5,
-        303,
+        315,
         410,
-        50
+        43
       ],
       "marker": [
         -17,
-        330
+        336
       ]
     }
   ]
