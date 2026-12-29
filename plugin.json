@@ -214,6 +214,32 @@
         "Polyphonic",
         "Synth voice"
       ]
+    },
+    {
+      "slug": "YMF262",
+      "name": "Voice 262",
+      "description": "Yamaha YMF262 OPL3 two- or four-operator voice and five-drum rhythm bank with four output buses.",
+      "keywords": "Yamaha YMF262 OPL3 FM AdLib Sound Blaster chiptune PM",
+      "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice262.pdf",
+      "tags": [
+        "Digital",
+        "Oscillator",
+        "Polyphonic",
+        "Synth voice",
+        "Drum"
+      ]
+    },
+    {
+      "slug": "YMF262Operator",
+      "name": "Operator 262",
+      "description": "Single Yamaha YMF262 OPL3 operator with native feedback and audio-rate external phase modulation.",
+      "keywords": "Yamaha YMF262 OPL3 FM AdLib Sound Blaster chiptune PM",
+      "manualUrl": "https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator262.pdf",
+      "tags": [
+        "Digital",
+        "Oscillator",
+        "Polyphonic"
+      ]
     }
   ]
 }

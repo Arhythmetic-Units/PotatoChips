@@ -7,13 +7,16 @@
     "ymfm_opm.h": "d9cb7fa734d293fe7b74262eb785a788991570f5a1c7cf42c1659c675d951d11",
     "ymfm_fm.h": "bddc60e65ccdd3e80882c2e47540b32dcbba85d8109990fcbbe2876696104d58",
     "ymfm_opm.cpp": "3f1226ab3fb8b478809f258caec07772ae78444f8ffe1825120c7f60538f3063",
-    "ymfm.h": "ba2347ef18c5f8a48c3dd21d6ab50cb85d81e3e6f933cf635bee80a13cd6844b"
+    "ymfm.h": "ba2347ef18c5f8a48c3dd21d6ab50cb85d81e3e6f933cf635bee80a13cd6844b",
+    "ymfm_opl.cpp": "e00f42a0b68734d4f48d1556a821e82c99f2d24885940d63edfd00207aa1f9c3",
+    "ymfm_opl.h": "acf5baf140309807715a5f85923a425743387eef6d2b94fa7e84b6475378125f"
   },
   "local_changes": [
     "ymfm_fm.ipp: replace two make_unique calls with unique_ptr.reset(new ...).",
     "ymfm_opm.h: remove constexpr from two offset helpers containing assertions.",
     "ymfm_opm.cpp and ymfm_fm.ipp: guard register and timer indices when assertions return or are disabled.",
-    "ymfm.h, ymfm_fm.h, ymfm_opm.h and ymfm_fm.ipp: comment out unused parameter names."
+    "ymfm.h, ymfm_fm.h, ymfm_opm.h and ymfm_fm.ipp: comment out unused parameter names.",
+    "ymfm_opl.h/.cpp: retain OPL register section only (upstream lines 1-278 and 1-430), drop PCM and ADPCM includes, remove constexpr from offset helpers for C++11, omit unused parameter names and explicitly instantiate OPL3 registers, engine and operator."
   ],
   "upstream_sha256": {
     "ymfm_fm.ipp": "4fb7fe59d4494a19e9f9c7888eb644a63d86e109fdefb27a8117bf6a5f6ab4b9",
@@ -21,6 +24,8 @@
     "ymfm_opm.h": "cab750257fe757cdab52fcf01917777c2b926ffa4c0aa2c8c9c714784e9aee7b",
     "ymfm_fm.h": "1b27bfb7fa4963d7c54cb06fd9bf659450362d8ed496c6af7d487b068cac45c9",
     "ymfm_opm.cpp": "2235d57101d26cdd70d4021fd1f3b8116faeba6fd5efb2ca83ba3be1298b22dc",
-    "ymfm.h": "f5ab6fed63c8669abab8403e0e93132e1dad0ae4d8e4954e7836ab9e5b228405"
+    "ymfm.h": "f5ab6fed63c8669abab8403e0e93132e1dad0ae4d8e4954e7836ab9e5b228405",
+    "ymfm_opl.cpp": "e745673678d0de9733488427397e794d42348bb000dd45f6665d6f063963d517",
+    "ymfm_opl.h": "b01d13720c61cf040d10a2e68ee3e002e4467b9c795978514d58be6245dcbda5"
   }
 }
