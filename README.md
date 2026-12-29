@@ -53,8 +53,7 @@ keeps that voice out of the normalled mix at the next output.
 ## Modules
 
 This checkout includes 18 sound modules. PDF links target the latest
-GitHub release, which may lag the checkout. The three new Yamaha modules link
-to their [manual sources](manual/) until publication.
+GitHub release, which may lag the checkout.
 
 | Module | Chip / Source | Use | Manual |
 | --- | --- | --- | --- |
@@ -65,10 +64,10 @@ to their [manual sources](manual/) until publication.
 | Trio AY | General Instrument AY-3-8910 | Tone, noise, and envelope synthesis | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/TrioAY.pdf) |
 | Polynomial | Atari POKEY | Pulse voices, noise, and distortion modes | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Polynomial.pdf) |
 | Tone 76489 | Texas Instruments SN76489 | Pulse voices and periodic/white noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Tone76489.pdf) |
-| Voice 262 | Yamaha YMF262 | Two or four operators, five percussion gates and four buses | [Manual source](manual/Voice262) |
-| Operator 262 | Yamaha YMF262 | Single operator with external phase modulation | [Manual source](manual/Operator262) |
+| Voice 262 | Yamaha YMF262 | Two or four operators, five percussion gates and four buses | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice262.pdf) |
+| Operator 262 | Yamaha YMF262 | Single operator with external phase modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator262.pdf) |
 | Voice 2151 | Yamaha YM2151 | Four-operator FM, per-lane LFO and noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2151.pdf) |
-| Operator 2151 | Yamaha YM2151 | Single operator with audio-rate phase modulation | [Manual source](manual/Operator2151) |
+| Operator 2151 | Yamaha YM2151 | Single operator with audio-rate phase modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2151.pdf) |
 | Voice 2612 | Yamaha YM2612 | Four-operator FM voice | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2612.pdf) |
 | Operator 2612 | Yamaha YM2612 | Single FM operator with external modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2612.pdf) |
 | Octal 163 | Namco 163 | Eight voices with editable wavetables | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Octal163.pdf) |
