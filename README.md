@@ -52,9 +52,9 @@ keeps that voice out of the normalled mix at the next output.
 
 ## Modules
 
-Rack's module browser lists 17 sound modules in this source tree. The manual links below target
-the latest GitHub release, which may lag the checkout. Editable sources are
-in [manual/](manual/).
+This checkout includes 17 sound modules. PDF links target the latest
+GitHub release, which may lag the checkout. The two new OPL3 modules link
+to their [manual sources](manual/) until publication.
 
 | Module | Chip / Source | Use | Manual |
 | --- | --- | --- | --- |
