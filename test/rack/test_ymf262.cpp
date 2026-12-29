@@ -241,3 +241,34 @@ CATCH_TEST_CASE("OPL3 parameter CV spans, clamping and missing lanes") {
     cv.setVoltage(NAN);
     CATCH_CHECK(m->value(Voice262::OP, 0, Voice262::OP_CV) == 3);
 }
+
+CATCH_TEST_CASE("Factory patches produce bounded audio in Rack on all sixteen lanes") {
+    Host host;
+    for (auto* model : {modelVoice262, modelOperator262}) {
+        const bool op = model == modelOperator262;
+        for (const auto& path : system::getEntries("presets/" + model->slug)) {
+            CATCH_INFO(path);
+            Graph graph(host, op ? 3 : 2, op ? 2 : 1, 16, 48000);
+            auto& m = graph.modules.back();
+            auto* preset = json_load_file(path.c_str(), 0, nullptr);
+            CATCH_REQUIRE(preset);
+            m->fromJson(preset);
+            json_decref(preset);
+            for (auto& out : m->outputs) out.channels = 1;
+            graph.engine->stepBlock(256);
+            float peak[16]{};
+            for (int frame = 0; frame < 1024; ++frame) {
+                graph.engine->stepBlock(1);
+                for (auto& out : m->outputs) {
+                    CATCH_REQUIRE(out.getChannels() == 16);
+                    for (int lane = 0; lane < 16; ++lane) {
+                        const float sample = std::abs(out.getVoltage(lane));
+                        CATCH_REQUIRE(sample <= 10);
+                        peak[lane] = std::max(peak[lane], sample);
+                    }
+                }
+            }
+            for (float value : peak) CATCH_CHECK(value > .01f);
+        }
+    }
+}

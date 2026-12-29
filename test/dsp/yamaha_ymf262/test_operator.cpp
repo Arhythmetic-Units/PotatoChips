@@ -138,3 +138,30 @@ CATCH_TEST_CASE("KSL, KSR, percussive decay and both LFO depths change native ou
         CATCH_CHECK(shallow != render(32, 0, 0, 240, 15));
     }
 }
+
+CATCH_TEST_CASE("One radian PM produces first sidebands without moving the carrier") {
+    // A 100 Hz sinusoidal offset at 5/(2*pi) V should produce J1(1)/J0(1)
+    // ~= 0.575 on both sides of the quantized carrier. Hann suppresses leakage.
+    const double tau = 6.283185307179586;
+    const double hz = 690 * 8 * RATE / 1048576;
+    for (int rate : {44100, 48000, 96000}) {
+        Voice v;
+        start(v);
+        Converter filter;
+        filter.configure(rate);
+        double re[3]{}, im[3]{};
+        for (int i = 0; i < rate; ++i) {
+            float output;
+            double t = tau * i / rate;
+            v.process(filter, &output, 5 * std::sin(100 * t) / tau, 1);
+            for (int k = 0; k < 3; ++k) {
+                const double phase = t * (hz + (k - 1) * 100);
+                re[k] += output * (1 - std::cos(t)) * std::cos(phase);
+                im[k] += output * (1 - std::cos(t)) * std::sin(phase);
+            }
+        }
+        const double carrier = std::hypot(re[1], im[1]);
+        for (int k : {0, 2})
+            CATCH_CHECK(std::abs(std::hypot(re[k], im[k]) / carrier - .575) < .01);
+    }
+}
