@@ -5,9 +5,12 @@ operator for modular patching. Preserve native FM connections, sample
 playback and slot modulation instead of approximating OPX with an OPM voice.
 
 Created: 2026-10-01
-Status: PLANNED
+Status: ABANDONED
 Planning baseline: `8d5264ea`.
 Issue: None assigned.
+
+Archived on 2026-12-29 (UTC) by maintainer decision. The proposal below
+is retained for historical reference.
 
 ## Goal And Behavior Examples
 
@@ -41,10 +44,10 @@ available OPX backend simply because the project already uses ymfm for OPM.
 
 This spec owns both OPX modules, sample handling, prototype research,
 reference fixtures and all presentation/integration work. Read
-[Voice 2151](../src/Voice2151.cpp),
-[013](013-ym2151-operator.md),
-[CONTRIBUTING.md](../CONTRIBUTING.md#correctness-and-real-time-behavior), and
-[LICENSING.md](../LICENSING.md) before implementing.
+[Voice 2151](../../src/Voice2151.cpp),
+[013](../013-ym2151-operator.md),
+[CONTRIBUTING.md](../../CONTRIBUTING.md#correctness-and-real-time-behavior), and
+[LICENSING.md](../../LICENSING.md) before implementing.
 
 Evaluate a pinned, narrowly extracted MAME core or another verified core;
 record the exact commit, file-level licenses, required helpers, original/local
@@ -128,7 +131,7 @@ PCM oscillator selection once the research gate establishes their semantics.
 One polyphonic Audio output taps the slot before group output routing and
 post-gain. Native envelope/LFO/phase evaluation order remains intact.
 
-Provide external PM using [013's convention](013-ym2151-operator.md#external-pm):
+Provide external PM using [013's convention](../013-ym2151-operator.md#external-pm):
 amount -1 to +1/default 0, +5 V = +1 phase cycle at amount +1, input clamped
 to +/-10 V, non-finite input treated as zero, and evaluation every host frame
 with conversion to native time. Define signed wrapping and scaling before
@@ -288,7 +291,7 @@ manifest, README/changelog, dependency notices and model/test/manual/capture/
 package inventories together. Existing modules, identifiers and patches stay
 compatible. Do not reactivate the removed SuperSampler/SuperSynth code.
 
-From the repository root, with [CONTRIBUTING.md](../CONTRIBUTING.md)'s
+From the repository root, with [CONTRIBUTING.md](../../CONTRIBUTING.md)'s
 prerequisites, Rack at `../..`, Clang and the manual/capture dependencies,
 run the current aggregate checks after integration:
 
@@ -333,15 +336,11 @@ FM routing inside Voice, existing-module changes, or release/version choice.
 
 Primary documentation, candidate-core limitations and repository integration
 were reviewed on 2026-10-01. No OPX code, hardware capture, audio comparison,
-benchmark or native session has run for these modules. Status remains PLANNED
-and all implementation acceptance is pending. The current request authorizes
-committing/pushing the planning documents; it does not authorize issue
-messages, implementing modules or publishing a release.
+benchmark or native session has run for these modules.
 
 Planning-document checks on 2026-10-01: relative links/anchors, shell-block
 syntax, unique spec numbers, planned-status metadata and whitespace passed.
-Implementation commands above are future acceptance work, not results from
-this documentation change.
+The proposed implementation checks were never run.
 
 [datasheet]: https://www.quarter-dev.info/archives/yamaha/YMF271.pdf
 [mame-source]: https://github.com/mamedev/mame/blob/master/src/devices/sound/ymf271.cpp
