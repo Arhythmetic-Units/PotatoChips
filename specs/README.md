@@ -177,8 +177,8 @@ can lag their code: for example, Fourier's Catch2 README still mentions
 SCons although its active build is Make-based. Verify the implementation
 before transferring an instruction.
 
-The current manifest has 17 entries: 15 active sound modules with manuals
-and two active blank panels. SuperSampler and SuperSynth were removed on
+The current manifest lists 15 sound modules with manuals. Version 2.1.1
+removes both art panels. SuperSampler and SuperSynth were removed on
 2026-10-01; their unused Sony S-DSP processor, BRR sample player, and tests
 were also removed. DSP components used by active modules remain. Earlier
 model and DSP suite counts in completion evidence are historical.

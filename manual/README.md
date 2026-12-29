@@ -3,7 +3,6 @@
 The 15 sound-module manuals share typography and build rules while keeping
 module-specific operating instructions in `manual/<Module>/sections/`.
 `manual.tex` declares the manifest name, explicit version and section order.
-The two blank panels have no manuals.
 
 ## Build And Check
 
@@ -11,7 +10,7 @@ From the repository root:
 
 ```shell
 make -C manual
-make -C manual/SuperEcho
+make -C manual/Echo
 make -C manual clean
 python3 manual/latex/test-build.py
 ```
@@ -25,7 +24,7 @@ the 2.1.1 collection was built with TeX Live 2026 and latexmk 4.87 on macOS.
 No Rack SDK, running Rack instance, shell escape or capture tool is required.
 
 Individual output is `<Module>/.build/manual.pdf`. The root build copies
-successful outputs into `.build/` with the stable names below. Builds read
+successful outputs into `.build/` with the names below. Builds read
 tracked sources directly; they never copy TeX or images into an output tree.
 `BUILD` can override an individual output directory. Both build and clean
 reject old output directories containing copied sources. Choose a fresh
@@ -44,23 +43,28 @@ recovery and cleaning. It runs real TeX without modifying these sources.
 
 ## Publication Inventory
 
-| Source Directory | Collection Filename |
-| --- | --- |
-| `Blocks` | `Blocks.pdf` |
-| `BossFight` | `BossFight.pdf` |
-| `InfiniteStairs` | `InfiniteStairs.pdf` |
-| `Jairasullator` | `Jairasullator.pdf` |
-| `MegaTone` | `MegaTone.pdf` |
-| `MiniBoss` | `MiniBoss.pdf` |
-| `NameCorpOctalWaveGenerator` | `NameCorpOctalWaveGenerator.pdf` |
-| `PalletTownWavesSystem` | `PalletTownWavesSystem.pdf` |
-| `PotKeys` | `PotKeys.pdf` |
-| `Pulses` | `Pulses.pdf` |
-| `StepSaw` | `StepSaw.pdf` |
-| `SuperADSR` | `SuperADSR.pdf` |
-| `SuperEcho` | `SuperEcho.pdf` |
-| `SuperVCA` | `SuperVCA.pdf` |
-| `YM2151` | `YM2151.pdf` |
+Directory and PDF names match the C++ source basename. Remove spaces and
+hyphens from the display name. When upgrading an existing build, move the
+previous collection out of `manual/.build/` before rebuilding. The validator
+rejects unexpected PDFs.
+
+| Module | Source Directory | Collection Filename |
+| --- | --- | --- |
+| Contour | `Contour` | `Contour.pdf` |
+| Echo | `Echo` | `Echo.pdf` |
+| Facets | `Facets` | `Facets.pdf` |
+| Gaussian | `Gaussian` | `Gaussian.pdf` |
+| Octal 163 | `Octal163` | `Octal163.pdf` |
+| Operator 2612 | `Operator2612` | `Operator2612.pdf` |
+| Pocket APU | `PocketAPU` | `PocketAPU.pdf` |
+| Polynomial | `Polynomial` | `Polynomial.pdf` |
+| Pulse FME-7 | `PulseFME7` | `PulseFME7.pdf` |
+| Ramp VRC6 | `RampVRC6` | `RampVRC6.pdf` |
+| Staircase 2A03 | `Staircase2A03` | `Staircase2A03.pdf` |
+| Tone 76489 | `Tone76489` | `Tone76489.pdf` |
+| Trio AY | `TrioAY` | `TrioAY.pdf` |
+| Voice 2151 | `Voice2151` | `Voice2151.pdf` |
+| Voice 2612 | `Voice2612` | `Voice2612.pdf` |
 
 With Poppler's `pdfinfo`, `pdftotext` and `pdftoppm` on PATH, validate the
 collection and render every page for inspection:
@@ -152,7 +156,7 @@ update that upload. Artwork terms and provenance are in
 
 ### Module Artwork
 
-Covers and the root README use `img/Panel.png`, lossless crops from the real
+Covers use `img/Panel.png`, lossless crops from the real
 Rack widgets. Panel maps use `figures/panel-layout.tex` and shared primitives
 in `latex/panel-drawing.tex`. Their numbered groups match each manual's
 control reference. Display rectangles and indicators intentionally carry no
@@ -176,8 +180,11 @@ license guide rather than declaring one blanket license for the document.
 Use the 15 PDFs in `manual/.build/` as separate release assets after
 validation. Building the collection does not publish it.
 
-Module titles use shared LaTeX text styling, with canonical names in
-`specs/assets/012/directions.json`. Retired per-module logos, chip pictures,
+Use the display name in `plugin.json` for the title. Set `manualAccent` in
+`manual.tex` to the light panel title color. The shared style uses it for
+the cover, links, captions and page numbers.
+
+Retired per-module logos, chip pictures,
 unused envelope/mode drawings, VU and switch graphics are no longer build
 inputs. The two YM2612 envelope PNGs and the Voice 2612 operator PDF/SVG
-remain explanatory figures in active use. Historical filenames stay stable.
+remain explanatory figures in active use.

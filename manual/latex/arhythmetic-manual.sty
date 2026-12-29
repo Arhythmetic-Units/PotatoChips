@@ -9,16 +9,16 @@
 \pdfgentounicode=1
 \RequirePackage[table]{xcolor}
 \definecolor{manualAccent}{HTML}{BC1826}
-\definecolor{manualInk}{HTML}{1C1D1F}
+\definecolor{manualInk}{HTML}{11141C}
 \definecolor{manualMuted}{HTML}{5B5E63}
-\definecolor{manualCover}{HTML}{CACACA}
+\definecolor{manualCover}{HTML}{E6E9EE}
 \definecolor{manualRule}{HTML}{B4B6BC}
 \RequirePackage{graphicx,booktabs,tabularx,longtable,array,tikz}
 \RequirePackage[margin=1in,headheight=18pt,headsep=18pt,footskip=28pt]{geometry}
 \RequirePackage{enumitem,fancyhdr,titlesec,needspace}
 \RequirePackage[font=small,labelfont=bf,labelsep=period]{caption}
 \RequirePackage[unicode,pdfpagelabels,colorlinks=true,linktoc=all,
-  linkcolor=manualAccent,urlcolor=manualAccent,bookmarksopen=true,
+  linkcolor=manualAccent,urlcolor=manualAccent,citecolor=manualAccent,bookmarksopen=true,
   bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
 \RequirePackage{bookmark,hyperxmp}
 \hypersetup{pdftitle={\manualname\space User Manual | v\manualversion},
@@ -65,16 +65,15 @@
   \hypersetup{pageanchor=false}\thispagestyle{empty}\thispdfpagelabel{Cover}
   \pdfbookmark[1]{Cover}{cover}\pagecolor{manualCover}
   \begingroup\centering\setlength{\parskip}{0pt}
-    \vspace*{4pt}
-    {\small\bfseries POTATO CHIPS\quad / \quad VCV RACK 2\par}
-    \vspace{14pt}
-    {\fontsize{30}{34}\selectfont\bfseries\manualname\par}
+    \vspace*{12pt}
+    {\fontsize{40}{45}\selectfont\bfseries\color{manualAccent}\MakeUppercase{\manualname}\par}
     \vspace{8pt}{\large #1\par}
     \vfill
     \includegraphics[width=\textwidth,height=.48\textheight,keepaspectratio]{img/Panel.png}\par
     \vfill
     \includegraphics[width=.62\textwidth]{../latex/ArhythmeticUnits.pdf}\par
-    \vspace{14pt}{\small User manual\quad / \quad Version \manualversion\par}
+    \vspace{16pt}{\large User manual\quad / \quad Version \manualversion\par}
+    \vspace{6pt}{\small Potato Chips\quad / \quad VCV Rack 2\par}
   \endgroup
   \clearpage\nopagecolor\hypersetup{pageanchor=true}
   \pagenumbering{roman}\pdfbookmark[1]{Contents}{contents}\markboth{Contents}{}
@@ -97,9 +96,9 @@
   \pdfbookmark[1]{Publication details}{colophon}\pagecolor{manualCover}
   \begingroup\centering\setlength{\parskip}{0pt}
     \hypersetup{urlcolor=manualInk}
-    \vspace*{.34\textheight}
+    \vspace*{.32\textheight}
     \includegraphics[width=.68\textwidth]{../latex/ArhythmeticUnits.pdf}\par
-    \vspace{18pt}{\large\bfseries\manualname\space User Manual\par}
+    \vspace{18pt}{\large\bfseries\color{manualAccent}\manualname\space User Manual\par}
     \vspace{6pt}{\small Potato Chips \manualversion\quad / \quad VCV Rack 2\par}
     \vfill
     {\small Christian Kauten and contributors\par}

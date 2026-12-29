@@ -18,8 +18,8 @@ From the repository root:
 make -C tools/capture capture
 make -C tools/capture screenshots
 make -C tools/capture drawings
-make -C tools/capture screenshots MODULE=PotKeys
-make -C tools/capture drawings MODULE=PotKeys
+make -C tools/capture screenshots MODULE=Polynomial
+make -C tools/capture drawings MODULE=Polynomial
 make -C tools/capture capture
 make -C tools/capture test
 make -C tools/capture test-native
@@ -31,11 +31,9 @@ capture, validates the entire requested batch and updates `img/Panel.png` from t
 For an explicit light export, pass `--theme Light` to `export_screenshots.py`.
 `drawings` exports production control bounds through shared TikZ primitives,
 using the reviewed groups in `regions.json`. Select a manual directory name
-with `MODULE`; blank smoke captures accept their manifest slug. Neither
-blank has a publication PNG.
-The [inventory](modules.json) explicitly maps all 17 enabled slugs, panel
-files, widths and 15 manual directories; changes in that inventory require
-review. No sibling checkout is a build dependency.
+with `MODULE`. The [inventory](modules.json) maps all 15 slugs to panel
+files, widths and manual directories. Review any changes to this inventory.
+No sibling checkout is a build dependency.
 
 For repeated export from an unchanged capture, without rerunning Rack:
 
@@ -62,8 +60,8 @@ synchronous process calls (100 ms) before creating the live widget. Rack's
 RNG is seeded with `0x504f5441544f, 0x4348495053` before each live/preview
 construction, making full and selected-module captures use the same fixture.
 There are no parameter overrides, synthetic gates, ROMs or sample files.
-The two blanks have no processing behavior. Untriggered envelopes and idle
-effects intentionally remain idle. The publication fixture validates visuals. A separate post-capture probe
+Untriggered envelopes and idle effects intentionally remain idle. The
+publication fixture validates visuals. A separate post-capture probe
 compares 16-channel audio on the 2A03, 106, GBS and SuperEcho models against
 untouched twins during repeated theme changes; no device is opened.
 
@@ -111,7 +109,7 @@ Do not expect pixel-identical output across different OS/font/graphics builds.
 macOS is verified; Linux's build path is provided but unverified. Windows
 native capture is unsupported. These limits do not affect normal PDF builds.
 
-All 17 live and preview panels use paired native artwork. The renderer
+All 15 live and preview panels use paired native artwork. The renderer
 asserts the selected panel, port and screw SVG pointers, unchanged control
 geometry, module JSON and patch history across each light/dark/light toggle.
 It also verifies immediate construction with dark preference selected.

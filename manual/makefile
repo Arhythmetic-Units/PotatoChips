@@ -1,6 +1,6 @@
-# Stable release filenames; blanks and disabled models have no manuals.
+# Manual directories and release filenames match the module source basenames.
 .DEFAULT_GOAL := all
-MODULES := YM2151 SuperEcho InfiniteStairs BossFight MiniBoss NameCorpOctalWaveGenerator PalletTownWavesSystem Blocks Jairasullator MegaTone PotKeys Pulses StepSaw SuperADSR SuperVCA
+MODULES := Contour Echo Facets Gaussian Octal163 Operator2612 PocketAPU Polynomial PulseFME7 RampVRC6 Staircase2A03 Tone76489 TrioAY Voice2151 Voice2612
 .PHONY: all manual clean $(MODULES)
 all: manual
 manual: $(MODULES)

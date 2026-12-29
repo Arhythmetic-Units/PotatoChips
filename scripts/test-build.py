@@ -119,7 +119,7 @@ clean:
                                     cwd=self.root, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode == 0, succeeds, result.stderr)
         validate('manuals', pdfs, True)
-        sample = pdfs / 'PotKeys.pdf'
+        sample = pdfs / 'Polynomial.pdf'
         text = sample.read_text()
         sample.unlink()
         validate('manuals', pdfs, False)

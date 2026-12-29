@@ -1,103 +1,91 @@
 [
   {
     "slug": "Blocks",
-    "manual": "Blocks",
+    "manual": "Facets",
     "width": 150,
     "panel": "Blocks.svg"
   },
   {
     "slug": "MiniBoss",
-    "manual": "MiniBoss",
+    "manual": "Operator2612",
     "width": 240,
     "panel": "MiniBoss.svg"
   },
   {
     "slug": "106",
-    "manual": "NameCorpOctalWaveGenerator",
+    "manual": "Octal163",
     "width": 510,
     "panel": "NameCorpOctalWaveGenerator.svg"
   },
   {
     "slug": "2612",
-    "manual": "BossFight",
+    "manual": "Voice2612",
     "width": 975,
     "panel": "BossFight.svg"
   },
   {
-    "slug": "2612_Blank1",
-    "manual": null,
-    "width": 480,
-    "panel": "BossFight-Envelope.svg"
-  },
-  {
     "slug": "2A03",
-    "manual": "InfiniteStairs",
+    "manual": "Staircase2A03",
     "width": 150,
     "panel": "InfiniteStairs.svg"
   },
   {
     "slug": "AY_3_8910",
-    "manual": "Jairasullator",
+    "manual": "TrioAY",
     "width": 255,
     "panel": "Jairasullator.svg"
   },
   {
     "slug": "FME7",
-    "manual": "Pulses",
+    "manual": "PulseFME7",
     "width": 120,
     "panel": "Pulses.svg"
   },
   {
     "slug": "GBS",
-    "manual": "PalletTownWavesSystem",
+    "manual": "PocketAPU",
     "width": 300,
     "panel": "PalletTownWavesSystem.svg"
   },
   {
     "slug": "POKEY",
-    "manual": "PotKeys",
+    "manual": "Polynomial",
     "width": 210,
     "panel": "PotKeys.svg"
   },
   {
     "slug": "SuperADSR",
-    "manual": "SuperADSR",
+    "manual": "Contour",
     "width": 180,
     "panel": "SuperADSR.svg"
   },
   {
     "slug": "SuperEcho",
-    "manual": "SuperEcho",
+    "manual": "Echo",
     "width": 240,
     "panel": "SuperEcho.svg"
   },
   {
     "slug": "SuperVCA",
-    "manual": "SuperVCA",
+    "manual": "Gaussian",
     "width": 90,
     "panel": "SuperVCA.svg"
   },
   {
-    "slug": "Sony_S_SMP_Blank1",
-    "manual": null,
-    "width": 420,
-    "panel": "S-SMP-Chip.svg"
-  },
-  {
     "slug": "SN76489",
-    "manual": "MegaTone",
+    "manual": "Tone76489",
     "width": 150,
     "panel": "MegaTone.svg"
   },
   {
     "slug": "VRC6",
-    "manual": "StepSaw",
+    "manual": "RampVRC6",
     "width": 120,
     "panel": "StepSaw.svg"
   },
   {
     "slug": "YM2151",
-    "manual": "YM2151",
+    "manual": "Voice2151",
     "width": 900,
     "panel": "YM2151.svg"
   }

@@ -12,16 +12,16 @@ with tempfile.TemporaryDirectory(prefix='potato-manual-test-') as directory:
     source = root / 'manual'
     source.mkdir()
     shutil.copy(ROOT / 'manual/makefile', source)
-    for name in ('latex', 'SuperEcho'):
+    for name in ('latex', 'Echo'):
         shutil.copytree(ROOT / 'manual' / name, source / name,
                         ignore=shutil.ignore_patterns('.build', 'build', '__pycache__'))
-    manual = source / 'SuperEcho'
+    manual = source / 'Echo'
     original = (manual / 'manual.tex').read_text()
     pdf = manual / '.build/manual.pdf'
-    collection = source / '.build/SuperEcho.pdf'
+    collection = source / '.build/Echo.pdf'
 
     def run(*args, success=True):
-        result = subprocess.run(['make', '-C', str(source), 'MODULES=SuperEcho', *args],
+        result = subprocess.run(['make', '-C', str(source), 'MODULES=Echo', *args],
                                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if (result.returncode == 0) != success:
             raise AssertionError(result.stdout)

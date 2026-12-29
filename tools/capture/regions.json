@@ -1,5 +1,5 @@
 {
-  "Blocks": [
+  "Facets": [
     {
       "label": "Pitch and pitch/FM inputs",
       "box": [
@@ -66,7 +66,7 @@
       ]
     }
   ],
-  "InfiniteStairs": [
+  "Staircase2A03": [
     {
       "label": "Pitch, period and pitch/FM inputs",
       "box": [
@@ -120,7 +120,7 @@
       ]
     }
   ],
-  "StepSaw": [
+  "RampVRC6": [
     {
       "label": "Pitch, period and pitch/FM inputs",
       "box": [
@@ -174,7 +174,7 @@
       ]
     }
   ],
-  "MegaTone": [
+  "Tone76489": [
     {
       "label": "Pitch, period and pitch/FM inputs",
       "box": [
@@ -228,7 +228,7 @@
       ]
     }
   ],
-  "Pulses": [
+  "PulseFME7": [
     {
       "label": "Pitch and pitch/FM inputs",
       "box": [
@@ -282,7 +282,7 @@
       ]
     }
   ],
-  "MiniBoss": [
+  "Operator2612": [
     {
       "label": "Envelope sliders, Loop and Rate Scale",
       "box": [
@@ -336,7 +336,7 @@
       ]
     }
   ],
-  "SuperADSR": [
+  "Contour": [
     {
       "label": "Lane 1 envelope sliders",
       "box": [
@@ -390,7 +390,7 @@
       ]
     }
   ],
-  "SuperVCA": [
+  "Gaussian": [
     {
       "label": "Bypass and filter mode",
       "box": [
@@ -457,7 +457,7 @@
       ]
     }
   ],
-  "PotKeys": [
+  "Polynomial": [
     {
       "label": "Pitch and pitch/FM inputs",
       "box": [
@@ -524,7 +524,7 @@
       ]
     }
   ],
-  "Jairasullator": [
+  "TrioAY": [
     {
       "label": "Three tone voices: pitch, mix switches, FM and level",
       "box": [
@@ -565,7 +565,7 @@
       ]
     }
   ],
-  "NameCorpOctalWaveGenerator": [
+  "Octal163": [
     {
       "label": "Five waveform editors",
       "box": [
@@ -632,7 +632,7 @@
       ]
     }
   ],
-  "PalletTownWavesSystem": [
+  "PocketAPU": [
     {
       "label": "Five waveform editors",
       "box": [
@@ -699,7 +699,7 @@
       ]
     }
   ],
-  "SuperEcho": [
+  "Echo": [
     {
       "label": "Bypass",
       "box": [
@@ -753,7 +753,7 @@
       ]
     }
   ],
-  "BossFight": [
+  "Voice2612": [
     {
       "label": "Algorithm, feedback, LFO, saturation and outputs",
       "box": [
@@ -820,7 +820,7 @@
       ]
     }
   ],
-  "YM2151": [
+  "Voice2151": [
     {
       "label": "Shared pitch, modulation, routing and performance inputs",
       "box": [

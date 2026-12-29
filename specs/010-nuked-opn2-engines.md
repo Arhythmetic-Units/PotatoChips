@@ -235,7 +235,7 @@ make -C test/rack benchmark-ym2612-engines RACK_DIR="$(pwd)/../.."
 ```
 
 Run 009's focused targets once implemented. Build changed manuals with
-`make -C manual/MiniBoss` and `make -C manual/BossFight`; inspect the resulting
+`make -C manual/Operator2612` and `make -C manual/Voice2612`; inspect the resulting
 `build/manual.pdf` files because current recipes can mask TeX failures.
 Record render fixtures, comparisons/tolerances, native steps, performance
 results, platform builds, and package-license inspection separately. Missing
