@@ -310,10 +310,6 @@ Frequency (Left) -5 5 0 0
 Frequency (Right) -5 5 0 0
 Bypass 0 1 0 0
 {"filterMode": 0}
-Sony_S_SMP_Blank1 0 0 0 0
-null
-2612_Blank1 0 0 0 0
-null
 YM2151 57 38 2 0
 Tune -4 4 0 0
 Algorithm 0 7 0 1

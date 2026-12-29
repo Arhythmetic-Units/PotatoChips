@@ -131,7 +131,9 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
     plugin.version = "2.1.1";
     init(&plugin);
     rack::plugin::plugins.push_back(&plugin);
-    CATCH_REQUIRE(plugin.models.size() == 17);
+    CATCH_REQUIRE(plugin.models.size() == 15);
+    CATCH_CHECK(plugin.getModel("2612_Blank1") == nullptr);
+    CATCH_CHECK(plugin.getModel("Sony_S_SMP_Blank1") == nullptr);
     CATCH_CHECK(plugin.getModel("SuperSampler") == nullptr);
     CATCH_CHECK(plugin.getModel("SuperSynth") == nullptr);
     json_t* manifest = json_load_file("plugin.json", 0, nullptr);
@@ -294,7 +296,6 @@ CATCH_TEST_CASE("Module process timing at fixed polyphony", "[.][benchmark]") {
     rack::plugin::plugins.push_back(&plugin);
     std::puts("model,rate,channels,frames,median_us,p99_us,max_us,budget_us");
     for (auto model : plugin.models) {
-        if (model->slug.find("Blank") != std::string::npos) continue;
         for (float rate : {44100.f, 48000.f, 96000.f}) {
             context.engine->setSampleRate(rate);
             for (int channels : {1, 4, 16}) {

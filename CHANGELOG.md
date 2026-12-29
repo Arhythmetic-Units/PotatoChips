@@ -27,6 +27,8 @@ times as long as before.
 
 ### New Modules and Other Changes Since 2.0.1
 
+-   Remove the Contour 2612 and Silicon S-SMP art panels. Rack may report
+    them as missing in older patches. Neither panel processed audio or CV.
 -   Added Voice 2151 (`YM2151`), a 16-lane Yamaha OPM voice with four operators,
     eight algorithms, independent LFO/noise, native detune and stereo routing.
 -   Added paired native panels, three original presets, a debug patch, manual,
@@ -55,7 +57,7 @@ times as long as before.
 -   Preserve Echo bypass, stereo Mix and stereo input gain during module
     randomization; delay, feedback and FIR shaping still randomize (#97).
 
--   Rebrand the 16 existing modules with shared outlined titles and hardware-inspired
+-   Rebrand the 14 existing sound modules with shared outlined titles and hardware-inspired
     light/dark panels. Saved patch identifiers and control positions stay
     unchanged; see the README naming map.
 -   Follow Rack's native dark-panel preference, including screws, ports and
@@ -103,7 +105,7 @@ times as long as before.
 
 -   Flatten DSP math/trigger headers, move Rack helpers to `rack_extensions`,
     and remove Rack dependencies from DSP exceptions and pitch conversions.
--   Update registered module and blank-panel footers to Arhythmetic Units,
+-   Update sound module footers to Arhythmetic Units,
     preserving other artwork, control positions, and patch identifiers.
 -   Fix wavetable right-edge writes and incomplete drags; make previews
     read-only, resolve undo/redo against current module IDs, and use lock-free

@@ -50,7 +50,6 @@
           "value": 1.0
         }
       ],
-      "leftModuleId": 183,
       "rightModuleId": 180,
       "pos": [
         66,
@@ -172,7 +171,6 @@
         }
       ],
       "leftModuleId": 165,
-      "rightModuleId": 183,
       "pos": [
         24,
         0
@@ -614,19 +612,6 @@
       },
       "pos": [
         76,
-        0
-      ]
-    },
-    {
-      "id": 183,
-      "plugin": "KautenjaDSP-PotatoChips",
-      "version": "1.8.0",
-      "model": "S_SMP_Blank1",
-      "params": [],
-      "leftModuleId": 166,
-      "rightModuleId": 2,
-      "pos": [
-        38,
         0
       ]
     }

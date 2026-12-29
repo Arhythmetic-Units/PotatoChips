@@ -50,7 +50,6 @@
         }
       ],
       "leftModuleId": 5,
-      "rightModuleId": 152,
       "pos": [
         52,
         0
@@ -296,24 +295,10 @@
       "version": "1.1.35",
       "model": "Bogaudio-VU",
       "params": [],
-      "leftModuleId": 152,
       "rightModuleId": 154,
       "data": {},
       "pos": [
         94,
-        0
-      ]
-    },
-    {
-      "id": 152,
-      "plugin": "KautenjaDSP-PotatoChips",
-      "version": "1.8.0",
-      "model": "2612_Blank1",
-      "params": [],
-      "leftModuleId": 2,
-      "rightModuleId": 150,
-      "pos": [
-        62,
         0
       ]
     },

@@ -66,15 +66,6 @@
       ]
     },
     {
-      "slug": "2612_Blank1",
-      "name": "Contour 2612",
-      "description": "Passive reference panel illustrating the Voice 2612 Yamaha YM2612 envelope stages. Formerly Boss Fight Envelope Generator (Blank).",
-      "keywords": "Potato Chips KautenjaDSP chiptune retro Yamaha YM2612 OPN2 Sega Genesis Mega Drive ADSR envelope reference diagram Boss Fight Envelope Generator (Blank)",
-      "tags": [
-        "Blank"
-      ]
-    },
-    {
       "slug": "2A03",
       "name": "Staircase 2A03",
       "description": "Two pulse oscillators, triangle, and noise from the Ricoh 2A03 in the Nintendo Entertainment System (NES). Formerly Infinite Stairs.",
@@ -183,15 +174,6 @@
         "Filter",
         "Polyphonic",
         "Voltage-controlled amplifier"
-      ]
-    },
-    {
-      "slug": "Sony_S_SMP_Blank1",
-      "name": "Silicon S-SMP",
-      "description": "Passive panel illustrating the Sony S-SMP sound CPU from the Super Nintendo Entertainment System (SNES). Formerly S-SMP Blank.",
-      "keywords": "Potato Chips KautenjaDSP chiptune retro Sony S-SMP SSMP SPC700 SNES Super Nintendo Super Famicom chip illustration S-SMP Blank",
-      "tags": [
-        "Blank"
       ]
     },
     {

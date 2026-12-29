@@ -126,7 +126,7 @@ python3 scripts/validate.py dependencies
 Individual aliases omit `.cpp`. `TEST_ARGS` passes Catch2 filters/options.
 `CXX`, `CPPFLAGS`, `CXXFLAGS`, and `LDFLAGS` configure standalone builds;
 Rack's own flags are isolated from them even in mixed invocations.
-`make all test-rack` requires the SDK. Its headless suites cover all 17
+`make all test-rack` requires the SDK. Its headless suites cover all 15
 registered models, parameter/default/custom-JSON contracts, existing presets
 and project modules in debug patches, representative audio, common chip
 processing, editor/display ownership, Echo FIR/randomization, and Contour

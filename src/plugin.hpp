@@ -45,7 +45,5 @@ extern rack::Model *modelContour;
 extern rack::Model *modelGaussian;
 extern rack::Model *modelVoice2151;
 
-extern rack::Model *modelSiliconSSMP;
-extern rack::Model *modelContour2612;
 
 #endif  // PLUGIN_HPP

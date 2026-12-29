@@ -52,10 +52,9 @@ keeps that voice out of the normalled mix at the next output.
 
 ## Modules
 
-The released inventory represented by this source contains 15 sound modules
-and two informational blank panels. Module manuals use the established PDF
-asset names below. These links target the latest GitHub release, which may
-lag the checkout; editable sources are in [manual/](manual/).
+Rack's module browser lists 15 sound modules. The manual links below target
+the latest GitHub release, which may lag the checkout. Editable sources are
+in [manual/](manual/).
 
 | Module | Chip / Source | Use | Manual |
 | --- | --- | --- | --- |
@@ -75,18 +74,19 @@ lag the checkout; editable sources are in [manual/](manual/).
 | Echo | Sony S-DSP | Stereo echo with an eight-tap FIR filter | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/SuperEcho.pdf) |
 | Gaussian | Sony S-DSP | Two Gaussian interpolation filters/VCAs | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/SuperVCA.pdf) |
 
-The **Contour 2612** illustrates an envelope;
-the **Silicon S-SMP** illustrates the chip. Both are passive panels.
+Version 2.1.1 removes the **Contour 2612** and **Silicon S-SMP** art panels.
+Rack may report missing modules when opening patches that contain them.
+The **Contour** envelope generator remains available.
 
 ## Names And Panel Themes
 
-Choose **View > Use dark panels if available** in Rack 2.4 or newer. All
-17 modules follow this setting immediately, including browser previews.
+Choose **View > Use dark panels if available** in Rack 2.4 or newer. The
+setting applies immediately to patches and browser previews.
 The module's sound, parameters and saved state are independent of this
 setting. Older Rack versions are unsupported; upgrade Rack before installing
 this build (pre-2.4 clients do not enforce the minimum-version download rule).
 
-Existing patches and presets use unchanged module identifiers. Manuals keep
+All 15 sound modules keep their existing identifiers. Manuals keep
 their established download filenames. Browser descriptions and keywords
 retain the former names; the following table also provides a direct lookup.
 These names and panels describe the checkout; published releases may lag it.
@@ -107,8 +107,6 @@ These names and panels describe the checkout; published releases may lag it.
 | Super ADSR | Contour |
 | Super Echo | Echo |
 | Super VCA | Gaussian |
-| Boss Fight Envelope Generator (Blank) | Contour 2612 |
-| S-SMP Blank | Silicon S-SMP |
 
 ## Patch Ideas
 

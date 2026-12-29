@@ -46,7 +46,7 @@ encapsulation clearer. Match the surrounding layout when editing a type.
     from the display name and preserve acronym case. For example, Pocket
     APU uses `PocketAPU.cpp`, `PocketAPU`, `PocketAPUWidget`, and
     `modelPocketAPU`. Keep its stable Rack slug `GBS` independent of these
-    names. Blank panels use Rack's empty `Module`.
+    names.
 -   Types use `PascalCase`, such as `BLIPBuffer` and `ChipModule`.
 -   Variables and stored state generally use `snake_case`, such as
     `sample_rate` and `clock_rate`. Rack module state also uses camelCase.
