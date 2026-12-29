@@ -65,18 +65,30 @@ struct WaveTableEditor : rack::TransparentWidget {
     unsigned page;
     unsigned length;
     unsigned bit_depth;
-    NVGcolor fill, background, border;
+    NVGcolor fill;
+    const NVGcolor background = nvgRGB(23, 29, 40);
+    const NVGcolor border = nvgRGB(114, 130, 150);
+    /// Trace thickness in Rack pixels.
+    const float trace_width = 1.75f;
+    /// Visual padding for full-scale traces, independent of the edit area.
+    const float trace_inset = 2.f;
     rack::Vec dragPosition;
     bool cursorLocked = false;
     std::unique_ptr<WaveTableAction> action;
 
     WaveTableEditor(rack::engine::Module* module, unsigned page_, const uint8_t* preview_,
-        unsigned length_, unsigned bit_depth_, rack::Vec position, rack::Vec size,
-        NVGcolor fill_ = {{{0.f, 0.f, 1.f, 1.f}}},
-        NVGcolor background_ = {{{0.f, 0.f, 0.f, 1.f}}},
-        NVGcolor border_ = {{{0.2f, 0.2f, 0.2f, 1.f}}}) :
+        unsigned length_, unsigned bit_depth_, rack::Vec position, rack::Vec size) :
         page(page_), length(std::min(length_, unsigned(WavetableBank::SAMPLES))),
-        bit_depth(std::min(bit_depth_, 255u)), fill(fill_), background(background_), border(border_) {
+        bit_depth(std::min(bit_depth_, 255u)) {
+        // Pocket APU and Octal 163 use the same page order in both themes.
+        static const NVGcolor colors[WavetableBank::TABLES] = {
+            nvgRGB(255, 134, 152),
+            nvgRGB(102, 239, 201),
+            nvgRGB(112, 195, 255),
+            nvgRGB(255, 213, 107),
+            nvgRGB(209, 170, 255)
+        };
+        fill = colors[page < WavetableBank::TABLES ? page : 0];
         setPosition(position);
         setSize(size);
         if (auto owner = dynamic_cast<WavetableOwner*>(module)) {
@@ -174,13 +186,16 @@ struct WaveTableEditor : rack::TransparentWidget {
             if (length && bit_depth) {
                 nvgSave(args.vg);
                 nvgScissor(args.vg, 0, 0, box.size.x, box.size.y);
+                const float offset = std::min<float>(trace_inset, box.size.x / (2.f * length));
                 nvgBeginPath(args.vg);
                 for (unsigned i = 0; i < length; ++i) {
-                    float x = box.size.x * i / length;
-                    float y = box.size.y * (static_cast<float>(bit_depth) - samples[i]) / bit_depth;
+                    const float x = box.size.x * i / length + offset;
+                    const float level = (static_cast<float>(bit_depth) - samples[i]) / bit_depth;
+                    const float y = trace_inset + (box.size.y - 2.f * trace_inset) * level;
                     if (i == 0) nvgMoveTo(args.vg, x, y);
                     else nvgLineTo(args.vg, x, y);
                 }
+                nvgStrokeWidth(args.vg, trace_width);
                 nvgStrokeColor(args.vg, fill);
                 nvgStroke(args.vg);
                 nvgClosePath(args.vg);

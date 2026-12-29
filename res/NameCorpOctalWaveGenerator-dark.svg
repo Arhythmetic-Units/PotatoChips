@@ -6,9 +6,49 @@
     <g id="NameCorpOctalWaveGenerator" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="bg">
             <rect fill="#090A0D" x="0" y="0" width="510" height="380" rx="2" />
-
-
-</g>
+        </g>
+        <g id="voice-lanes" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <g id="voice-1" transform="translate(237, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#49263D" />
+                <path stroke="#FF91CB" d="M-2 2L0 0H1V8M-2 8H3" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#FF91CB" />
+            </g>
+            <g id="voice-2" transform="translate(272, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#4B282E" />
+                <path stroke="#FF8890" d="M-2.5 2Q-2.5 0 0 0T2.5 2Q2.5 3 1 4.5L-2.5 8H2.5" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#FF8890" />
+            </g>
+            <g id="voice-3" transform="translate(307, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#493323" />
+                <path stroke="#FFAD6B" d="M-2.5 0H2.5L-1 3.5Q2.5 3 2.5 5.8Q2.5 8 0 8Q-2 8 -2.5 6.5" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#FFAD6B" />
+            </g>
+            <g id="voice-4" transform="translate(342, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#413C20" />
+                <path stroke="#FFDB69" d="M1.5 8V0L-3 5.5H3" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#FFDB69" />
+            </g>
+            <g id="voice-5" transform="translate(377, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#233F32" />
+                <path stroke="#78E7A8" d="M2.5 0H-2L-2.5 3.8Q2.5 2 2.5 5.5Q2.5 8 0 8Q-2 8 -2.5 6.5" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#78E7A8" />
+            </g>
+            <g id="voice-6" transform="translate(412, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#1B3D42" />
+                <path stroke="#69E5DF" d="M2 1Q1 0 0 0Q-2.5 0 -2.5 5.5Q-2.5 8 0 8T2.5 5.5T0 3.2Q-1 3.2 -2.5 4.5" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#69E5DF" />
+            </g>
+            <g id="voice-7" transform="translate(447, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#233452" />
+                <path stroke="#89B9FF" d="M-2.5 0H2.5L-1 8" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#89B9FF" />
+            </g>
+            <g id="voice-8" transform="translate(482, 25)">
+                <rect x="-15" y="-3" width="30" height="328" rx="5" fill="#382D50" />
+                <path stroke="#C69AFF" d="M0 3.8Q-2.3 3.8 -2.3 1.9T0 0T2.3 1.9T0 3.8Q-2.6 3.8 -2.6 6T0 8T2.6 6T0 3.8" />
+                <rect x="-8" y="320" width="16" height="2" rx="1" fill="#C69AFF" />
+            </g>
+        </g>
         <g id="control" transform="translate(161.000000, 23.000000)">
             <g id="output" transform="translate(59.000000, 280.000000)" fill="#F2F2F5">
                 <rect id="background" x="0" y="0" width="278" height="38" rx="5" fill="#101116" stroke="#515563" stroke-width="1" />
