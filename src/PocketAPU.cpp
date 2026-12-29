@@ -442,14 +442,6 @@ struct PocketAPUWidget : ModuleWidget {
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, 0)));
         addChild(createWidget<ThemedScrew>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
         addChild(createWidget<ThemedScrew>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
-        // the fill colors for the wave-table editor lines
-        static constexpr NVGcolor colors[PocketAPU::NUM_WAVEFORMS] = {
-            {{{1.f, 0.f, 0.f, 1.f}}},  // red
-            {{{0.f, 1.f, 0.f, 1.f}}},  // green
-            {{{0.f, 0.f, 1.f, 1.f}}},  // blue
-            {{{1.f, 1.f, 0.f, 1.f}}},  // yellow
-            {{{1.f, 1.f, 1.f, 1.f}}}   // white
-        };
         /// the default wave-table for each page of the wave-table editor
         static constexpr uint8_t* wavetables[PocketAPU::NUM_WAVEFORMS] = {
             SINE,
@@ -469,10 +461,8 @@ struct PocketAPUWidget : ModuleWidget {
                 PocketAPU::SAMPLES_PER_WAVETABLE,  // wave-table length
                 PocketAPU::BIT_DEPTH,              // waveform bit depth
                 Vec(11, 26 + 67 * wave),         // position
-                Vec(136, 60),                    // size
-                colors[wave]                     // line fill color
+                Vec(136, 60)                     // size
             );
-            // add the table editor to the module
             addChild(table_editor);
         }
         for (unsigned i = 0; i < NintendoGBS::OSC_COUNT; i++) {
