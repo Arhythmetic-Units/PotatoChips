@@ -369,3 +369,26 @@ Operator 4 DT1 0 7 0 1
 Operator 4 DT2 0 3 0 1
 Operator 4 AM enable 0 1 0 1
 null
+YM2151Operator 21 18 1 0
+Tune -4 4 0 0
+PM phase modulation amount -1 1 0 0
+Multiplier (0 = half speed) 0 15 1 1
+Fine detune 0 7 0 1
+Coarse detune 0 3 0 1
+Internal feedback 0 7 0 1
+Attack rate 0 31 31 1
+Total level attenuation (higher is quieter) 0 127 0 1
+Decay rate 0 31 0 1
+Sustain level attenuation (higher is quieter) 0 15 0 1
+Sustain rate 0 31 0 1
+Release rate 0 15 15 1
+LFO rate 0 255 0 1
+LFO AM depth 0 127 0 1
+LFO PM depth 0 127 0 1
+Output level 0 1 1 0
+Key rate scaling 0 3 0 1
+LFO waveform 0 3 0 1
+AM sensitivity 0 3 0 1
+PM sensitivity 0 7 0 1
+AM enable 0 1 0 1
+null

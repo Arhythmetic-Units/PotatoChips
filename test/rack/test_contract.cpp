@@ -131,7 +131,7 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
     plugin.version = "2.1.1";
     init(&plugin);
     rack::plugin::plugins.push_back(&plugin);
-    CATCH_REQUIRE(plugin.models.size() == 15);
+    CATCH_REQUIRE(plugin.models.size() == 16);
     CATCH_CHECK(plugin.getModel("2612_Blank1") == nullptr);
     CATCH_CHECK(plugin.getModel("Sony_S_SMP_Blank1") == nullptr);
     CATCH_CHECK(plugin.getModel("SuperSampler") == nullptr);
@@ -272,6 +272,16 @@ CATCH_TEST_CASE("Registered models preserve saved-patch and audio contracts") {
         restore(saved);
     }
     json_decref(modules);
+    json_t* patch = json_load_file("patches/debug/YM2151Operator.vcv", 0, nullptr);
+    CATCH_REQUIRE(patch);
+    unsigned operators = 0;
+    json_array_foreach(json_object_get(patch, "modules"), index, saved) {
+        if (plugin.slug != json_string_value(json_object_get(saved, "plugin"))) continue;
+        restore(saved);
+        ++operators;
+    }
+    CATCH_CHECK(operators == 8);
+    json_decref(patch);
     rack::plugin::plugins.clear();
     rack::contextSet(nullptr);
 }

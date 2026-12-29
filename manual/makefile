@@ -1,6 +1,6 @@
 # Manual directories and release filenames match the module source basenames.
 .DEFAULT_GOAL := all
-MODULES := Contour Echo Facets Gaussian Octal163 Operator2612 PocketAPU Polynomial PulseFME7 RampVRC6 Staircase2A03 Tone76489 TrioAY Voice2151 Voice2612
+MODULES := Contour Echo Facets Gaussian Octal163 Operator2151 Operator2612 PocketAPU Polynomial PulseFME7 RampVRC6 Staircase2A03 Tone76489 TrioAY Voice2151 Voice2612
 .PHONY: all manual clean $(MODULES)
 all: manual
 manual: $(MODULES)

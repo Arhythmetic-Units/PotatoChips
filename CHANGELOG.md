@@ -1,5 +1,10 @@
 # Change Log
 
+## Unreleased
+
+-   Add Operator 2151, a polyphonic Yamaha OPM operator with audio-rate phase
+    modulation, native feedback, three presets and a patching guide.
+
 ## 2.1.1 (2026-12-28)
 
 Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep

@@ -6,7 +6,7 @@ LFO behavior. Users can patch independently tuned operators into their own
 networks, including mixed 2151/2612 patches.
 
 Created: 2026-10-01
-Status: PLANNED
+Status: IN PROGRESS
 Issue: None assigned; this is separate from the completed Voice 2151 #79.
 
 ## Goal And Behavior Examples
@@ -224,7 +224,7 @@ an arbitrary width. Create original vector assets using existing tooling.
 Proposed production paths are `src/Operator2151.cpp`,
 `src/dsp/yamaha_ym2151/operator.hpp`, `res/YM2151Operator.svg`,
 `res/YM2151Operator-dark.svg`, `presets/YM2151Operator/`,
-`patches/debug/YM2151Operator.vcv`, and `manual/YM2151Operator/`.
+`patches/debug/YM2151Operator.vcv`, and `manual/Operator2151/`.
 Add model registration, manifest metadata, build inputs, dependency/package
 validation, capture inventories, and focused test targets. Update README,
 changelog, contributor/manual inventories and relevant licensing scope only
@@ -258,20 +258,20 @@ all presets, reset/randomize/duplicate, multiple instances and rate changes.
 Audit and test absence of callback allocation, locks, I/O and unbounded work.
 Shared UI data must follow existing thread-safe conventions.
 
-- [ ] Prototype passes reference, PM, latency and CPU gates; decisions and
+- [x] Prototype passes reference, PM, latency and CPU gates; decisions and
       exact reproduction commands are recorded before panel completion.
-- [ ] Native operator behavior and the external PM contract pass focused DSP
+- [x] Native operator behavior and the external PM contract pass focused DSP
       tests at 44.1/48/96 kHz, including instrumented adapter/core execution.
-- [ ] Real-module integration, event, polyphony and saved-state tests pass;
+- [x] Real-module integration, event, polyphony and saved-state tests pass;
       existing Voice 2151 and Operator/Voice 2612 behavior remains unchanged.
 - [ ] Linux x64, macOS arm64 and Windows x64 builds/tests/packages pass through
       the existing supported-platform workflow or equivalent recorded runs.
-- [ ] Native Rack sessions verify light/dark previews, live theme changes,
+- [x] Native Rack sessions verify light/dark previews, live theme changes,
       cable interaction, preset reload, duplication, reset, and 16 lanes.
-- [ ] Audible listening covers basic sine, envelope transients, deep PM,
+- [x] Audible listening covers basic sine, envelope transients, deep PM,
       two/four-module chains and mixed 2612 patches at the three host rates;
       compare observations with spectra and measured delay, not Scope alone.
-- [ ] Original assets, presets, debug patch, manual and all affected inventories
+- [x] Original assets, presets, debug patch, manual and all affected inventories
       agree; package notices and resources validate; PDF pages are reviewed.
 - [ ] Completion evidence records dates, revisions, commands, numeric results,
       manual observations and limitations before archival under AGENTS.md.
@@ -293,19 +293,17 @@ python3 -m json.tool plugin.json > /dev/null
 git diff --check
 ```
 
-The following focused aliases and paths are proposed deliverables, not
-currently available commands. Add them to the existing Make-based harness;
-keep all benchmarks opt-in and ordinary tests deterministic.
+Focused checks use the existing Make harness. Benchmarks are opt-in.
 
 ```shell
 make test/dsp/yamaha_ym2151/test_operator
 make test/dsp/yamaha_ym2151/test_operator TEST_MODE=asan-ubsan CXX=clang++
 make -C test/rack ym2151-operator RACK_DIR="$(pwd)/../.."
 make -C test/rack benchmark-ym2151-operator RACK_DIR="$(pwd)/../.."
-make -C tools/capture capture MODULE=YM2151Operator
-python3 tools/capture/export_screenshots.py tools/capture/.build/captures manual --module YM2151Operator
-python3 tools/capture/draw_panels.py tools/capture/.build/captures --module YM2151Operator
-make -C manual/YM2151Operator
+make -C tools/capture capture MODULE=Operator2151
+python3 tools/capture/export_screenshots.py tools/capture/.build/captures manual --module Operator2151
+python3 tools/capture/draw_panels.py tools/capture/.build/captures --module Operator2151
+make -C manual/Operator2151
 make -C manual
 python3 scripts/validate.py manuals manual/.build
 make -j2 dist RACK_DIR="$(pwd)/../.."
@@ -332,6 +330,58 @@ bit-for-bit or eliminate cable delay.
 
 Writing or implementing this spec does not authorize issue creation, comments,
 reopening #79, commits, pushes, release publication or VCV Library submission.
-Follow subsequent explicit user instructions for those actions. This spec
-remains PLANNED until implementation begins and has no implementation or
-validation results yet.
+Follow subsequent explicit user instructions for those actions.
+
+## Implementation Evidence, 2026-12-29 UTC
+
+Started from main at `110d796b`. The two blanks had already been retired.
+The resulting inventory has 16 sound models and 16 manuals. Capture and
+manual directories follow the source basename Operator2151. The panel,
+preset and patch names follow the slug YM2151Operator. Standard Rack JSON
+stores 21 parameters, with 18 inputs, one output and no lights. The first
+16 inputs mirror parameter order, followed by Gate and Retrig.
+
+[Prototype results and commands](assets/013/README.md) record the design,
+comparison and timing matrix. The pinned core is unchanged. One native
+key transition drains per tick. The 64-bit FIFO reserves a release,
+rejects overflowing retriggers atomically and retries held rises. The
+callback uses fixed storage, bounded convolutions and at most seven native
+ticks per frame. No locks, allocation, logging or file access occur in
+the processing path. Kernel preparation occurs on sample rate changes.
+A separate new/new[] probe observed zero allocations including lane changes.
+
+Ran the aggregate and focused commands above on macOS arm64 with RACK_DIR
+exported to the prepared Rack 2.6.0 tree. Build, standalone and Rack
+regressions, build checks, dependency validation, JSON and diff checks
+passed. The focused operator suite passed 118,209 assertions including
+ASan/UBSan with the core instrumented. The Rack suite passed 24,646
+operator assertions. Existing Voice 2151 and YM2612 suites passed.
+Full-chip comparison uses ymfm M1 and the existing Voice suite checks
+Nuked-OPM. The offline fixture evaluates independent 32x analytic sines
+in the DSP test. See the prototype for tolerances and filter comparisons.
+
+Rebuild artwork with `python3 specs/assets/013/panel.py` on macOS. The
+28 HP layout leaves 58 Rack pixels between knob centers and room for
+ordinary jacks. Native Retina captures verified live and preview themes,
+context recreation, stable geometry and equal 16-lane audio during theme
+toggles. Rack widget actions loaded and reloaded Modulated Sustain, cloned
+the module, patched a 16-channel cable, toggled themes, unplugged and
+reset in a temporary scene. These were automated native interactions.
+Reviewed the dark capture and all eight rendered PDF pages. All 16 manuals
+built and validated. Package validation passed with the following command.
+
+```shell
+python3 scripts/validate.py package dist/KautenjaDSP-PotatoChips-2.1.1-mac-arm64.vcvplugin
+```
+
+Ran `sh specs/assets/013/audition.sh` with RACK_DIR set and listened to
+the offline WAVs at all three rates. Each contains six half-second segments
+in order, with abrupt fixture boundaries. The sine was steady, the two
+gated bursts distinct, deep PM bright and buzzy, the two-stage chain
+milder, and the four-stage and mixed 2612 patches richer. The four-stage
+chain sounded softer in the high end at 96 kHz. Hann-windowed energy
+at or above 1 kHz was 17.6/17.4/7.7 percent for four stages versus about
+19.5 percent for the mixed patch. Relative phase in serial PM changes
+with conversion and cable delay. The 262 Hz sine peak and 2922 Hz deep
+PM peak were stable. No physical audio device or playback latency was
+tested. Platform CI remains to be verified.

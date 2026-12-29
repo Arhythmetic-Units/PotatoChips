@@ -52,7 +52,7 @@ keeps that voice out of the normalled mix at the next output.
 
 ## Modules
 
-Rack's module browser lists 15 sound modules. The manual links below target
+Rack's module browser lists 16 sound modules. The manual links below target
 the latest GitHub release, which may lag the checkout. Editable sources are
 in [manual/](manual/).
 
@@ -66,6 +66,7 @@ in [manual/](manual/).
 | Polynomial | Atari POKEY | Pulse voices, noise, and distortion modes | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Polynomial.pdf) |
 | Tone 76489 | Texas Instruments SN76489 | Pulse voices and periodic/white noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Tone76489.pdf) |
 | Voice 2151 | Yamaha YM2151 | Four-operator FM, per-lane LFO and noise | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2151.pdf) |
+| Operator 2151 | Yamaha YM2151 | Single operator with audio-rate phase modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2151.pdf) |
 | Voice 2612 | Yamaha YM2612 | Four-operator FM voice | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Voice2612.pdf) |
 | Operator 2612 | Yamaha YM2612 | Single FM operator with external modulation | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Operator2612.pdf) |
 | Octal 163 | Namco 163 | Eight voices with editable wavetables | [PDF](https://github.com/Arhythmetic-Units/PotatoChips/releases/latest/download/Octal163.pdf) |
@@ -86,7 +87,7 @@ The module's sound, parameters and saved state are independent of this
 setting. Older Rack versions are unsupported; upgrade Rack before installing
 this build (pre-2.4 clients do not enforce the minimum-version download rule).
 
-All 15 sound modules keep their existing identifiers. Manual PDFs use current
+All 15 previous sound modules keep their existing identifiers. Manual PDFs use current
 module names without spaces or hyphens. Browser descriptions and keywords
 retain the former names listed below.
 These names and panels describe the checkout; published releases may lag it.

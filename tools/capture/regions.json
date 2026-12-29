@@ -886,5 +886,59 @@
         -18
       ]
     }
+  ],
+  "Operator2151": [
+    {
+      "label": "Pitch, multiplier, detune, feedback, external PM and output level",
+      "box": [
+        5,
+        31,
+        410,
+        101
+      ],
+      "marker": [
+        -17,
+        80
+      ]
+    },
+    {
+      "label": "Envelope rates, attenuation and key scaling",
+      "box": [
+        5,
+        141,
+        410,
+        101
+      ],
+      "marker": [
+        -17,
+        190
+      ]
+    },
+    {
+      "label": "LFO rate, depth, waveform, AM enable and sensitivities",
+      "box": [
+        5,
+        251,
+        410,
+        51
+      ],
+      "marker": [
+        -17,
+        276
+      ]
+    },
+    {
+      "label": "LFO CV, Gate, Retrigger and audio output",
+      "box": [
+        5,
+        303,
+        410,
+        50
+      ],
+      "marker": [
+        -17,
+        330
+      ]
+    }
   ]
 }

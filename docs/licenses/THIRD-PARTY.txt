@@ -393,7 +393,7 @@ Paired palette/title compositions prepared with Codex in October 2026.
 Built-in ImageGen concept sheets remain development references. Existing
 panel/control-label/chip illustrations retain their preceding provenance.
 
-Yamaha OPM engines (spec 011)
+Yamaha OPM engines (specs 011 and 013)
 ----------------------------
 Production: dep/ymfm/ymfm_opm.cpp, ymfm_opm.h, ymfm_fm.ipp, ymfm_fm.h, ymfm.h.
 Origin: https://github.com/aaronsgiles/ymfm

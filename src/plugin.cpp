@@ -39,4 +39,5 @@ void init(Plugin* instance) {
     instance->addModel(modelContour);
     instance->addModel(modelGaussian);
     instance->addModel(modelVoice2151);
+    instance->addModel(modelOperator2151);
 }
