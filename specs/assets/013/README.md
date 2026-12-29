@@ -45,6 +45,25 @@ Reject that design. At 96 kHz, 32 kHz input left -98.7 dB residual after
 one stage. Check independent ideal-bandlimited tones through 12 kHz
 within 0.02 RMS, and reject 32 kHz to below 0.001 RMS at 96 kHz.
 
+## Listening And Allocation Check
+
+From the repository root on macOS with the same RACK_DIR, run
+`sh specs/assets/013/audition.sh`. Listen to the three `.build/tones-*.wav`
+files. The executable returns 2 if it detects a C++ allocation in an
+Operator 2151 callback and 3 for invalid or out-of-range output. To
+reproduce the spectral measurements, run this with Python and NumPy.
+
+```shell
+python3 - <<'PYTHON'
+import numpy as np
+for rate in (44100, 48000, 96000):
+    tones = np.fromfile(f'.build/tones-{rate}.f32', 'f').reshape(6, -1)
+    for tone in tones:
+        power = abs(np.fft.rfft(tone * np.hanning(len(tone)))) ** 2
+        print(rate, 2 * np.argmax(power), 100 * power[500:].sum() / power.sum())
+PYTHON
+```
+
 ## Callback Cost
 
 [Timing](callbacks.csv) gives fractions of the block deadline for 300

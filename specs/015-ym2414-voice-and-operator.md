@@ -39,7 +39,7 @@ listing YM2414 as supported is not proof of a complete faithful backend.
 
 Read [Voice 2151](../src/Voice2151.cpp), its
 [adapter](../src/dsp/yamaha_ym2151/voice.hpp),
-[013](013-ym2151-operator.md), and the
+[013](archive/013-ym2151-operator.md), and the
 [existing ymfm provenance](../dep/ymfm/provenance.json). This spec owns both
 OPZ modules and their artifacts. Reuse the existing clock/queue/testing
 patterns where appropriate; OPM register layout and pitch mapping are not
@@ -98,7 +98,7 @@ native envelope/key scaling and verified OPZ LFO controls. The sole Audio
 output is mono per polyphonic lane. This is an extraction of the chip's
 operator math and clocks, not a generic FM oscillator with an OPZ label.
 
-Use [013's external PM contract](013-ym2151-operator.md#external-pm):
+Use [013's external PM contract](archive/013-ym2151-operator.md#external-pm):
 amount -1 to +1/default 0; at +1, +5 V is +1 phase cycle; input clamps to
 +/-10 V and non-finite input contributes zero. Evaluate every host frame,
 convert onto the native timeline, wrap with defined signed arithmetic, and

@@ -246,7 +246,8 @@ int main(int argc, char** argv) {
                     settings::safeMode = true;
                     settings::threadCount = 1;
                     context.patch = new patch::Manager;
-                    inspectOperator2151(widget.release(), argv[2]);
+                    inspectOperator2151(widget.release(), argv[2],
+                                        std::string(argv[3]) + "/Operator2151-Cable");
                     json_object_set_new(report, "operator_interactions_verified", json_true());
                 }
                 if (slug == "SuperEcho") {

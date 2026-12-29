@@ -126,10 +126,10 @@ Individual aliases omit `.cpp`. `TEST_ARGS` passes Catch2 filters/options.
 `CXX`, `CPPFLAGS`, `CXXFLAGS`, and `LDFLAGS` configure standalone builds;
 Rack's own flags are isolated from them even in mixed invocations.
 `make all test-rack` requires the SDK. Its headless suites cover all 16
-registered models, parameter/default/custom-JSON contracts, Echo and Operator 2151 presets,
-legacy module settings, representative audio, common chip
-processing, editor/display ownership, Echo FIR/randomization, and Contour
-clock/gate behavior.
+registered models, parameter/default/custom-JSON contracts, Echo and
+Operator 2151 presets, legacy module settings, representative audio,
+common chip processing, editor/display ownership, Echo FIR/randomization,
+and Contour clock/gate behavior.
 Fixture provenance and tolerances are documented in `test/rack/fixtures/README.md`. These checks do not replace
 graphical or audible Rack checks.
 
@@ -275,8 +275,8 @@ VCV Library. Work through these checks for an explicitly requested release:
     `TrioAY.pdf`, `Polynomial.pdf`, `Tone76489.pdf`, `Voice2612.pdf`,
     `Operator2612.pdf`, `Octal163.pdf`,
     `PocketAPU.pdf`, `Contour.pdf`, `Echo.pdf`,
-    `Gaussian.pdf`, `Operator2151.pdf`, and `Voice2151.pdf`. PDF assets are published separately
-    from plugin packages.
+    `Gaussian.pdf`, `Operator2151.pdf`, and `Voice2151.pdf`. PDF assets are
+    published separately from plugin packages.
 6.  Publish only when authorized. Confirm uploaded release assets and links;
     a checkout, tag, GitHub release, and PDF upload are different outputs.
 7.  Submit the release separately through the

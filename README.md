@@ -113,6 +113,9 @@ These names and panels describe the checkout; published releases may lag it.
 
 -   Combine Staircase 2A03' pulse and triangle voices for a melody and bass,
     then add its noise voice for percussion.
+-   Connect one Operator 2151 OUT to another's PM and raise the receiving
+    PM amount to 0.1. The [example patch](patches/debug/YM2151Operator.vcv)
+    adds four-stage and mixed 2612 networks using VCV Fundamental.
 -   Patch Operator 2612 into its FM input, starting with a small modulation
     depth, or use Voice 2612's algorithms for layered FM sounds.
 -   Send a synth voice through Gaussian and Echo; modulate the echo
