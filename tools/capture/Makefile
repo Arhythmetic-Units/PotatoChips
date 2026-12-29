@@ -14,7 +14,7 @@ CXXFLAGS += -march=nehalem
 CFLAGS += -march=nehalem
 endif
 ifdef ARCH_MAC
-GL_LIBS := -framework OpenGL
+GL_LIBS := -framework OpenGL -lobjc
 else ifdef ARCH_WIN
 $(error Capture currently supports macOS and Linux desktop sessions)
 else

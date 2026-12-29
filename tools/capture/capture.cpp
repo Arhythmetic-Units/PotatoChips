@@ -98,14 +98,13 @@ int main(int argc, char** argv) {
     plugin.slug = "KautenjaDSP-PotatoChips";
     init(&plugin);
     plugin::plugins.push_back(&plugin);
-    if (!glfwInit()) {
+    if (!initCaptureGraphics()) {
         std::cerr << "Capture requires a graphical desktop and OpenGL\n";
         return 2;
     }
     int result = 0;
     try {
-        context.window = new window::Window;
-        glfwHideWindow(context.window->win);
+        createCaptureWindow(context);
         settings::showTipsOnLaunch = false;
         settings::rackBrightness = 1.f;
         context.scene = new app::Scene;
