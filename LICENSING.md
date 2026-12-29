@@ -16,13 +16,20 @@ The artwork terms below impose no additional conditions on that code.
 Imported material also carries the provenance and terms recorded in
 [THIRD-PARTY.txt](docs/licenses/THIRD-PARTY.txt).
 
-The YM2612 import has an unresolved historical license discrepancy: its
-original MAME notice restricted commercial redistribution, while current
-local headers state GPL-3.0-or-later. The original notice is reproduced in
-[MAME-HISTORICAL.txt](docs/licenses/MAME-HISTORICAL.txt). Modern upstream
-licensing alone does not establish permission for this exact older import.
-This inventory preserves that evidence and does not certify that the
-blanket source declaration resolves the discrepancy.
+Voice 2612 and Operator 2612 use an adaptation of the OPN synthesis code
+in [MAME 0.172](https://github.com/mamedev/mame/blob/f67cb62dbcd3f6158e3c9187b1bd8719c8c5a955/src/devices/sound/fm.cpp).
+Jarek Burczynski and Tatsuyuki Satoh are credited in the upstream file.
+Its GPL-2.0-or-later terms allow the project to use version 3.
+
+Earlier revisions used Shay Green's 2006 Game_Music_Emu add-on. Its
+[historical notice](docs/licenses/MAME-HISTORICAL.txt) restricts sale
+and commercial use. The [MAME license](https://www.mamedev.org/legal.html)
+does not apply retroactively. Review the conflicting terms before
+redistributing those earlier sources or binaries.
+
+The separate TercerBrazo CV2612 integration has a GPL-3.0-or-later
+declaration in its upstream manifest. The [component inventory][inventory]
+records the contributors, revisions and changes to both code families.
 
 ## Visual Assets
 
@@ -42,10 +49,12 @@ license does not permit sharing adaptations or commercial use. Exceptions
 and limitations under applicable law still apply. See the additional
 permission for demonstrations below.
 
-The component inventory separately identifies imported algorithm diagrams
-and manual raster illustrations whose original author/license is not
-fully established. The project artwork declaration does not establish
-third-party ownership.
+Voice 2612 ships eight redrawn algorithm diagrams with a TercerBrazo
+history. Confirm the artwork terms for the SVGs and their reproductions.
+The two 2612 manuals share one envelope image of unknown authorship.
+Its technical reference to Sega does not establish permission to share
+the image in source or PDFs. Obtain permission or create independent
+illustrations before relying on the project artwork terms.
 
 The runtime footer uses Arhythmetic Units vector artwork,
 copyright 2025-2026 Arhythmetic Units, under the same CC-BY-NC-ND-4.0 terms.
@@ -71,7 +80,7 @@ graphics; Rack supplies the RGB light and widget implementation.
 You may create, perform, distribute and sell your original music and
 recordings made with Potato Chips. This permission concerns your musical
 output. Redistribution of the plugin and its components remains subject
-to their respective terms, including the unresolved YM2612 issue above.
+to their respective terms, including third-party asset terms.
 
 Christian Kauten and Arhythmetic Units also permit you to show their
 Potato Chips artwork as it appears in use in screenshots, videos,
@@ -86,10 +95,15 @@ in your own music, including commercial performances and recordings.
 This includes the three original Voice 2151 presets in `presets/YM2151/`
 and our original settings in example patches from earlier releases.
 
-The origins of the game-associated Echo filter settings in
-`presets/SuperEcho/` remain under review. Game names do not establish
-authorship or permission.
-This musical-use permission grants no additional rights to redistribute
+Echo's `Default.vcvm` matches the project's own filter initialization.
+The other 59 presets in `presets/SuperEcho/` transcribe settings matching
+[Vitor Vilela's SnesLab tables](https://sneslab.net/mw/index.php?title=FIR_Filter&oldid=945).
+The [inventory][inventory] records the conversions and attribution.
+Keep those credits and review the historical table terms and underlying
+game settings before redistributing the collection in source, plugin
+packages or separate files.
+
+The musical-use permission grants no additional rights to redistribute
 standalone files or collections, third-party material or other plugins
 referenced by a patch.
 
@@ -139,3 +153,5 @@ pinned Nuked-OPM core is a test reference only, under
 [LGPL-2.1-or-later](docs/licenses/LGPL-2.1-Nuked-OPM.txt). Exact revisions,
 checksums and local ymfm changes are recorded in each
 `dep/` provenance file and the component inventory.
+
+[inventory]: docs/licenses/THIRD-PARTY.txt

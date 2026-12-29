@@ -54,8 +54,8 @@ TEST_CASE("SSG key-on retains attenuation and shared clock, with independent pha
 }
 TEST_CASE("SSG retains zero-rate holds and repeated phase resets above its boundary") {
     OperatorContext context; context.set_sample_rate(48000, 768000); context.reset();
-    Operator op; op.reset(context); op.set_frequency(context, 440);
-    op.set_attack_rate(1); op.set_ssg_enabled(true); op.refresh_phase_and_envelope();
+    Operator op; op.reset(); op.set_frequency(context, 440);
+    op.set_attack_rate(1); op.set_ssg_enabled(true); op.refresh_phase_and_envelope(context);
     op.set_gate(true, true);
     for (int n = 0; n < 20; ++n) {
         op.update_phase_counters(context);
