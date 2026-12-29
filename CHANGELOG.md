@@ -1,5 +1,15 @@
 # Change Log
 
+## 2.1.2 (2026-12-29)
+
+-   Redesign the Voice 2151, Operator 2151, Voice 262 and Operator 262
+    panels. Voice 262 now shows the routing for the first polyphonic
+    channel, and Operator 262 shows its waveform. Both displays follow CV.
+-   Update the Octal 163 panel and use matching page colors and clearer
+    waveform traces in the Octal 163 and Pocket APU wavetable editors.
+-   Refresh all 18 manuals with dark panel maps. Show both Rack themes
+    in the README and link each patch guide to its manual.
+
 ## 2.1.1 (2026-12-29)
 
 Potato Chips 2.1.1 requires Rack 2.4 or newer. All active modules keep
