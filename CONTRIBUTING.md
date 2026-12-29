@@ -204,6 +204,20 @@ than a mandatory C++ build. Run `git diff --check` and review the complete
 diff, including new files. Distinguish passing DSP tests, a successful Rack
 build, and an actual manual Rack session in completion reports.
 
+## Licensing And Attribution
+
+Follow [LICENSING.md](LICENSING.md) when adding code, artwork, presets or
+patches. Identify original contributions and credit imported material.
+For each import, record the source, revision, author, applicable terms,
+local changes and any unresolved permissions in the
+[component inventory](docs/licenses/THIRD-PARTY.txt). Preserve upstream
+notices and include required license texts in `docs/licenses/`.
+
+Distinguish original settings from values taken from games or other
+sources. Document how you obtained them. Identify third-party material
+in patches and screenshots before extending any project permissions to
+new content. Keep earlier grants and historical notices intact.
+
 ## Manuals And Assets
 
 Edit `manual/<Module>/sections/*.tex`; keep identity, explicit manifest

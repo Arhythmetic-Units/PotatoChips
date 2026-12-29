@@ -131,10 +131,19 @@ Read [SUPPORT.md](SUPPORT.md) for troubleshooting and useful bug reports.
 tests, manual assets, and release preparation. [Specifications](specs/README.md)
 describe planned work; a spec is not an implemented feature or release date.
 
-The source, artwork, and dependencies have distinct terms. See
-[LICENSING.md](LICENSING.md) and the
-[component inventory](docs/licenses/THIRD-PARTY.txt), including its recorded
-historical provenance gaps. Source API documentation lives in code comments.
+Source API documentation lives in code comments.
+
+## License
+
+You may sell your original music and recordings made with Potato Chips
+and show our artwork in use in monetized tutorials, reviews and demos.
+
+Project code uses [GPL-3.0-or-later](LICENSE). Original artwork and branding
+use [CC BY-NC-ND 4.0](docs/licenses/CC-BY-NC-ND-4.0.txt).
+See [LICENSING.md](LICENSING.md) for the demonstration permission, preset
+and patch terms, and trademarks. The [component inventory](docs/licenses/THIRD-PARTY.txt)
+records separate dependency terms and unresolved provenance, including
+the historical YM2612 redistribution restrictions.
 
 [library]: https://library.vcvrack.com/KautenjaDSP-PotatoChips
 [installing]: https://vcvrack.com/manual/Installing#installing-plugins-not-available-on-the-vcv-library
