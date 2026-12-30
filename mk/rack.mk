@@ -4,7 +4,7 @@ ifneq ($(filter-out ordinary asan-ubsan,$(RACK_TEST_MODE)),)
 $(error RACK_TEST_MODE must be ordinary or asan-ubsan)
 endif
 RACK_TEST_BUILD := .build/$(RACK_TEST_MODE)/rack
-RACK_TEST_FLAGS := $(filter-out -std=% -municode,$(CXXFLAGS)) -std=c++14 -Idep/catch2-v3
+RACK_TEST_FLAGS := $(filter-out -std=% -municode,$(CXXFLAGS)) -std=c++14 -Ivendor/catch2-v3
 ifeq ($(RACK_TEST_MODE),asan-ubsan)
 RACK_TEST_FLAGS := $(filter-out -O% -funsafe-math-optimizations,$(RACK_TEST_FLAGS)) -O1 -fsanitize=address,undefined -fno-sanitize-recover=all
 endif
@@ -27,7 +27,7 @@ test-rack: $(RACK_TEST_BINARIES)
 $(RACK_TEST_BINARIES): $(RACK_TEST_BUILD)/%$(RACK_TEST_SUFFIX): $(RACK_TEST_BUILD)/%.o $(RACK_TEST_BUILD)/catch.o
 	$(CXX) $(RACK_TEST_FLAGS) -o $@ $^ $(RACK_TEST_LINK)
 $(RACK_TEST_OBJECTS): $(RACK_TEST_BUILD)/%.o: test/rack/%.cpp
-$(RACK_TEST_BUILD)/catch.o: dep/catch2-v3/catch_amalgamated.cpp
+$(RACK_TEST_BUILD)/catch.o: vendor/catch2-v3/catch_amalgamated.cpp
 $(RACK_TEST_OBJECTS) $(RACK_TEST_BUILD)/catch.o: $(RACK_TEST_BUILD)/config Makefile mk/rack.mk
 	@mkdir -p $(@D)
 	$(CXX) $(RACK_TEST_FLAGS) -MD -MP -c -o $@ $(firstword $(filter %.cpp,$^))
@@ -52,7 +52,7 @@ test-ym2151: $(RACK_TEST_BUILD)/test_ym2151$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< $(TEST_ARGS)
 benchmark-ym2151: $(RACK_TEST_BUILD)/test_ym2151$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< '[benchmark]'
-$(RACK_TEST_BUILD)/test_ym2151$(RACK_TEST_SUFFIX): .build/plugin/dep/ymfm/ymfm_opm.cpp.o
+$(RACK_TEST_BUILD)/test_ym2151$(RACK_TEST_SUFFIX): .build/plugin/vendor/ymfm/ymfm_opm.cpp.o
 
 .PHONY: benchmark-modules
 benchmark-modules: $(RACK_TEST_BUILD)/test_contract$(RACK_TEST_SUFFIX)
@@ -62,10 +62,10 @@ test-ymf262: $(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< $(TEST_ARGS)
 benchmark-ymf262: $(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< '[benchmark]'
-$(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX): .build/plugin/dep/ymfm/ymfm_opl.cpp.o
+$(RACK_TEST_BUILD)/test_ymf262$(RACK_TEST_SUFFIX): .build/plugin/vendor/ymfm/ymfm_opl.cpp.o
 .PHONY: test-ym2151-operator benchmark-ym2151-operator
 test-ym2151-operator: $(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< $(TEST_ARGS)
 benchmark-ym2151-operator: $(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX)
 	DYLD_LIBRARY_PATH="$(abspath $(RACK_DIR))" LD_LIBRARY_PATH="$(abspath $(RACK_DIR))" $< '[benchmark]'
-$(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX): .build/plugin/dep/ymfm/ymfm_opm.cpp.o
+$(RACK_TEST_BUILD)/test_ym2151_operator$(RACK_TEST_SUFFIX): .build/plugin/vendor/ymfm/ymfm_opm.cpp.o

@@ -42,7 +42,7 @@ ABANDONED and archived on 2026-12-29 (UTC).
 | Spec | Focus | Primary Files | Dependencies |
 | --- | --- | --- | --- |
 | [001](archive/001-licensing-and-project-documentation.md) | Licensing, README, contributor and support guidance, public metadata | Root Markdown, license texts, `docs/licenses/`, GitHub templates, `plugin.json` | Complete; archived. Public documentation baseline for later work. |
-| [002](archive/002-build-tests-and-ci.md) | Make-based tests, build hygiene, CI, release artifact validation | `Makefile`, `mk/`, `dep/`, test harness, `.github/workflows/`, build scripts and ignore rules | Complete; archived. Build/test baseline for later work. |
+| [002](archive/002-build-tests-and-ci.md) | Make-based tests, build hygiene, CI, release artifact validation | `Makefile`, `mk/`, `vendor/`, test harness, `.github/workflows/`, build scripts and ignore rules | Complete; archived. Build/test baseline for later work. |
 | [003](archive/003-source-organization-and-rack-integration.md) | DSP header organization, Rack helpers, panel identity, UI lifecycle | `src/`, runtime `res/`, focused regression fixtures | Complete; archived. Native theme delivery remains with 008. |
 | [004](archive/004-manual-content-and-publication-style.md) | Manual source structure, shared typography, operating guides, reliable PDF builds | `manual/`, shared LaTeX/build rules | Complete; archived. Manual conventions for later changes. |
 | [005](archive/005-production-panel-captures-and-figures.md) | Native module screenshots and source-controlled panel reference drawings | `tools/capture/`, `manual/*/img/`, `manual/*/figures/`, shared drawing primitives | Complete; archived. Theme-specific capture updates remain with 008. |

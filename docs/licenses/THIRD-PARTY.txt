@@ -347,13 +347,13 @@ it does not distribute the Rack application or SDK.
 
 Catch2 (test-only)
 -----------------
-Files: dep/catch2-v3/ (unmodified amalgamated distribution).
+Files: vendor/catch2-v3/ (unmodified amalgamated distribution).
 Origin: https://github.com/catchorg/Catch2
 Pinned revision: 317ac1ed4c0bb6e6b91eafc817e05c488feffcb3 (v3.16.0).
-Exact source/header/license SHA-256 hashes: dep/catch2-v3/provenance.json.
+Exact source/header/license SHA-256 hashes: vendor/catch2-v3/provenance.json.
 Replaces test-only submodule fba0feeba1e3b94b846d4c64338d53356671d44a.
 Author: Phil Nash and Catch2 contributors; retain per-file notices.
-License: Boost Software License 1.0, copied from dep/catch2-v3/LICENSE_1_0.txt to
+License: Boost Software License 1.0, copied from vendor/catch2-v3/LICENSE_1_0.txt to
 BSL-1.0.txt. Catch2 is used by standalone tests and is not linked into or
 packaged as code in the plugin.
 
@@ -395,17 +395,17 @@ panel/control-label/chip illustrations retain their preceding provenance.
 
 Yamaha OPL3 (spec 014)
 ----------------------
-Production: dep/ymfm/ymfm_opl.cpp and ymfm_opl.h with the shared FM files
+Production: vendor/ymfm/ymfm_opl.cpp and ymfm_opl.h with the shared FM files
 listed below. Same Aaron Giles copyright, BSD license and revision as OPM.
 Only the register implementation is imported. C++11 offset helpers omit
 constexpr and unused parameter names. The OPL3 templates are explicitly
-instantiated. See dep/ymfm/provenance.json for both sets of checksums.
+instantiated. See vendor/ymfm/provenance.json for both sets of checksums.
 External test only: https://github.com/nukeykt/Nuked-OPL3
 267ec689abd2792469698a85bec1ebb4d57254ce (LGPL-2.1-or-later).
 
 Yamaha OPM engines (specs 011 and 013)
 --------------------------------------
-Production: dep/ymfm/ymfm_opm.cpp, ymfm_opm.h, ymfm_fm.ipp, ymfm_fm.h, ymfm.h.
+Production: vendor/ymfm/ymfm_opm.cpp, ymfm_opm.h, ymfm_fm.ipp, ymfm_fm.h, ymfm.h.
 Origin: https://github.com/aaronsgiles/ymfm
 Revision: 81aec25ccbb98f4873a255f7551ac4dadac59b4a.
 Copyright 2021 Aaron Giles; BSD-3-Clause-ymfm.txt reproduces upstream LICENSE.
@@ -415,13 +415,13 @@ OPM offset helpers. Local warning fixes omit unused parameter names and
 guard register and timer indices because MinGW assertions can return.
 No synthesis tables or algorithms changed.
 
-Independent test reference: dep/Nuked-OPM/opm.c and opm.h.
+Independent test reference: vendor/Nuked-OPM/opm.c and opm.h.
 Origin: https://github.com/nukeykt/Nuked-OPM
 Revision: f209e6ed3712032b641d53ce8fb24824eae6adc3.
 Copyright 2020, 2026 Nuke.YKT; LGPL-2.1-or-later.
 LGPL-2.1-Nuked-OPM.txt reproduces upstream LICENSE. Unmodified, compiled as
 C for tests only. Not linked into the plugin. No ROMs or voice banks used.
-Both dependencies have exact local checksums in dep/<name>/provenance.json.
+Both dependencies have exact local checksums in vendor/<name>/provenance.json.
 
 Voice 2151 panels and algorithm diagrams are original vector compositions,
 prepared with Codex in 2026, under the project's CC-BY-NC-ND-4.0 artwork

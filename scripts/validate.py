@@ -20,17 +20,17 @@ def check_tag(tag):
 
 
 def dependencies():
-    pins = json.loads((ROOT / 'dep/catch2-v3/provenance.json').read_text())
+    pins = json.loads((ROOT / 'vendor/catch2-v3/provenance.json').read_text())
     for name, digest in pins['sha256'].items():
-        data = (ROOT / 'dep/catch2-v3' / name).read_bytes()
+        data = (ROOT / 'vendor/catch2-v3' / name).read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f'Catch2 checksum mismatch: {name}')
-    if (ROOT / 'docs/licenses/BSL-1.0.txt').read_bytes() != (ROOT / 'dep/catch2-v3/LICENSE_1_0.txt').read_bytes():
+    if (ROOT / 'docs/licenses/BSL-1.0.txt').read_bytes() != (ROOT / 'vendor/catch2-v3/LICENSE_1_0.txt').read_bytes():
         raise ValueError('Packaged Catch2 license differs from vendored license')
 
     for dependency, notice in [('ymfm', 'BSD-3-Clause-ymfm.txt'),
                                ('Nuked-OPM', 'LGPL-2.1-Nuked-OPM.txt')]:
-        folder = ROOT / 'dep' / dependency
+        folder = ROOT / 'vendor' / dependency
         pins = json.loads((folder / 'provenance.json').read_text())
         for name, digest in pins['sha256'].items():
             if hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
@@ -55,7 +55,7 @@ def package(path):
         binaries = [n for n in names if n in [prefix + 'plugin' + suffix for suffix in ('.so', '.dll', '.dylib')]]
         if len(binaries) != 1 or archive.getmember(binaries[0]).size == 0:
             raise ValueError('Expected one nonempty plugin binary')
-        if any(n.startswith(prefix + d) for n in names for d in ('dep/', 'test/', '.build/')):
+        if any(n.startswith(prefix + d) for n in names for d in ('dep/', 'vendor/', 'test/', '.build/')):
             raise ValueError('Development files in plugin package')
 
 

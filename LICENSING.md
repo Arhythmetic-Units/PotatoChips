@@ -149,7 +149,7 @@ AI concept sheets are design references, not runtime assets.
 ## YMF262 Dependencies
 
 Voice 262 and Operator 262 use the OPL3 register and shared FM code from
-the same [BSD-licensed ymfm revision](dep/ymfm/provenance.json) as Voice
+the same [BSD-licensed ymfm revision](vendor/ymfm/provenance.json) as Voice
 2151. The comparison script uses a separate checkout of Nuked-OPL3 under
 LGPL-2.1-or-later. Neither its sources nor its binary ship here. The six
 OPL3 presets and two debug patches are original project examples. The
@@ -163,6 +163,6 @@ Voice 2151 and Operator 2151 link the pinned ymfm OPM core under its
 pinned Nuked-OPM core is a test reference only, under
 [LGPL-2.1-or-later](docs/licenses/LGPL-2.1-Nuked-OPM.txt). Exact revisions,
 checksums and local ymfm changes are recorded in each
-`dep/` provenance file and the component inventory.
+`vendor/` provenance file and the component inventory.
 
 [inventory]: docs/licenses/THIRD-PARTY.txt

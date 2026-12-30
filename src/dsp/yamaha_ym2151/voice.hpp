@@ -9,7 +9,7 @@
 #include <cmath>
 #include <cstdint>
 #include <vector>
-#include "../../../dep/ymfm/ymfm_opm.h"
+#include "../../../vendor/ymfm/ymfm_opm.h"
 
 namespace YamahaYM2151 {
 

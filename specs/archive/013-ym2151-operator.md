@@ -43,10 +43,10 @@ filters stereo output. It has no external operator PM input. Operator 2612's
 external PM and internal feedback, but its envelope/core behavior must not
 be copied over the OPM semantics.
 
-Use the existing pinned [ymfm core](../../dep/ymfm/provenance.json), including
+Use the existing pinned [ymfm core](../../vendor/ymfm/provenance.json), including
 its documented C++11 compatibility changes. Its
-[operator API](../../dep/ymfm/ymfm_fm.h) exposes phase, envelope clocking and
-volume calculation; its [channel implementation](../../dep/ymfm/ymfm_fm.ipp)
+[operator API](../../vendor/ymfm/ymfm_fm.h) exposes phase, envelope clocking and
+volume calculation; its [channel implementation](../../vendor/ymfm/ymfm_fm.ipp)
 provides the feedback and operator ordering reference. These are starting
 points for a prototype, not proof that isolated clocking already works.
 Reuse the pinned Nuked-OPM reference where its hardware interface permits.

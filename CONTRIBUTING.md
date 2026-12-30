@@ -29,6 +29,11 @@ Use the Rack 2 SDK for your platform, or a prepared Rack source checkout.
 The installed Rack application alone is not a complete SDK. Markdown edits
 do not require compiling the plugin or installing TeX.
 
+Keep vendored sources in `vendor/`. Rack reserves the plugin's `dep/`
+directory for build products and removes it with `make cleandep`.
+If you built tests before 2.1.3, run `make clean` once to clear cached
+dependencies that still refer to the old paths.
+
 ## Architecture And Compatibility
 
 -   `src/plugin.cpp` and `src/plugin.hpp` register models and shared Rack
@@ -49,7 +54,7 @@ do not require compiling the plugin or installing TeX.
     contains saved module presets.
 -   `test/dsp/` contains SDK-free suites; `test/rack/` contains headless
     SDK-backed suites. Make rules live in `mk/`, and Catch2 is vendored in
-    `dep/catch2-v3/`. Configurations and reports live under `.build/`.
+    `vendor/catch2-v3/`. Configurations and reports live under `.build/`.
 -   `manual/` contains per-module LaTeX manuals, figures, and shared style.
 
 Maintain source API documentation in code comments. This project does not

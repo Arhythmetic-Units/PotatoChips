@@ -3,7 +3,7 @@
 #define CATCH_CONFIG_PREFIX_ALL
 #include "catch_amalgamated.hpp"
 #include "dsp/yamaha_ym2151/voice.hpp"
-#include "../../../dep/Nuked-OPM/opm.h"
+#include "../../../vendor/Nuked-OPM/opm.h"
 #include <vector>
 #include <cmath>
 using YamahaYM2151::Voice;
