@@ -322,7 +322,7 @@ Selected ymfm at `81aec25ccbb98f4873a255f7551ac4dadac59b4a`, BSD-3-Clause.
 Production includes only its OPM translation unit. Two mechanical C++11
 changes replace `make_unique` and remove assertion-bearing `constexpr`;
 all synthesis logic and tables are unchanged. Original/local checksums and
-exact edits are in [provenance](../../dep/ymfm/provenance.json). Nuked-OPM at
+exact edits are in [provenance](../../vendor/ymfm/provenance.json). Nuked-OPM at
 `f209e6ed3712032b641d53ce8fb24824eae6adc3` remains an unmodified C test
 reference, never a production engine. Both license texts are packaged.
 

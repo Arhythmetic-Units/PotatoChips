@@ -41,7 +41,7 @@ shared OPL-family import with [014](014-ymf262-voice-and-operator.md) so it
 has one provenance record and one production translation unit.
 
 Prefer the OPLL implementation in the existing
-[ymfm revision](../dep/ymfm/provenance.json), after verifying the required
+[ymfm revision](../vendor/ymfm/provenance.json), after verifying the required
 files and behavior at that revision. Record any necessary revision change,
 C++11 compatibility edits, original/local hashes and attribution; test
 existing OPM behavior and any landed OPL3 module. Audit provenance of the

@@ -8,8 +8,8 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include "../../../dep/ymfm/ymfm_opm.h"
-#include "../../../dep/ymfm/ymfm_fm.ipp"
+#include "../../../vendor/ymfm/ymfm_opm.h"
+#include "../../../vendor/ymfm/ymfm_fm.ipp"
 
 namespace YamahaYM2151 {
 

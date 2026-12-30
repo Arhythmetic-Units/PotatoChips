@@ -39,7 +39,7 @@ existing modular use case. [013](archive/013-ym2151-operator.md) defines the pro
 external PM convention and chain measurements. This spec owns both OPL3
 modules, their DSP, presentation, tests and documentation.
 
-Prefer extending the existing BSD-licensed [ymfm import](../dep/ymfm/provenance.json)
+Prefer extending the existing BSD-licensed [ymfm import](../vendor/ymfm/provenance.json)
 with the OPL translation unit and required dependencies from the same pinned
 revision. Verify those files exist and support the required features before
 importing. Do not silently upgrade the shared core; record any necessary

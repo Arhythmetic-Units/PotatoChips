@@ -9,7 +9,7 @@
 #include <cmath>
 #include <cstdint>
 #include <vector>
-#include "../../../dep/ymfm/ymfm_opl.h"
+#include "../../../vendor/ymfm/ymfm_opl.h"
 
 namespace YamahaYMF262 {
 

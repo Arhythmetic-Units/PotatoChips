@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.1.3 (2026-12-29)
+
+-   Fix the VCV Library build failure on macOS arm64. Rack's `cleandep`
+    target can now remove `dep/` without deleting the Yamaha FM sources
+    or test libraries. Module behavior and patch identifiers are unchanged.
+
 ## 2.1.2 (2026-12-29)
 
 -   Redesign the Voice 2151, Operator 2151, Voice 262 and Operator 262

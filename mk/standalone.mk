@@ -6,7 +6,7 @@ endif
 TEST_CXX := $(CXX)
 TEST_CC := $(CC)
 TEST_CFLAGS := $(CFLAGS) -O2
-TEST_CPPFLAGS := $(CPPFLAGS) -Isrc -Idep/catch2-v3
+TEST_CPPFLAGS := $(CPPFLAGS) -Isrc -Ivendor/catch2-v3
 TEST_FLAGS := $(CXXFLAGS) -std=c++14 -pthread -Wall -Wextra -Wno-unused-value
 TEST_LINK := $(LDFLAGS)
 ifeq ($(TEST_MODE),coverage)
@@ -32,7 +32,7 @@ $(DSP_ALIASES): test/%: $(TEST_BUILD)/%$(TEST_SUFFIX)
 $(DSP_BINARIES): $(TEST_BUILD)/%$(TEST_SUFFIX): $(TEST_BUILD)/%.o $(DSP_CATCH)
 	$(TEST_CXX) $(TEST_FLAGS) -o $@ $^ $(TEST_LINK)
 $(DSP_OBJECTS): $(TEST_BUILD)/%.o: test/%.cpp
-$(DSP_CATCH): dep/catch2-v3/catch_amalgamated.cpp
+$(DSP_CATCH): vendor/catch2-v3/catch_amalgamated.cpp
 $(DSP_OBJECTS) $(DSP_CATCH): $(TEST_BUILD)/config Makefile mk/standalone.mk
 	@mkdir -p $(@D)
 	$(TEST_CXX) $(TEST_CPPFLAGS) $(TEST_FLAGS) -MMD -MP -c -o $@ $(firstword $(filter %.cpp,$^))
@@ -42,21 +42,21 @@ $(TEST_BUILD)/config: FORCE
 
 # Only the OPM suite links the production core; production remains C++11.
 $(TEST_BUILD)/dsp/yamaha_ym2151/test_operator$(TEST_SUFFIX) $(TEST_BUILD)/dsp/yamaha_ym2151/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/ymfm.o
-$(TEST_BUILD)/ymfm.o: dep/ymfm/ymfm_opm.cpp $(TEST_BUILD)/config
+$(TEST_BUILD)/ymfm.o: vendor/ymfm/ymfm_opm.cpp $(TEST_BUILD)/config
 	@mkdir -p $(@D)
 	$(TEST_CXX) $(TEST_CPPFLAGS) $(TEST_FLAGS) -MMD -MP -c -o $@ $<
 -include $(TEST_BUILD)/ymfm.d
 
 # Nuked is an independent test reference, compiled as C, never in the plugin.
 $(TEST_BUILD)/dsp/yamaha_ym2151/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/nuked-opm.o
-$(TEST_BUILD)/nuked-opm.o: dep/Nuked-OPM/opm.c dep/Nuked-OPM/opm.h $(TEST_BUILD)/c-config mk/standalone.mk
+$(TEST_BUILD)/nuked-opm.o: vendor/Nuked-OPM/opm.c vendor/Nuked-OPM/opm.h $(TEST_BUILD)/c-config mk/standalone.mk
 	@mkdir -p $(@D)
 	$(TEST_CC) $(TEST_CFLAGS) -c -o $@ $<
 
 $(TEST_BUILD)/c-config: FORCE
 	@python3 scripts/build-config.py $@ --compiler $(call shell-quote,$(TEST_CC)) --flags $(call shell-quote,$(TEST_CFLAGS))
 $(TEST_BUILD)/dsp/yamaha_ymf262/test_operator$(TEST_SUFFIX) $(TEST_BUILD)/dsp/yamaha_ymf262/test_voice$(TEST_SUFFIX): $(TEST_BUILD)/opl.o
-$(TEST_BUILD)/opl.o: dep/ymfm/ymfm_opl.cpp $(TEST_BUILD)/config
+$(TEST_BUILD)/opl.o: vendor/ymfm/ymfm_opl.cpp $(TEST_BUILD)/config
 	@mkdir -p $(@D)
 	$(TEST_CXX) $(TEST_CPPFLAGS) $(TEST_FLAGS) -MMD -MP -c -o $@ $<
 -include $(TEST_BUILD)/opl.d

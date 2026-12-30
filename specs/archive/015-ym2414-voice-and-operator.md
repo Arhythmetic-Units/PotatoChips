@@ -43,7 +43,7 @@ listing YM2414 as supported is not proof of a complete faithful backend.
 Read [Voice 2151](../../src/Voice2151.cpp), its
 [adapter](../../src/dsp/yamaha_ym2151/voice.hpp),
 [013](013-ym2151-operator.md), and the
-[existing ymfm provenance](../../dep/ymfm/provenance.json). This spec owns both
+[existing ymfm provenance](../../vendor/ymfm/provenance.json). This spec owns both
 OPZ modules and their artifacts. Reuse the existing clock/queue/testing
 patterns where appropriate; OPM register layout and pitch mapping are not
 proof of OPZ behavior.

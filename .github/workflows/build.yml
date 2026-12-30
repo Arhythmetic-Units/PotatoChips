@@ -126,6 +126,8 @@ jobs:
 
       - name: Validate vendored dependencies and build rules
         run: |
+          # Rack clears dep/ before a clean Library build.
+          make cleandep
           python3 scripts/validate.py dependencies
           make check-build
 

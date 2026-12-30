@@ -3,7 +3,7 @@
 set -eu
 mkdir -p .build
 clang++ -std=c++11 -O3 -DTEST -isystem "$RACK_DIR/include" -isystem "$RACK_DIR/dep/include" \
-    specs/assets/013/audition.cpp dep/ymfm/ymfm_opm.cpp -L"$RACK_DIR" -lRack -o .build/audition
+    specs/assets/013/audition.cpp vendor/ymfm/ymfm_opm.cpp -L"$RACK_DIR" -lRack -o .build/audition
 DYLD_LIBRARY_PATH="$RACK_DIR" .build/audition
 python3 - <<'PY'
 import array
